@@ -1,0 +1,213 @@
+# Batch M output (all scripts, verbatim). Run 2026-11-22 ~07:55-08:20 UTC.
+
+######## mscore.py M0ab
+
+==============================================================================
+M0a n = 0 closed forms (I0, delta_het, delta_q) against kcore at 20 random (r, eta, x); dps 50
+==============================================================================
+  worst |diff|: I0 5.83e-42  delta_het 5.4e-42  delta_q 4.91e-42   M0a PASS  [0s]
+
+==============================================================================
+M0b closed-form a_het(n = 0) vs lcore.H_slope_cf; r_lo; gains at r = 0.5, 1; dps 40
+==============================================================================
+  r   0.25: eta*_empty 0.0574627852393  a_het(0) closed 0.0025945729959771  lcore 0.0025945729959771
+  r 0.3558: eta*_empty 0.0302126930667  a_het(0) closed 3.9784340061954e-7  lcore 3.9784340061954e-7
+  r    0.5: eta*_empty 0.015967642474  a_het(0) closed -0.0055763142597752  lcore -0.0055763142597752
+  r      1: eta*_empty 0.00367311298353  a_het(0) closed -0.051640455983349  lcore -0.051640455983349
+  r    1.5: eta*_empty 0.00118985115768  a_het(0) closed -0.18371338474415  lcore -0.18371338474415
+  worst |diff| 1.84e-40;  r_lo = 0.3558131823937660196569238  (L: 0.3558132; |diff| 1.76e-8)
+  N(r_lo) = sinh^2 r_lo = 0.13203680409911436441;  eta*_empty(r_lo) = 0.0302106327758090003;  N eta* = 0.00398891540152978
+  r 0.5: G(0) 0.881414528313 (ref 0.881414528) x* 0.5;  G_het(0) 0.03335439998 (ref 0.0334) x*_het 0.461441  [13s]
+  r 1: G(0) 2.81517423515 (ref 2.815) x* 0.5;  G_het(0) 0.6539134771 (ref 0.654) x*_het 0.803795  [22s]
+  M0b PASS
+
+[M0ab done in 22.0s]
+
+######## mscore.py M0c
+
+==============================================================================
+M0c n -> infinity: a_het(n) -> a_inf like 1/n; r_hi = root of a_inf; divergence of n_c near r_hi
+==============================================================================
+  r 0.5: n 1e3: a_het 0.0055994699955376  a_inf 0.005603273967623  diff -3.80397e-6  n*diff -0.0038039721
+  r 0.5: n 1e4: a_het 0.0056028933707193  a_inf 0.005603273967623  diff -3.80597e-7  n*diff -0.003805969
+  r 0.5: n 1e5: a_het 0.0056032359059343  a_inf 0.005603273967623  diff -3.80617e-8  n*diff -0.0038061689
+    log-slope of |a - a_inf| (1e3 -> 1e5) = -0.999875;  nu_inf = 29.6274785545
+  r 1: n 1e3: a_het -0.045302968974905  a_inf -0.045298869746646  diff -4.09923e-6  n*diff -0.0040992283
+  r 1: n 1e4: a_het -0.045299279871675  a_inf -0.045298869746646  diff -4.10125e-7  n*diff -0.0041012503
+  r 1: n 1e5: a_het -0.045298910761172  a_inf -0.045298869746646  diff -4.10145e-8  n*diff -0.0041014526
+    log-slope of |a - a_inf| (1e3 -> 1e5) = -0.999882;  nu_inf = 101.361887096
+  a_inf(r = 0.55) = 0.003078842448
+  a_inf(r = 0.6) = 8.77497307e-5
+  a_inf(r = 0.62) = -0.00124572738
+  a_inf(r = 0.7) = -0.007416226918
+  r_hi = 0.60135397018041975013  (L proxy 0.6013; diff 5.4e-5)  [15s]
+  L's proxy root (a_het(1e4) = 0) at full precision: 0.60134791641838;  r_hi - proxy = 6.054e-6
+  r_hi - r = 1e-3: n_c = 60.04846608;  n_c (r_hi - r) = 0.060048466  [27s]
+  r_hi - r = 1e-4: n_c = 604.9129732;  n_c (r_hi - r) = 0.060491297  [30s]
+  divergence exponent p = 1.003191
+  M0c PASS
+
+[M0c done in 30.4s]
+
+######## mscore.py M0d
+
+==============================================================================
+M0d I model: b(v) = v^T A v / (v^T V_K v) for generalized-quadrature homodyne; Tr[A (V_K + sigma)^-1] for any seed
+==============================================================================
+  n 0.1, y 0.5: eta*_empty 0.034863627  het slope Tr[A(V_K+I)^-1] 0.102160106959  L's b(y) 0.102160106958  [1s]
+  n 1, y 0.25: eta*_empty 0.095432509  het slope Tr[A(V_K+I)^-1] -0.0270294407248  L's b(y) -0.0270294407253  [2s]
+  n 0.03, y 1: eta*_empty 0.026093876  het slope Tr[A(V_K+I)^-1] 0.283041416362  L's b(y) 0.283041416361  [3s]
+  worst rel. error: random quadratures 3.89e-11;  heterodyne 2.19e-11;  random two-mode seeds 4.21e-11
+  M0d PASS
+
+[M0d done in 2.8s]
+
+######## mscore.py M1
+
+==============================================================================
+M1 heterodyne gain onset just above r_lo (n = 0, closed forms, dps 50)
+==============================================================================
+  r_lo = 0.355813182393766019656923770237
+  r - r_lo =  1e-4: a_het(0) -3.0186201e-6  G_het(0) 1.760610803e-8  x*_het 0.00053319308  G/(dr)^2 1.7606108  [12s]
+  r - r_lo =  1e-3: a_het(0) -3.023628e-5  G_het(0) 1.759210971e-6  x*_het 0.0053109816  G/(dr)^2 1.759211  [19s]
+  r - r_lo =  3e-3: a_het(0) -9.1043057e-5  G_het(0) 1.580512354e-5  x*_het 0.015794856  G/(dr)^2 1.7561248  [25s]
+  r - r_lo =  1e-2: a_het(0) -0.00030738915  G_het(0) 0.0001745585065  x*_het 0.051093393  G/(dr)^2 1.7455851  [30s]
+  local exponent q (1e-3 -> 1e-2) = 1.9966231;  x* falls towards 0 as r -> r_lo+: True
+    at r_lo: (delta_het - I0)/w^2 at w = 1e-6: 0.002917067344
+    at r_lo: (delta_het - I0)/w^2 at w = 1e-4: 0.002917228535
+    at r_lo: (delta_het - I0)/w^2 at w = 1e-2: 0.002933478864
+  M1: HOLDS
+
+[M1 done in 29.6s]
+
+######## mscore.py M23
+
+==============================================================================
+M2 / M3 quantum fraction R(r) = G_het(0)/G(0) (n = 0, closed forms)
+==============================================================================
+  r  0.4: eta*_empty 0.024327925  G(0) 0.65306795 (x* 0.5)  G_het(0) 0.0033181724 (x* 0.19686)  R 0.0050809  [6s]
+  r  0.5: eta*_empty 0.015967642  G(0) 0.88141453 (x* 0.5)  G_het(0) 0.0333544 (x* 0.46144)  R 0.0378419  [12s]
+  r  0.6: eta*_empty 0.011182878  G(0) 1.1467473 (x* 0.5)  G_het(0) 0.092476113 (x* 0.60297)  R 0.0806421  [17s]
+  r 0.75: eta*_empty 0.0070630894  G(0) 1.637331 (x* 0.5)  G_het(0) 0.23665456 (x* 0.71714)  R 0.144537  [22s]
+  r    1: eta*_empty 0.003673113  G(0) 2.8151742 (x* 0.5)  G_het(0) 0.65391348 (x* 0.80379)  R 0.232282  [26s]
+  r 1.25: eta*_empty 0.0020531584  G(0) 4.7072665 (x* 0.5)  G_het(0) 1.385007 (x* 0.84203)  R 0.294227  [30s]
+  r  1.5: eta*_empty 0.0011898512  G(0) 7.7901568 (x* 0.5)  G_het(0) 2.6146163 (x* 0.86134)  R 0.335631  [32s]
+  r    3: eta*_empty 5.5705021e-5  G(0) 156.08048 (x* 0.5)  G_het(0) 62.886041 (x* 0.88535)  R 0.402908  [34s]
+  R strictly increasing on the grid: True;  R(1.5) = 0.335631;  R(3) = 0.402908
+  M2: HOLDS    M3: HOLDS
+
+[M23 done in 34.1s]
+
+######## mscore.py M4
+
+==============================================================================
+M4 I model (r = 0.5): eigenvalues of the key matrix A on L's dead zone
+==============================================================================
+  n 0.05 y    0: eig(A) ['-7.8886e-19', '-7.8886e-19', '0.0022194', '0.0022194']  het b 0.00211372  best-quadrature b -7.88861e-19  v_min (xF,pF,xR,pR) ['1.34e-12', '1.34e-12', '0.707', '0.707']  [1s]
+  n 0.05 y 0.25: eig(A) ['-0.14768', '-0.14768', '0.2569', '0.2569']  het b 0.0664967  best-quadrature b -0.173562  v_min (xF,pF,xR,pR) ['0.793', '-1.81e-6', '-0.609', '-1.39e-6']  [1s]
+  n 0.05 y  0.5: eig(A) ['-0.18781', '-0.18781', '0.40402', '0.40402']  het b 0.13088  best-quadrature b -0.240363  v_min (xF,pF,xR,pR) ['0.824', '-9.83e-7', '-0.567', '-6.76e-7']  [1s]
+  n 0.05 y 0.75: eig(A) ['-0.21248', '-0.21248', '0.53568', '0.53568']  het b 0.195263  best-quadrature b -0.289561  v_min (xF,pF,xR,pR) ['0.844', '-1.68e-6', '-0.536', '-1.07e-6']  [1s]
+  n 0.05 y    1: eig(A) ['-0.2299', '-0.2299', '0.6601', '0.6601']  het b 0.259646  best-quadrature b -0.329572  v_min (xF,pF,xR,pR) ['7.7e-6', '-0.86', '-4.57e-6', '-0.511']  [1s]
+  n  0.1 y    0: eig(A) ['5.9165e-19', '5.9165e-19', '0.0084659', '0.0084659']  het b 0.00769623  best-quadrature b 5.91646e-19  v_min (xF,pF,xR,pR) ['4.41e-13', '4.41e-13', '0.707', '0.707']  [2s]
+  n  0.1 y 0.25: eig(A) ['-0.18093', '-0.18093', '0.30829', '0.30829']  het b 0.0549282  best-quadrature b -0.220968  v_min (xF,pF,xR,pR) ['0.783', '2.63e-6', '-0.622', '2.09e-6']  [2s]
+  n  0.1 y  0.5: eig(A) ['-0.23285', '-0.23285', '0.4791', '0.4791']  het b 0.10216  best-quadrature b -0.322487  v_min (xF,pF,xR,pR) ['0.813', '4.84e-7', '-0.582', '3.47e-7']  [2s]
+  n  0.1 y 0.75: eig(A) ['-0.2654', '-0.2654', '0.63053', '0.63053']  het b 0.149392  best-quadrature b -0.404925  v_min (xF,pF,xR,pR) ['0.833', '2.42e-6', '-0.553', '1.61e-6']  [2s]
+  n  0.1 y    1: eig(A) ['-0.28873', '-0.28873', '0.77276', '0.77276']  het b 0.196624  best-quadrature b -0.477761  v_min (xF,pF,xR,pR) ['0.849', '1.74e-5', '-0.529', '1.08e-5']  [2s]
+  n  0.2 y    0: eig(A) ['-2.5013e-27', '-3.3253e-34', '0.019978', '0.019978']  het b 0.0166482  best-quadrature b -2.50129e-27  v_min (xF,pF,xR,pR) ['2.5e-13', '2.5e-13', '0.707', '0.707']  [3s]
+  n  0.2 y 0.25: eig(A) ['-0.21212', '-0.21212', '0.36586', '0.36586']  het b 0.0355724  best-quadrature b -0.265407  v_min (xF,pF,xR,pR) ['0.774', '-4.2e-8', '-0.634', '-3.44e-8']  [3s]
+  n  0.2 y  0.5: eig(A) ['-0.27562', '-0.27562', '0.56313', '0.56313']  het b 0.0544966  best-quadrature b -0.412885  v_min (xF,pF,xR,pR) ['-0.805', '1.01e-6', '0.594', '7.43e-7']  [3s]
+  n  0.2 y 0.75: eig(A) ['-0.31585', '-0.31585', '0.73711', '0.73711']  het b 0.0734208  best-quadrature b -0.547238  v_min (xF,pF,xR,pR) ['0.825', '-1.03e-6', '-0.565', '-7.05e-7']  [3s]
+  n  0.2 y    1: eig(A) ['-0.34493', '-0.34493', '0.89996', '0.89996']  het b 0.092345  best-quadrature b -0.678992  v_min (xF,pF,xR,pR) ['4.93e-7', '-0.841', '-3.17e-7', '-0.541']  [3s]
+  n  0.3 y    0: eig(A) ['-3.9443e-19', '-3.9443e-19', '0.031022', '0.031022']  het b 0.0238634  best-quadrature b -3.9443e-19  v_min (xF,pF,xR,pR) ['1.96e-13', '1.96e-13', '0.707', '0.707']  [4s]
+  n  0.3 y 0.25: eig(A) ['-0.22754', '-0.22754', '0.40285', '0.40285']  het b 0.0209927  best-quadrature b -0.284038  v_min (xF,pF,xR,pR) ['-0.768', '-1.6e-6', '0.64', '-1.33e-6']  [4s]
+  n  0.3 y  0.5: eig(A) ['-0.29722', '-0.29722', '0.61682', '0.61682']  het b 0.018122  best-quadrature b -0.46089  v_min (xF,pF,xR,pR) ['0.801', '5.56e-7', '-0.599', '4.16e-7']  [4s]
+  n  0.3 y 0.75: eig(A) ['-0.34146', '-0.34146', '0.80536', '0.80536']  het b 0.0152514  best-quadrature b -0.634454  v_min (xF,pF,xR,pR) ['0.822', '7.4e-6', '-0.57', '5.13e-6']  [4s]
+  n  0.3 y    1: eig(A) ['-0.3735', '-0.3735', '0.98169', '0.98169']  het b 0.0123807  best-quadrature b -0.817441  v_min (xF,pF,xR,pR) ['-1.77e-6', '-0.838', '1.16e-6', '-0.546']  [4s]
+  negative eigenvalue anywhere: True;  at n = 0.1 or 0.2: True
+  M4: KILLED
+
+[M4 done in 4.4s]
+
+######## mscore.py M5
+
+==============================================================================
+M5 quantum linear coefficient c_q at large n (eta = eta*_empty), (delta_q - I0)/w = kappa ln(1/w) + c_q
+==============================================================================
+  n 1e4 r  0.2: kappa -0.0007004384033  c_q 0.01155951578  (3rd-point residual 4.08e-30)  [1s]
+  n 1e4 r 0.25: kappa -0.001177398921  c_q 0.01126591448  (3rd-point residual -1.6e-30)  [1s]
+  n 1e4 r  0.3: kappa -0.001842209234  c_q 0.01066239143  (3rd-point residual 1.32e-29)  [2s]
+  n 1e4 r 0.35: kappa -0.002727058103  c_q 0.009788305929  (3rd-point residual -1.6e-29)  [2s]
+  n 1e4 r  0.4: kappa -0.003866060355  c_q 0.008712374594  (3rd-point residual 1.53e-29)  [3s]
+  n 1e4 r 0.45: kappa -0.005295132746  c_q 0.007521689543  (3rd-point residual -7.68e-30)  [3s]
+  n 1e4 r  0.5: kappa -0.007052062988  c_q 0.006318572502  (3rd-point residual -4.01e-30)  [4s]
+  n 1e4 r  0.6: kappa -0.0117110734  c_q 0.004355957024  (3rd-point residual -9.19e-30)  [4s]
+  n 1e6 r  0.2: kappa -0.0007003899393  c_q 0.01155987201  (3rd-point residual -1.26e-29)  [5s]
+  n 1e6 r 0.25: kappa -0.001177319378  c_q 0.01126630408  (3rd-point residual -1.27e-29)  [5s]
+  n 1e6 r  0.3: kappa -0.001842087896  c_q 0.01066279677  (3rd-point residual -4.92e-30)  [5s]
+  n 1e6 r 0.35: kappa -0.002726882897  c_q 0.009788703225  (3rd-point residual -1.48e-29)  [6s]
+  n 1e6 r  0.4: kappa -0.003865817787  c_q 0.008712733803  (3rd-point residual 8.94e-30)  [6s]
+  n 1e6 r 0.45: kappa -0.005294807831  c_q 0.007521973862  (3rd-point residual -1.13e-29)  [6s]
+  n 1e6 r  0.5: kappa -0.007051639167  c_q 0.006318737742  (3rd-point residual 1.48e-29)  [7s]
+  n 1e6 r  0.6: kappa -0.01171039527  c_q 0.004355718239  (3rd-point residual 2.37e-29)  [7s]
+  r_c (n = 1e4) = 0.5999999996  [17s]
+  r_c (n = 1e6) = 0.5999999996  [27s]
+  r_c = 0.5999999996;  r_c - r_lo = 0.244187
+  M5: KILLED
+
+[M5 done in 27.3s]
+
+######## mdiag.py E1 (unregistered)
+
+==============================================================================
+E1 I model, r = 0.5: joint homodyne of x_F cos(th) - x_R sin(th) on the dead zone
+==============================================================================
+  n 0.1 y 1: eta*_empty 0.034863627  best direct slope -0.498782 at th 0.64462 (tan 0.7518)  min_x,th delta_v - eps at eta*_empty -0.015042 (x 0.2949, th 0.3927)  eta*_v 0.048574711  G_v 0.393278 (angle fixed at its eta*_empty best: a lower bound)  [14s]
+      heterodyne key at eta*_empty: min_x delta_het - eps 3.3377e-24 (x 0.0)
+  n 0.1 y 0.5: eta*_empty 0.034863627  best direct slope -0.328382 at th 0.68667 (tan 0.8198)  min_x,th delta_v - eps at eta*_empty -0.01516 (x 0.314, th 0.6867)  eta*_v 0.049023112  G_v 0.406139 (angle fixed at its eta*_empty best: a lower bound)  [27s]
+      heterodyne key at eta*_empty: min_x delta_het - eps 3.3377e-24 (x 0.0)
+  n 0.2 y 1: eta*_empty 0.043753527  best direct slope -0.748258 at th 0.6876 (tan 0.8213)  min_x,th delta_v - eps at eta*_empty -0.017094 (x 0.2831, th 0.3927)  eta*_v 0.064073812  G_v 0.464426 (angle fixed at its eta*_empty best: a lower bound)  [39s]
+      heterodyne key at eta*_empty: min_x delta_het - eps 2.597e-23 (x 0.0)
+  n 0.05 y 0.25: eta*_empty 0.029119434  best direct slope -0.174242 at th 0.68917 (tan 0.8239)  min_x,th delta_v - eps at eta*_empty -0.013211 (x 0.7958, th 0.9817)  eta*_v 0.038916924  G_v 0.336459 (angle fixed at its eta*_empty best: a lower bound)  [52s]
+      heterodyne key at eta*_empty: min_x delta_het - eps -1.2111e-23 (x 0.0)
+
+[E1 done in 51.8s]
+
+######## mdiag.py E2 (unregistered)
+
+==============================================================================
+E2 large-n quantum best share: predicted x* = min(1, w_opt/(1 - eta)) vs direct minimisation at eta*_empty
+==============================================================================
+  r 0.25 n 1e3: 1-eta 0.0048986  kappa -0.00117812  c_q 0.0112624  w_opt 2.5943e-5  x* predicted 0.005296  direct 0.005294  n_x(r) 1.8882e+5  [0s]
+  r 0.25 n 1e4: 1-eta 0.00049234  kappa -0.0011774  c_q 0.0112659  w_opt 2.5714e-5  x* predicted 0.052228  direct 0.052208  n_x(r) 1.9147e+5  [0s]
+  r 0.25 n 1e5: 1-eta 4.9259e-5  kappa -0.00117733  c_q 0.0112663  w_opt 2.5691e-5  x* predicted 0.52155  direct 0.52136  n_x(r) 1.9174e+5  [1s]
+  r 0.25 n 1e6: 1-eta 4.9261e-6  kappa -0.00117732  c_q 0.0112663  w_opt 2.5689e-5  x* predicted 1.0  direct 1.0  n_x(r) 1.9176e+5  [1s]
+  r 0.3 n 1e3: 1-eta 0.0065939  kappa -0.00184331  c_q 0.0106587  w_opt 0.0011336  x* predicted 0.17191  direct 0.17006  n_x(r) 5816.8  [1s]
+  r 0.3 n 1e4: 1-eta 0.00066373  kappa -0.00184221  c_q 0.0106624  w_opt 0.0011274  x* predicted 1.0  direct 1.0  n_x(r) 5887.2  [1s]
+  r 0.3 n 1e5: 1-eta 6.6417e-5  kappa -0.0018421  c_q 0.0106628  w_opt 0.0011268  x* predicted 1.0  direct 1.0  n_x(r) 5894.3  [2s]
+  r 0.3 n 1e6: 1-eta 6.6421e-6  kappa -0.00184209  c_q 0.0106628  w_opt 0.0011267  x* predicted 1.0  direct 1.0  n_x(r) 5895.0  [2s]
+  r 0.5 n 1e3: 1-eta 0.014589  kappa -0.00705592  c_q 0.00631707  w_opt 0.15028  x* predicted 1.0  direct 1.0  n_x(r) 97.079  [2s]
+  r 0.5 n 1e4: 1-eta 0.0014791  kappa -0.00705206  c_q 0.00631857  w_opt 0.15017  x* predicted 1.0  direct 1.0  n_x(r) 98.495  [2s]
+  r 0.5 n 1e5: 1-eta 0.00014811  kappa -0.00705168  c_q 0.00631872  w_opt 0.15016  x* predicted 1.0  direct 1.0  n_x(r) 98.638  [3s]
+  r 0.5 n 1e6: 1-eta 1.4814e-5  kappa -0.00705164  c_q 0.00631874  w_opt 0.15016  x* predicted 1.0  direct 1.0  n_x(r) 98.653  [3s]
+
+[E2 done in 3.1s]
+
+######## mdiag.py E3 (unregistered)
+
+==============================================================================
+E3 quantum fraction R(r) at larger r (n = 0)
+==============================================================================
+  r 2: eta*_empty 0.000419886  G(0) 21.166134  G_het(0) 8.0299189 (x* 0.87782)  R 0.379376  [3s]
+  r 4: eta*_empty 7.51896e-6  G(0) 1152.8505  G_het(0) 468.26642 (x* 0.88633)  R 0.406181  [5s]
+  r 6: eta*_empty 1.37659e-7  G(0) 62939.695  G_het(0) 25596.716 (x* 0.88648)  R 0.406686  [8s]
+
+[E3 done in 7.8s]
+
+######## indep_m.py
+indep_m: numpy double precision
+  r_lo = 0.355813349   (batch M: 0.355813182)   diff 1.7e-07   [0.0s]
+  r at a_het(1e5) = 0: 0.6013565   (batch M a_inf root 0.601353970; expected proxy offset ~ +6e-7)   [0.2s]
+  r 1.0: G(0) 2.815174  G_het(0) 0.653913  R 0.232282   (batch M: 0.232282)   [0.6s]
+  r 1.5: G(0) 7.790157  G_het(0) 2.614616  R 0.335631   (batch M: 0.335631)   [1.0s]
+  I model n 0.1 y 0.5: eta*_empty 0.03486363; best joint-homodyne slope -0.328382 at th 0.68667 (batch M quad_form: -0.322487);  heterodyne slope 0.102158 (batch M: 0.10216)   [1.1s]
+[indep done in 1.1s]

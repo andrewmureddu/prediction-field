@@ -1,0 +1,308 @@
+# Batch L rerun (all script prints). Rerun 2026-11-26 UTC by Claude (Anthropic); python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1.
+# Commands: python3 lscore.py checks|L12|L345; python3 ldiag.py E1|E2|E3|E3b; python3 indep_l.py; step-size study = reconstructed snippet (exec of indep_l.py definitions, h in 1e-6..1e-9, bisection tol 1e-9).
+
+######## out_checks.txt
+
+==============================================================================
+L0a H model: slope of any Gaussian record of F against heterodyne (finite difference, w = 1e-12)
+==============================================================================
+  nbar 0.1: eta*_empty 0.03486362731  a_het -0.0015014067874617
+    pure seed z  1e-3 theta   0: a -0.001501406787459  rel diff 1.81e-12
+    pure seed z  1e-3 theta 0.3: a -0.001501406787459  rel diff 1.81e-12
+    pure seed z  1e-3 theta 1.1: a -0.001501406787459  rel diff 1.81e-12
+    pure seed z   0.1 theta   0: a -0.0015014067874598  rel diff 1.21e-12
+    pure seed z   0.1 theta 0.3: a -0.0015014067874598  rel diff 1.21e-12
+    pure seed z   0.1 theta 1.1: a -0.0015014067874598  rel diff 1.21e-12
+    pure seed z     1 theta   0: a -0.0015014067874617  rel diff 4.59e-26
+    pure seed z     1 theta 0.3: a -0.0015014067874617  rel diff 4.59e-26
+    pure seed z     1 theta 1.1: a -0.0015014067874617  rel diff 4.59e-26
+    pure seed z    10 theta   0: a -0.0015014067874598  rel diff 1.21e-12
+    pure seed z    10 theta 0.3: a -0.0015014067874598  rel diff 1.21e-12
+    pure seed z    10 theta 1.1: a -0.0015014067874598  rel diff 1.21e-12
+    pure seed z   1e3 theta   0: a -0.001501406787459  rel diff 1.81e-12
+    pure seed z   1e3 theta 0.3: a -0.001501406787459  rel diff 1.81e-12
+    pure seed z   1e3 theta 1.1: a -0.001501406787459  rel diff 1.81e-12
+    worst relative difference over 15 pure seeds: 1.81e-12  (registered: <= 1e-8)
+    noisy heterodyne tau 1: a/a_het 0.666666666668  expected 2/(2+tau) = 0.666666666667
+    noisy heterodyne tau 3: a/a_het 0.400000000001  expected 2/(2+tau) = 0.4
+    [0s]
+  nbar 1: eta*_empty 0.09543250889  a_het 0.0031258288105469
+    pure seed z  1e-3 theta   0: a 0.0031258288105493  rel diff 7.86e-13
+    pure seed z  1e-3 theta 0.3: a 0.0031258288105493  rel diff 7.86e-13
+    pure seed z  1e-3 theta 1.1: a 0.0031258288105493  rel diff 7.86e-13
+    pure seed z   0.1 theta   0: a 0.0031258288105485  rel diff 5.28e-13
+    pure seed z   0.1 theta 0.3: a 0.0031258288105485  rel diff 5.28e-13
+    pure seed z   0.1 theta 1.1: a 0.0031258288105485  rel diff 5.28e-13
+    pure seed z     1 theta   0: a 0.0031258288105469  rel diff 5.88e-26
+    pure seed z     1 theta 0.3: a 0.0031258288105469  rel diff 5.88e-26
+    pure seed z     1 theta 1.1: a 0.0031258288105469  rel diff 5.88e-26
+    pure seed z    10 theta   0: a 0.0031258288105485  rel diff 5.28e-13
+    pure seed z    10 theta 0.3: a 0.0031258288105485  rel diff 5.28e-13
+    pure seed z    10 theta 1.1: a 0.0031258288105485  rel diff 5.28e-13
+    pure seed z   1e3 theta   0: a 0.0031258288105493  rel diff 7.86e-13
+    pure seed z   1e3 theta 0.3: a 0.0031258288105493  rel diff 7.86e-13
+    pure seed z   1e3 theta 1.1: a 0.0031258288105493  rel diff 7.86e-13
+    worst relative difference over 15 pure seeds: 7.86e-13  (registered: <= 1e-8)
+    noisy heterodyne tau 1: a/a_het 0.666666666666  expected 2/(2+tau) = 0.666666666667
+    noisy heterodyne tau 3: a/a_het 0.399999999999  expected 2/(2+tau) = 0.4
+    [0s]
+
+==============================================================================
+L0b I model: b(y) linear in y; y0 = b(0)/(b(0) - b(1))
+==============================================================================
+  nbar 0.5: eta*_empty 0.06505061492  b0 0.0351087045584  b(1/2) -0.0340965646397  b1 -0.103301833836
+     b(1/2) - (b0+b1)/2 = -7.75e-13   b(1/4) - (3b0+b1)/4 = -5.82e-13
+     y0 formula 0.2536562964   (K E2 root: 0.2537)   b(y0) direct -5.87e-13  [1s]
+  nbar 1: eta*_empty 0.09543250889  b0 0.0532778975902  b(1/2) -0.10733677904  b1 -0.267951455669
+     b(1/2) - (b0+b1)/2 = -1.07e-12   b(1/4) - (3b0+b1)/4 = -8.02e-13
+     y0 formula 0.1658562552   (K E2 root: 0.1658563)   b(y0) direct -5.92e-13  [1s]
+  nbar 2: eta*_empty 0.1486177548  b0 0.0725525116104  b(1/2) -0.169335505246  b1 -0.4112235221
+     b(1/2) - (b0+b1)/2 = -1.58e-12   b(1/4) - (3b0+b1)/4 = -1.19e-12
+     y0 formula 0.1499712812   (K E2 root: 0.1500)   b(y0) direct -8.08e-13  [1s]
+
+==============================================================================
+L0c closed-form a_het against finite difference (H model, r = 0.5); root n_c
+==============================================================================
+  nbar     0: closed form -0.00557631425978  finite diff -0.00557631425977  diff -4.46e-15
+  nbar  0.01: closed form -0.00467768450744  finite diff -0.00467768450743  diff -5.44e-15
+  nbar  0.05: closed form -0.00272962865015  finite diff -0.00272962865014  diff -6.23e-15
+  nbar   0.1: closed form -0.00150140678747  finite diff -0.00150140678746  diff -6.69e-15
+  nbar  0.15: closed form -0.000694785736132  finite diff -0.000694785736125  diff -7.0e-15
+  nbar   0.2: closed form -9.533948079e-5  finite diff -9.53394807828e-5  diff -7.24e-15
+  nbar   0.3: closed form 0.000766965646314  finite diff 0.000766965646321  diff -7.6e-15
+  nbar     1: closed form 0.00312582881054  finite diff 0.00312582881055  diff -8.69e-15
+  closed-form root nbar_c = 0.209228201004   (K E1: 0.2092282)   [4s]
+
+[checks done in 4.5s]
+
+######## out_L12.txt
+
+==============================================================================
+r = 0.5: closed-form a_het(nbar) at eta*_empty(nbar)
+==============================================================================
+  nbar    0.0: a_het -0.00557631426
+  nbar   0.01: a_het -0.004677684507
+  nbar   0.03: a_het -0.003488865942
+  nbar    0.1: a_het -0.001501406787
+  nbar    0.2: a_het -9.533948079e-5
+  nbar    0.3: a_het 0.0007669656463
+  nbar    0.5: a_het 0.001834259625
+  nbar    0.8: a_het 0.002738317193
+  nbar    1.0: a_het 0.003125828811
+  nbar    1.5: a_het 0.003745292702
+  nbar    2.0: a_het 0.004113975199
+  nbar    3.0: a_het 0.004535231819
+  nbar    5.0: a_het 0.00492004761
+  nbar   10.0: a_het 0.005243414008
+  nbar   30.0: a_het 0.005478811986
+  nbar  100.0: a_het 0.005565432567
+  sign changes (roots) on the grid: ['0.209228201']
+  finite-difference slope at the root: 7.16e-15  eta*_empty there 0.04449294885
+  [4s]
+
+==============================================================================
+r = 1: closed-form a_het(nbar) at eta*_empty(nbar)
+==============================================================================
+  nbar    0.0: a_het -0.05164045598
+  nbar   0.01: a_het -0.05562050901
+  nbar   0.03: a_het -0.05513072392
+  nbar    0.1: a_het -0.05323530745
+  nbar    0.2: a_het -0.05167813886
+  nbar    0.3: a_het -0.05069956904
+  nbar    0.5: a_het -0.04948485533
+  nbar    0.8: a_het -0.04846157269
+  nbar    1.0: a_het -0.04802588144
+  nbar    1.5: a_het -0.04733396944
+  nbar    2.0: a_het -0.04692512881
+  nbar    3.0: a_het -0.04646090764
+  nbar    5.0: a_het -0.04603969767
+  nbar   10.0: a_het -0.04568793103
+  nbar   30.0: a_het -0.04543314164
+  nbar  100.0: a_het -0.04533966115
+  sign changes (roots) on the grid: []
+  [5s]
+
+==============================================================================
+r = 0.25: closed-form a_het(nbar) at eta*_empty(nbar)
+==============================================================================
+  nbar    0.0: a_het 0.002594572996
+  nbar   0.01: a_het 0.003962583917
+  nbar   0.03: a_het 0.00495623789
+  nbar    0.1: a_het 0.006473929378
+  nbar    0.2: a_het 0.007525884913
+  nbar    0.3: a_het 0.008173315976
+  nbar    0.5: a_het 0.008982037417
+  nbar    0.8: a_het 0.009676171696
+  nbar    1.0: a_het 0.009976799545
+  nbar    1.5: a_het 0.01046172219
+  nbar    2.0: a_het 0.01075306266
+  nbar    3.0: a_het 0.01108861657
+  nbar    5.0: a_het 0.01139776033
+  nbar   10.0: a_het 0.01165956029
+  nbar   30.0: a_het 0.01185134398
+  nbar  100.0: a_het 0.01192217692
+  sign changes (roots) on the grid: []
+  [6s]
+
+[L12 done in 5.7s]
+
+######## out_L345.txt
+
+==============================================================================
+L3 I model, record of F alone: b(0) against nbar; root nbar_c^I
+==============================================================================
+  nbar   0.0: b(0) -0.00557631426
+  nbar  0.01: b(0) -0.003674345065
+  nbar  0.02: b(0) -0.002001174827
+  nbar  0.05: b(0) 0.002113719261
+  nbar   0.1: b(0) 0.007696228514
+  nbar  0.15: b(0) 0.01244803205
+  nbar   0.2: b(0) 0.01664823918
+  nbar   0.3: b(0) 0.0238633538
+  nbar   0.4: b(0) 0.02991626232
+  nbar   0.5: b(0) 0.03510870456
+  roots: ['0.03374947355']   (H model b at nbar 0: -0.00557631)  [15s]
+
+==============================================================================
+L4 y0(nbar) = b(0)/(b(0) - b(1)) between nbar_c^I and 1
+==============================================================================
+  nbar 0.034087: y0 -0.0001657892  b0 4.6221e-5  b1 0.27884
+  nbar 0.0371244: y0 -0.0016626642  b0 0.0004572  b1 0.275438
+  nbar 0.0438743: y0 -0.0050425816  b0 0.00134136  b1 0.267348
+  nbar     0.15: y0 -0.096981794  b0 0.012448  b1 0.140802
+  nbar      0.2: y0 -0.21993325  b0 0.0166482  b1 0.092345
+  nbar     0.25: y0 -0.69276475  b0 0.0204269  b1 0.049913
+  nbar      0.3: y0 2.0782109  b0 0.0238634  b1 0.0123807
+  nbar     0.35: y0 0.56128603  b0 0.0270127  b1 -0.0211138
+  nbar      0.4: y0 0.36866029  b0 0.0299163  b1 -0.0512323
+  nbar     0.45: y0 0.29349128  b0 0.0326062  b1 -0.0784916
+  nbar      0.5: y0 0.2536563  b0 0.0351087  b1 -0.103302
+  nbar      0.6: y0 0.21254268  b0 0.0396336  b1 -0.14684
+  nbar      0.7: y0 0.19177864  b0 0.0436256  b1 -0.183853
+  nbar      0.8: y0 0.17945461  b0 0.0471833  b1 -0.215743
+  nbar      1.0: y0 0.16585626  b0 0.0532779  b1 -0.267951
+  b(1) < 0 at every grid point: False
+  peak: y0_max = 991132.34 at nbar = 0.285396   [30s]
+
+==============================================================================
+L5 y0 at nbar = 10
+==============================================================================
+  nbar 10: eta*_empty 0.4173418286  b0 0.12126864  b1 -0.57376233  y0 0.17447947   [31s]
+
+[L345 done in 30.9s]
+
+######## out_E1.txt
+
+==============================================================================
+E1 direct G_het (H model)
+==============================================================================
+  r    1 nbar    0: eta*_empty 0.003673113  min_x delta_het at eta*_empty - eps -0.01805  G_het 0.653913  x* 0.8038  [4s]
+  r    1 nbar    1: eta*_empty 0.028507228  min_x delta_het at eta*_empty - eps -0.01151  G_het 0.292235  x* 0.575  [8s]
+  r    1 nbar   10: eta*_empty 0.17210644  min_x delta_het at eta*_empty - eps -0.01015  G_het 0.204823  x* 0.6391  [12s]
+  r    1 nbar  100: eta*_empty 0.66486112  min_x delta_het at eta*_empty - eps -0.008922  G_het 0.0603945  x* 1.0  [16s]
+  r 0.25 nbar    0: eta*_empty 0.057462785  min_x delta_het at eta*_empty - eps 4.82e-24  G_het 0.0  x* 0.0  [16s]
+  r 0.25 nbar  0.1: eta*_empty 0.11046709  min_x delta_het at eta*_empty - eps 1.314e-24  G_het 0.0  x* 0.0  [17s]
+  r  0.5 nbar    0: eta*_empty 0.015967642  min_x delta_het at eta*_empty - eps -0.001434  G_het 0.0333544  x* 0.4614  [20s]
+
+==============================================================================
+E1b quantum G at r = 1, nbar = 10, for scale
+==============================================================================
+  quantum G(r 1, nbar 10) = 0.376035  [27s]
+
+[E1 done in 27.5s]
+
+######## out_E2.txt
+
+==============================================================================
+E2 the r-window: a_het at nbar = 0 and at nbar = 1e4 against r; nbar_c(r)
+==============================================================================
+  r 0.25: a_het(0) 0.002594573  a_het(1e4) 0.011952854
+  r  0.3: a_het(0) 0.0015147148  a_het(1e4) 0.011464642
+  r 0.35: a_het(0) 0.00017357001  a_het(1e4) 0.010600674
+  r  0.4: a_het(0) -0.0014440112  a_het(1e4) 0.0093455933
+  r 0.45: a_het(0) -0.0033543695  a_het(1e4) 0.0076851922
+  r  0.5: a_het(0) -0.0055763143  a_het(1e4) 0.0056028934
+  r  0.6: a_het(0) -0.01104561  a_het(1e4) 8.7356713e-5
+  r  0.7: a_het(0) -0.01806844  a_het(1e4) -0.0074166278
+  r  0.8: a_het(0) -0.026924495  a_het(1e4) -0.017205092
+  r  0.9: a_het(0) -0.03796775  a_het(1e4) -0.029666917
+  r    1: a_het(0) -0.051640456  a_het(1e4) -0.04529928
+  r_lo (a_het(0) = 0) = 0.3558131824   r_hi (a_het(1e4) = 0) = 0.6013479164  [4s]
+  r  0.3: nbar_c roots []  [4s]
+  r  0.4: nbar_c roots ['0.013121461']  [6s]
+  r 0.45: nbar_c roots ['0.062877959']  [9s]
+  r  0.5: nbar_c roots ['0.2092282']  [11s]
+  r 0.55: nbar_c roots ['0.73927046']  [13s]
+  r  0.6: nbar_c roots ['44.221629']  [16s]
+  r 0.65: nbar_c roots []  [16s]
+
+[E2 done in 16.2s]
+
+######## out_E3.txt
+
+==============================================================================
+E3 I model: b(1) = 0 at nbar_1; sign map of the heterodyne-key slope; y0 at large nbar
+==============================================================================
+  b(1) = 0 at nbar_1 = 0.3178466865
+  nbar 0.005: b(0) -0.0046352418  b(1) 0.24943312
+  nbar 0.01: b(0) -0.0036743451  b(1) 0.28035881
+  nbar 0.02: b(0) -0.0020011748  b(1) 0.28973314
+  nbar 0.03: b(0) -0.0005216272  b(1) 0.28304142
+  nbar     2: eta*_empty 0.14861775  y0 0.14997128  [9s]
+  nbar     3: eta*_empty 0.19530179  y0 0.14960606  [9s]
+  nbar     5: eta*_empty 0.27445793  y0 0.15510637  [9s]
+  nbar    10: eta*_empty 0.41734183  y0 0.17447947  [10s]
+  nbar    30: eta*_empty 0.67391716  y0 0.25815568  [10s]
+  nbar   100: eta*_empty 0.87166605  y0 0.55412346  [10s]
+  nbar  1000: eta*_empty 0.98541139  y0 4.3631073  [10s]
+  minimum of y0 on [1, 10]: y0 = 0.14920993 at nbar = 2.52016  [17s]
+
+[E3 done in 17.4s]
+
+######## out_E3b.txt
+
+[E3b done in 0.0s]
+
+==============================================================================
+E3b I model: upper end of the heterodyne-key window, b(1) = 0 at large nbar (nbar_2)
+==============================================================================
+  nbar 100: b(1) -0.33907121
+  nbar 150: b(1) -0.17878557
+  nbar 200: b(1) -0.017354362
+  nbar 300: b(1) 0.30665949
+  b(1) = 0 at nbar_2 = 205.36485  [7s]
+
+[E3b done in 7.5s]
+
+######## out_indep.txt
+== H model
+  nbar_c(r 0.5) = 0.209093   (lscore: 0.2092282)
+  x-homodyne slope / heterodyne slope at nbar 1, r 0.5: 0.999994   (L0a: 1)
+  r 1, nbar   0: slope -0.051691   (lscore: -0.0516 / -0.0480 / -0.0457 / -0.0453)
+  r 1, nbar   1: slope -0.048020   (lscore: -0.0516 / -0.0480 / -0.0457 / -0.0453)
+  r 1, nbar  10: slope -0.045689   (lscore: -0.0516 / -0.0480 / -0.0457 / -0.0453)
+  r 1, nbar 100: slope -0.045340   (lscore: -0.0516 / -0.0480 / -0.0457 / -0.0453)
+  r 0.25, nbar 0: slope 0.002595   (lscore: +0.002595)
+  r_lo = 0.35587   (ldiag E2: 0.3558132)   [1s]
+== I model
+  nbar_c^I = 0.033738   (lscore: 0.0337495)
+  nbar_1 (b(1) = 0) = 0.317848   (ldiag E3: 0.3178467)
+  y0(nbar 10) by bisection on the slope = 0.174479   (lscore: 0.1744795)
+  b(0.5)/((b(0)+b(1))/2) at nbar 10: 1.000001   (L0b: 1)
+[indep done in 1.0s]
+
+######## indep_l step-size study (unregistered, run after indep_l.py): h, nbar_c(r 0.5), slope(r 1, nbar 0)
+1e-06 0.2092155690304935 -0.051645412571521554
+1e-07 0.20909277787432073 -0.051690733499087926
+1e-08 0.2081385671161115 -0.05214315229595812
+1e-09 0.16718749860301613 -0.056669516301788285
+
+# wall times (s):
+# out_checks rc=0 4.615094107s
+# out_L12 rc=0 5.756932377s
+# out_L345 rc=0 31.015943951s
+# out_E1 rc=0 27.585789314s
+# out_E2 rc=0 16.225922081s
+# out_E3 rc=0 17.482176601s
+# out_E3b rc=0 7.573855289s
+# out_indep rc=0 1.127029335s

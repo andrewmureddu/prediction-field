@@ -1,0 +1,302 @@
+# Batch U output: everything the scripts printed (29 Nov 2026, numpy 2.5.3, scipy 1.18.1, Python 3.13.18)
+# ocore.py and qcore.py byte-exact against the release-1.1 hashes (861edcbf..., e5124cae...); rcore.py transcribed from the project copy.
+
+## bringup.py (bring-up, before scoring; unscored random points: polar-chart round trip, timing). Rerun at the end to capture its output.
+roundtrip 4.973799150320701e-14 3.9968028886505635e-15 (1.0, 0.29999999999999993)
+roundtrip 5.684341886080802e-14 4.6153533375696534e-15 (1.0, 0.29999999999999993)
+roundtrip 2.7852720130283615e-14 5.183384431995729e-15 (1.0, 0.29999999999999993)
+per eval us 55.94348907470703
+n starts 49
+3 starts 1.0545835494995117 s
+
+## out_checks (uscore.py checks)
+=== uscore section checks  start 07:59:10 UTC ===
+U0a point 0: d_gen = 0.222699000029123  d_mix(direct) = 0.222699000029124  d_mix(packed z) = 0.222699000029121  diffs 8.9e-16 -1.6e-15
+U0a point 1: d_gen = 0.161950635659004  d_mix(direct) = 0.161950635659002  d_mix(packed z) = 0.161950635659877  diffs -2.0e-15 8.7e-13
+U0a point 2: d_gen = 0.318719248464506  d_mix(direct) = 0.318719248464506  d_mix(packed z) = 0.318719248464506  diffs -6.7e-16 -6.7e-16
+U0b (1, 0.005): G_hom = 3.940372e-02  eta*_hom = 0.099192905103  theta* = 1.41655732  c* = 6.4319
+U0b d_hom_th = 0.050000000111  d_mix(hom seed, s = 8, omega = (1, 0)) = 0.050000001198  diff = 1.09e-09
+U0c x = 0.2: d_mix(both discarded) = 0.052110274903  I0(eta) = 0.052110274903  diff = 0.00e+00
+U0c x = 1.0: d_mix(both discarded) = 0.052110274903  I0(eta) = 0.052110274903  diff = 8.88e-16
+U0d y = 1e-4: eta*_hom = 0.095511615793  theta* = 1.54787498  G_hom/y = 8.289304  delta_hom - I0 = -4.427624e-05
+U0d   passive mode (x and p of cos th F - sin th R), s0 = 0.0: delta - I0 = 5.716883e-05  ratio to hom = -1.29119
+U0d   passive mode (x and p of cos th F - sin th R), s0 = 0.5: delta - I0 = 1.027677e-05  ratio to hom = -0.23211
+U0d   passive mode (x and p of cos th F - sin th R), s0 = 1.0: delta - I0 = -2.010031e-05  ratio to hom = 0.45398
+U0d   passive mode (x and p of cos th F - sin th R), s0 = 8.0: delta - I0 = -4.427621e-05  ratio to hom = 1.00000
+U0d   TMS mode (x_F - k x_R, p_F + k p_R), phi = -0.022929, s0 = 0.0: delta - I0 = -4.431177e-05  ratio to hom = 1.00080
+U0d   TMS mode (x_F - k x_R, p_F + k p_R), phi = -0.022929, s0 = 0.5: delta - I0 = -4.430418e-05  ratio to hom = 1.00063
+U0d   TMS mode (x_F - k x_R, p_F + k p_R), phi = -0.022929, s0 = 1.0: delta - I0 = -4.429116e-05  ratio to hom = 1.00034
+U0d   TMS mode (x_F - k x_R, p_F + k p_R), phi = -0.022929, s0 = 8.0: delta - I0 = -4.427624e-05  ratio to hom = 1.00000
+=== section checks done in 2.9 s ===
+
+## out_u12 (uscore.py u12)
+=== uscore section u12  start 07:59:22 UTC ===
+U1 (nb, y) = (0.03, 0.01): G_q recomputed = 0.144763  eta*_q recomputed = 0.0298713098 (registered 0.0298713098)
+U1   min delta_hom(eta*_q) = 0.0532003930 (x* = 1.0000, theta* = 1.01781)
+U1   min delta_mix(eta*_q) = 0.0512544646  margin = +1.2545e-03  (R pure-seed margin +1.4058e-03; band [1.300e-03, 1.4058e-03])  -> SNAP
+U1   optimum: x = 1.00000  omega = (0.000000, 1.000000)  s_max = 1.476  (62 starts, 63 s)
+U1   z* = [1.570796, 2.861036, 1.211453, -0.460258, 1.510121, -0.024623, -0.068731, -0.691368, 1.204653, 0.30412, -0.084313, 1.570796, -0.0]
+U2 (nb, y) = (0.06, 0.001): G_q recomputed = 0.025398  eta*_q recomputed = 0.0311876773 (registered 0.0311876773)
+U2   min delta_hom(eta*_q) = 0.0503897155 (x* = 1.0000, theta* = 1.23157)
+U2   min delta_mix(eta*_q) = 0.0502235253  margin = +2.2353e-04  (R pure-seed margin +3.7937e-04; band [2.000e-04, 3.7937e-04])  -> HOLD
+U2   optimum: x = 1.00000  omega = (0.000000, 1.000000)  s_max = 0.692  (62 starts, 62 s)
+U2   z* = [1.570796, 0.082401, -1.029792, -0.649482, -1.978263, 0.171739, -0.04194, -0.278557, 0.435594, -0.01947, -0.295516, 1.570796, 0.0]
+=== section u12 done in 125.2 s ===
+
+## out_u3 (uscore.py u3)
+=== uscore section u3  start 07:59:22 UTC ===
+U3 G_hom(1, 0.005) recomputed = 3.940372e-02  theta* = 1.416557  x* = 1.0
+      eta = 0.101449142833  min delta = 0.051194775347  (full)
+      eta = 0.095432508886  min delta = 0.047803712161  (warm)
+      eta = 0.098440825859  min delta = 0.049495553058  (warm)
+      eta = 0.099944984346  min delta = 0.050344238777  (warm)
+      eta = 0.099192905103  min delta = 0.049919664908  (warm)
+      eta = 0.099568944724  min delta = 0.050131894045  (warm)
+      eta = 0.099380924914  min delta = 0.050025765032  (warm)
+      eta = 0.099286915008  min delta = 0.049972711359  (warm)
+      eta = 0.099333919961  min delta = 0.049999237293  (warm)
+      eta = 0.099357422437  min delta = 0.050012500937  (warm)
+      eta = 0.099345671199  min delta = 0.050005869059  (warm)
+      eta = 0.099339795580  min delta = 0.050002553162  (warm)
+      eta = 0.099336857770  min delta = 0.050000895224  (warm)
+      eta = 0.099335388866  min delta = 0.050000066258  (warm)
+      eta = 0.099334654413  min delta = 0.049999651775  (warm)
+      eta = 0.099335021639  min delta = 0.049999859016  (warm)
+      eta = 0.099335205252  min delta = 0.049999962637  (warm)
+      eta = 0.099335297059  min delta = 0.050000014447  (warm)
+      eta = 0.099335251156  min delta = 0.049999988542  (warm)
+      eta = 0.099335274107  min delta = 0.050000001495  (warm)
+      eta = 0.099335262632  min delta = 0.049999995018  (warm)
+      eta = 0.099335268369  min delta = 0.049999998256  (warm)
+U3 G_mix = 4.089552e-02  eta*_mix = 0.099335271238  G_mix/G_ref = 1.037859  band [1.0, 1.01]  -> SNAP
+U3   optimum: x = 1.00000  omega = (1.000000, 0.000000)  s_max = 0.640  delta at 0.9999999 eta* = 0.0499999943  (61 starts, 125 s)
+U3   z* = [1.570796, -1.52486, 0.312518, -0.645715, 0.735386, -0.007316, -0.527015, -0.015086, -0.006322, 0.29655, 0.150323, 0.0, 1.570796]
+=== section u3 done in 126.4 s ===
+
+## out_u4 (uscore.py u4)
+=== uscore section u4  start 08:01:28 UTC ===
+U4 G_pair = 0.017797 (c* = 1.0000, x* = 0.1759)  G_hom = 0.017548 (theta* = 1.23089, x* = 1.0000)  max = 0.017797
+      eta = 0.031281277604  min delta = 0.050376491558  (full)
+      eta = 0.030415199971  min delta = 0.048961050807  (warm)
+      eta = 0.030848238788  min delta = 0.049668786142  (warm)
+      eta = 0.031064758196  min delta = 0.050022642663  (warm)
+      eta = 0.030956498492  min delta = 0.049845715347  (warm)
+      eta = 0.031010628344  min delta = 0.049934179242  (warm)
+      eta = 0.031037693270  min delta = 0.049978411012  (warm)
+      eta = 0.031051225733  min delta = 0.050000526853  (warm)
+      eta = 0.031044459501  min delta = 0.049989468936  (warm)
+      eta = 0.031047842617  min delta = 0.049994997895  (warm)
+      eta = 0.031049534175  min delta = 0.049997762374  (warm)
+      eta = 0.031050379954  min delta = 0.049999144613  (warm)
+      eta = 0.031050802843  min delta = 0.049999835733  (warm)
+      eta = 0.031051014288  min delta = 0.050000181293  (warm)
+      eta = 0.031050908566  min delta = 0.050000008513  (warm)
+      eta = 0.031050855705  min delta = 0.049999922123  (warm)
+      eta = 0.031050882135  min delta = 0.049999965318  (warm)
+      eta = 0.031050895351  min delta = 0.049999986915  (warm)
+      eta = 0.031050901958  min delta = 0.049999997714  (warm)
+      eta = 0.031050905262  min delta = 0.050000003114  (warm)
+      eta = 0.031050903610  min delta = 0.050000000414  (warm)
+U4 G_mix = 2.090083e-02  eta*_mix = 0.031050902784  G_mix/G_ref = 1.174403  band [1.0, 1.03]  -> KILL
+U4   optimum: x = 1.00000  omega = (1.000000, 0.000000)  s_max = 1.714  delta at 0.9999999 eta* = 0.0499999940  (58 starts, 157 s)
+U4   z* = [1.570796, -1.318539, 3.267809, -0.092101, -0.461209, -0.098206, 0.697337, -0.167217, -0.083409, 1.520262, -0.220705, 0.0, 1.570796]
+=== section u4 done in 160.2 s ===
+
+## out_u5 (uscore.py u5)
+=== uscore section u5  start 08:01:29 UTC ===
+U5 G_bell(1, 1) recomputed = 5.024897  x* = 0.9881692803578874
+      eta = 0.862694160010  min delta = 0.908885623580  (full)
+      eta = 0.095432508886  min delta = -0.000000000000  (warm)
+      eta = 0.479063334448  min delta = -0.000000000000  (warm)
+      eta = 0.670878747229  min delta = 0.221427369186  (warm)
+      eta = 0.574971040839  min delta = 0.050000244733  (warm)
+      eta = 0.527017187643  min delta = 0.007853004894  (warm)
+      eta = 0.550994114241  min delta = 0.024919265814  (warm)
+      eta = 0.562982577540  min delta = 0.036506480090  (warm)
+      eta = 0.568976809189  min delta = 0.043019592584  (warm)
+      eta = 0.571973925014  min delta = 0.046451975237  (warm)
+      eta = 0.573472482926  min delta = 0.048211682675  (warm)
+      eta = 0.574221761882  min delta = 0.049102363968  (warm)
+      eta = 0.574596401361  min delta = 0.049550405289  (warm)
+      eta = 0.574783721100  min delta = 0.049775100353  (warm)
+      eta = 0.574877380969  min delta = 0.049887616391  (warm)
+      eta = 0.574924210904  min delta = 0.049943916525  (warm)
+      eta = 0.574947625871  min delta = 0.049972077119  (warm)
+      eta = 0.574959333355  min delta = 0.049986160048  (warm)
+      eta = 0.574965187097  min delta = 0.049993202170  (warm)
+      eta = 0.574968113968  min delta = 0.048000399610  (warm)
+      eta = 0.574969577403  min delta = 0.045834005170  (warm)
+      eta = 0.574970309121  min delta = 0.045805476354  (warm)
+      eta = 0.574970674980  min delta = 0.045805888555  (warm)
+      eta = 0.574970857909  min delta = 0.045806094656  (warm)
+      eta = 0.574970949374  min delta = 0.045806197706  (warm)
+      eta = 0.574970995106  min delta = 0.045806249232  (warm)
+      eta = 0.574971017972  min delta = 0.045806274995  (warm)
+      eta = 0.574971029406  min delta = 0.045806287876  (warm)
+      eta = 0.574971035122  min delta = 0.045806294317  (warm)
+U5 G_mix = 5.024897e+00  eta*_mix = 0.574971037980  G_mix/G_ref = 1.000000  band [1.0, 1.01]  -> below band (ratio < 1.0)
+U5   optimum: x = 0.98796  omega = (0.999752, 0.000000)  s_max = 3.330  delta at 0.9999999 eta* = 0.0458062328  (54 starts, 177 s)
+U5   z* = [1.460834, 3.241595, -0.052593, -0.356625, 2.316106, -0.12045, -0.279093, -0.253451, -0.529054, 0.690309, 3.154356, 0.015744, 1.570796]
+=== section u5 done in 177.6 s ===
+
+## probe_u5.py (bring-up probe after u5 ran: is u5's final delta = 0.0458 < eps an artefact? Vc is physical; rerun at the end to capture its output)
+x 0.9879568587907365 om (0.9997521402255296, 1.3858092396776088e-15) svd S [27.94686378 22.83523576  0.04379197  0.03578219] cond 781.0271952017654
+S Om S^T - Om max 1.0748400996662708e-13  S Si - I 1.1457501614131615e-13
+eta=0.574971 d_mix=0.0458062328  symplectic eigs of Vc=[1.00437341 1.01275573]  min eig(Vc+iOm)=4.347e-03
+eta=0.500000 d_mix=0.0002602281  symplectic eigs of Vc=[1.00512674 1.01275331]  min eig(Vc+iOm)=5.127e-03
+eta=0.300000 d_mix=0.1774618984  symplectic eigs of Vc=[1.00726419 1.01319191]  min eig(Vc+iOm)=7.072e-03
+
+## out_sup_u5 (uscore_sup.py u5: scoring repair, sup scan with full searches; criteria unchanged)
+=== uscore_sup u5 start 08:06:59 UTC ===
+u5: bisection value eta* = 0.574971037980 (G = 5.024897e+00); reference G = 5.024897e+00; eta*_empty = 0.095432508886
+   eta = 0.57497104  min delta_mix = 0.0458062975  (<= eps)  x = 0.9880 omega = (0.9997, 0.0000) s_max = 3.330
+   eta = 0.62184966  min delta_mix = 0.1122965485  (>  eps)  x = 0.9794 omega = (0.9997, 0.0000) s_max = 3.077
+   eta = 0.66872828  min delta_mix = 0.2057128015  (>  eps)  x = 0.9700 omega = (0.9997, 0.0000) s_max = 2.912
+   eta = 0.71560690  min delta_mix = 0.3265131224  (>  eps)  x = 0.9665 omega = (0.7703, 0.0000) s_max = 2.737
+   eta = 0.76248552  min delta_mix = 0.4763477177  (>  eps)  x = 0.9558 omega = (0.7577, 0.0000) s_max = 2.630
+   eta = 0.80936414  min delta_mix = 0.6580356066  (>  eps)  x = 0.9409 omega = (0.7411, 0.0000) s_max = 2.532
+   eta = 0.85624276  min delta_mix = 0.8757849042  (>  eps)  x = 0.9157 omega = (0.7272, 0.0000) s_max = 2.427
+   eta = 0.90312138  min delta_mix = 1.1356873181  (>  eps)  x = 0.8620 omega = (0.7103, 0.0000) s_max = 2.299
+   eta = 0.95000000  min delta_mix = 1.4467545924  (>  eps)  x = 0.6679 omega = (0.7063, 0.0000) s_max = 2.100
+U5 (sup scan) eta*_mix = 0.5786184925  G_mix = 5.063117e+00  G_mix/G_ref = 1.007606  -> HOLD
+U5   at eta*: min delta = 0.0499999996  x = 0.98918  omega = (0.000000, 0.785938)  s_max = 3.457
+U5   z* = [1.466582, -1.402046, 0.953866, -2.160306, -0.010431, -1.261824, 0.918135, -3.097656, -0.060972, -0.006023, -0.064632, 1.570796, 0.481003]
+=== uscore_sup u5 done in 2087.4 s ===
+
+## out_sup_u3 (uscore_sup.py u3: scoring repair, sup scan with full searches; criteria unchanged)
+=== uscore_sup u3 start 08:07:06 UTC ===
+u3: bisection value eta* = 0.099335271238 (G = 4.089552e-02); reference G = 3.940372e-02; eta*_empty = 0.095432508886
+   eta = 0.09933527  min delta_mix = 0.0499999999  (<= eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.640
+   eta = 0.10444606  min delta_mix = 0.0528949418  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.737
+   eta = 0.10955685  min delta_mix = 0.0558114477  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.282
+   eta = 0.11466764  min delta_mix = 0.0587497468  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.684
+   eta = 0.11977842  min delta_mix = 0.0617100759  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.147
+   eta = 0.12488921  min delta_mix = 0.0646926785  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.703
+   eta = 0.13000000  min delta_mix = 0.0676978045  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.141
+U3 (sup scan) eta*_mix = 0.0993352712  G_mix = 4.089552e-02  G_mix/G_ref = 1.037859  -> SNAP
+U3   at eta*: min delta = 0.0499999999  x = 1.00000  omega = (1.000000, 0.000000)  s_max = 0.790
+U3   z* = [1.570798, -1.513763, -3.079782, -2.393017, 2.431437, -0.006075, -0.567049, -0.021872, 0.010219, -0.511096, -0.144245, -0.0, 1.570796]
+=== uscore_sup u3 done in 1239.4 s ===
+
+## out_sup_u4 (uscore_sup.py u4: scoring repair, sup scan with full searches; criteria unchanged)
+=== uscore_sup u4 start 08:27:46 UTC ===
+u4: bisection value eta* = 0.031050902784 (G = 2.090083e-02); reference G = 1.779697e-02; eta*_empty = 0.030415199971
+   eta = 0.03105090  min delta_mix = 0.0499999991  (<= eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 1.714
+   eta = 0.03337575  min delta_mix = 0.0537989859  (>  eps)  x = 1.0000 omega = (0.0000, 1.0000) s_max = 0.881
+   eta = 0.03570060  min delta_mix = 0.0575969404  (>  eps)  x = 1.0000 omega = (0.0000, 1.0000) s_max = 2.071
+   eta = 0.03802545  min delta_mix = 0.0613937395  (>  eps)  x = 1.0000 omega = (0.0000, 1.0000) s_max = 1.970
+   eta = 0.04035030  min delta_mix = 0.0651892875  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 4.169
+   eta = 0.04267515  min delta_mix = 0.0689835100  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.375
+   eta = 0.04500000  min delta_mix = 0.0727763493  (>  eps)  x = 1.0000 omega = (1.0000, 0.0000) s_max = 2.076
+U4 (sup scan) eta*_mix = 0.0310509028  G_mix = 2.090083e-02  G_mix/G_ref = 1.174403  -> KILL
+U4   at eta*: min delta = 0.0499999991  x = 1.00000  omega = (1.000000, 0.000000)  s_max = 0.776
+U4   z* = [1.570797, -1.46851, -3.213046, -2.161513, 2.191311, -0.056143, -0.386666, 0.129196, 0.010768, -0.439293, -0.377476, -0.0, 1.570796]
+=== uscore_sup u4 done in 1799.2 s ===
+
+## indep_u.py a
+=== indep_u a start 08:06:20 UTC ===
+(n, y) = (0.03, 0.01): eta*_q = 0.0298713098  delta_mix reported = 0.0512544646  physical route = 0.0512544646  diff = 6.55e-15  margin = +1.2545e-03
+   Powell from there: min delta = 0.0512544646  margin = +1.2545e-03  x = 1.00000  omega = (0.00000, 1.00000)
+(n, y) = (0.06, 0.001): eta*_q = 0.0311876773  delta_mix reported = 0.0502235253  physical route = 0.0502235253  diff = 3.55e-15  margin = +2.2353e-04
+   Powell from there: min delta = 0.0502235253  margin = +2.2353e-04  x = 1.00000  omega = (0.00000, 1.00000)
+=== indep_u a done in 0.6 s ===
+
+## indep_u.py b
+=== indep_u b start 09:00:09 UTC ===
+u3: using the sup scan optimum
+u3 (n, y) = (1.0, 0.005): reported G_mix = 4.089552e-02, eta* = 0.099335271238; physical delta at eta*(1 -+ 1e-6) = 0.0499999438, 0.0500000559
+   Powell at eta*(1 + 1e-6) from the optimum: min delta = 0.0500000559  (above eps by +5.59e-08)
+u4: using the sup scan optimum
+u4 (n, y) = (0.06, 0.001): reported G_mix = 2.090083e-02, eta* = 0.031050902784; physical delta at eta*(1 -+ 1e-6) = 0.0499999483, 0.0500000498
+   Powell at eta*(1 + 1e-6) from the optimum: min delta = 0.0500000498  (above eps by +4.98e-08)
+u5: using the sup scan optimum
+u5 (n, y) = (1.0, 1.0): reported G_mix = 5.063117e+00, eta* = 0.578618492483; physical delta at eta*(1 -+ 1e-6) = 0.0499993210, 0.0500006782
+   Powell at eta*(1 + 1e-6) from the optimum: min delta = 0.0500006782  (above eps by +6.78e-07)
+=== indep_u b done in 1.2 s ===
+
+## out_d1 (UNREGISTERED; udiag.py d1, first run, before the sup scans)
+=== udiag d1 (unregistered) start 08:03:20 UTC ===
+u_opt_0.03_0.01.npy: x = 1.00000  omega = (0.000000, 1.000000)
+   measured internal mode 1 (seed nu = 1.0000):  X ~ +0.6876 x_F -1.0000 x_R -0.2117 p_F -0.3079 p_R   |X| = 1.6715
+                                       P ~ -0.2117 x_F +0.3079 x_R -0.6876 p_F -1.0000 p_R   |P| = 1.6715
+   X: x_R/x_F = -1.45430 (p-part 3.08e-01);  P: p_R/p_F = +1.45430 (x-part 3.08e-01);  |X|/|P| = 1.0000
+u_opt_0.06_0.001.npy: x = 1.00000  omega = (0.000000, 1.000000)
+   measured internal mode 1 (seed nu = 1.0000):  X ~ -0.2850 x_F +0.7174 x_R -0.3972 p_F -1.0000 p_R   |X| = 1.1725
+                                       P ~ -0.3972 x_F +1.0000 x_R +0.2850 p_F +0.7174 p_R   |P| = 1.1725
+   X: x_R/x_F = -2.51752 (p-part 1.39e+00);  P: p_R/p_F = +2.51752 (x-part 1.39e+00);  |X|/|P| = 1.0000
+u_gopt_u3.npy: x = 1.00000  omega = (1.000000, 0.000000)
+   measured internal mode 0 (seed nu = 1.0000):  X ~ -0.0305 x_F +0.1920 x_R +0.1590 p_F +1.0000 p_R   |X| = 1.0256
+                                       P ~ +0.1590 x_F -1.0000 x_R +0.0305 p_F +0.1920 p_R   |P| = 1.0256
+   X: x_R/x_F = -6.28795 (p-part 5.21e+00);  P: p_R/p_F = +6.28796 (x-part 5.21e+00);  |X|/|P| = 1.0000
+=== udiag d1 done in 0.0 s ===
+
+## out_d1b (UNREGISTERED; udiag.py d1 rerun with the sup-scan optima)
+=== udiag d1 (unregistered) start 09:00:09 UTC ===
+u_opt_0.03_0.01.npy: x = 1.00000  omega = (0.000000, 1.000000)
+   measured internal mode 1 (seed nu = 1.0000):  X ~ +0.6876 x_F -1.0000 x_R -0.2117 p_F -0.3079 p_R   |X| = 1.6715
+                                       P ~ -0.2117 x_F +0.3079 x_R -0.6876 p_F -1.0000 p_R   |P| = 1.6715
+   X: x_R/x_F = -1.45430 (p-part 3.08e-01);  P: p_R/p_F = +1.45430 (x-part 3.08e-01);  |X|/|P| = 1.0000
+u_opt_0.06_0.001.npy: x = 1.00000  omega = (0.000000, 1.000000)
+   measured internal mode 1 (seed nu = 1.0000):  X ~ -0.2850 x_F +0.7174 x_R -0.3972 p_F -1.0000 p_R   |X| = 1.1725
+                                       P ~ -0.3972 x_F +1.0000 x_R +0.2850 p_F +0.7174 p_R   |P| = 1.1725
+   X: x_R/x_F = -2.51752 (p-part 1.39e+00);  P: p_R/p_F = +2.51752 (x-part 1.39e+00);  |X|/|P| = 1.0000
+u_gopt_u3.npy: x = 1.00000  omega = (1.000000, 0.000000)
+   measured internal mode 0 (seed nu = 1.0000):  X ~ -0.0305 x_F +0.1920 x_R +0.1590 p_F +1.0000 p_R   |X| = 1.0256
+                                       P ~ +0.1590 x_F -1.0000 x_R +0.0305 p_F +0.1920 p_R   |P| = 1.0256
+   X: x_R/x_F = -6.28795 (p-part 5.21e+00);  P: p_R/p_F = +6.28796 (x-part 5.21e+00);  |X|/|P| = 1.0000
+u_gopt_u4.npy: x = 1.00000  omega = (1.000000, 0.000000)
+   measured internal mode 0 (seed nu = 1.0000):  X ~ -0.3978 x_F +1.0000 x_R -0.1539 p_F -0.3868 p_R   |X| = 1.1730
+                                       P ~ -0.1539 x_F +0.3868 x_R +0.3978 p_F +1.0000 p_R   |P| = 1.1730
+   X: x_R/x_F = -2.51412 (p-part 3.87e-01);  P: p_R/p_F = +2.51412 (x-part 3.87e-01);  |X|/|P| = 1.0000
+u_gopt_u5.npy: x = 0.98796  omega = (0.999752, 0.000000)
+   measured internal mode 0 (seed nu = 1.0002):  X ~ +0.8299 x_F -0.8273 x_R -1.0000 p_F -0.9968 p_R   |X| = 17.6829
+                                       P ~ +1.0000 x_F -0.9968 x_R +0.8299 p_F +0.8273 p_R   |P| = 17.6829
+   X: x_R/x_F = -0.99681 (p-part 1.20e+00);  P: p_R/p_F = +0.99681 (x-part 1.20e+00);  |X|/|P| = 1.0000
+u_sup_u3.npy: x = 1.00000  omega = (1.000000, 0.000000)
+   measured internal mode 0 (seed nu = 1.0000):  X ~ -0.0179 x_F +0.1125 x_R -0.1590 p_F -1.0000 p_R   |X| = 1.0256
+                                       P ~ -0.1590 x_F +1.0000 x_R +0.0179 p_F +0.1125 p_R   |P| = 1.0256
+   X: x_R/x_F = -6.28795 (p-part 8.89e+00);  P: p_R/p_F = +6.28795 (x-part 8.89e+00);  |X|/|P| = 1.0000
+u_sup_u4.npy: x = 1.00000  omega = (1.000000, 0.000000)
+   measured internal mode 0 (seed nu = 1.0000):  X ~ +0.1495 x_F -0.3759 x_R -0.3978 p_F -1.0000 p_R   |X| = 1.1730
+                                       P ~ -0.3978 x_F +1.0000 x_R -0.1495 p_F -0.3759 p_R   |P| = 1.1730
+   X: x_R/x_F = -2.51412 (p-part 2.66e+00);  P: p_R/p_F = +2.51413 (x-part 2.66e+00);  |X|/|P| = 1.0000
+u_sup_u5.npy: x = 0.98918  omega = (0.000000, 0.785938)
+   measured internal mode 1 (seed nu = 1.2724):  X ~ +0.6840 x_F -0.6820 x_R +1.0000 p_F +0.9970 p_R   |X| = 18.3372
+                                       P ~ -1.0000 x_F +0.9970 x_R +0.6840 p_F +0.6820 p_R   |P| = 18.3372
+   X: x_R/x_F = -0.99703 (p-part 1.46e+00);  P: p_R/p_F = +0.99703 (x-part 1.46e+00);  |X|/|P| = 1.0000
+=== udiag d1 done in 0.0 s ===
+
+## out_d4 (UNREGISTERED; udiag.py d4)
+=== udiag d4 (unregistered) start 08:43:34 UTC ===
+y = 0.01, n = 0.032: G_q = 0.132361  G_pair = 0.116129  margin_mix = +6.1979e-04  x = 1.0000
+y = 0.01, n = 0.0335: G_q = 0.123700  G_pair = 0.116612  margin_mix = +1.7626e-04  x = 1.0000
+   no sign change on (0.032, 0.0335)
+y = 0.001, n = 0.0625: G_q = 0.020750  G_pair = 0.017247  margin_mix = +1.2811e-05  x = 1.0000
+y = 0.001, n = 0.0645: G_q = 0.017422  G_pair = 0.016824  margin_mix = -1.3740e-04  x = 1.0000
+   sign change between 0.0625 and 0.0645; linear estimate n_x(mix) = 0.06267
+=== udiag d4 done in 249.8 s ===
+
+## out_d5 (UNREGISTERED; udiag.py d5)
+=== udiag d5 (unregistered) start 08:47:44 UTC ===
+(n, y) = (0.03, 0.01): 46 starts: min delta_mix(eta*_q) = 0.0512544646  margin = +1.2545e-03  x = 1.0000 omega = (1.0000, 0.0000) s_max = 0.950  (58 s)
+(n, y) = (0.06, 0.001): 46 starts: min delta_mix(eta*_q) = 0.0502235253  margin = +2.2353e-04  x = 1.0000 omega = (1.0000, 0.0000) s_max = 2.730  (56 s)
+=== udiag d5 done in 114.2 s ===
+
+## out_d2 (UNREGISTERED; udiag.py d2)
+=== udiag d2 (unregistered) start 09:00:11 UTC ===
+(0.03, 0.01): G_mix = 0.118453  G_pair = 0.115395  G_hom = 0.077882  G_q = 0.144763  G_mix/G_pair = 1.02649  G_mix/G_q = 0.81825
+   optimum x = 1.00000 omega = (8.351389706642313e-16, 0.9999999999999893) s_max = 0.982
+=== udiag d2 done in 168.0 s ===
+
+## out_d3 (UNREGISTERED; udiag.py d3)
+=== udiag d3 (unregistered) start 09:00:11 UTC ===
+n = 1, y = 0.001: G_hom = 8.208534e-03 (G/y = 8.2085)  G_mix = 8.273690e-03 (G/y = 8.2737)  ratio = 1.00794  (ratio - 1)/y = 7.938
+n = 1, y = 0.02: G_hom = 1.390704e-01 (G/y = 6.9535)  G_mix = 1.575146e-01 (G/y = 7.8757)  ratio = 1.13263  (ratio - 1)/y = 6.631
+=== udiag d3 done in 292.0 s ===
+
+## inline independent evaluation of the u5 bisection optimum (python -c loading indep_u.d_phys, 08:06 UTC, after u5 ran)
+=== indep_u none start 08:06:20 UTC ===
+=== indep_u none done in 0.0 s ===
+0.3 0.17746189839319984
+0.5 0.0002602280611220531
+0.574971 0.045806254745518804

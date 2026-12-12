@@ -1,0 +1,33 @@
+# Output of claude/mixed_records.py, run 2026-10-11 ~11:10 UTC. predictions_gauss_c.md sha256 verified: 01a56579e9f03f95e353270e6bded5e69d1ad303c3ba1e8459ec94963904513d
+# Note: the 'S keeps ... of its excess energy' column is a broken diagnostic (QND back-action heats S, so it exceeds 1 at small lambda); not a scored line.
+
+==============================================================================
+X0 checks: symplectic gates; lambda = 0 and 1 reproduce the QND and loss reductions (N = 6)
+==============================================================================
+  symplectic error 1.1e-16   QND match 4.1e-14   loss match 1.0e-13   fast-entropy check 5.3e-15
+  X0 PASS
+
+==============================================================================
+Thresholds N*(lambda) on the fragment family (g = 0.3 per collision, r = 0.5)
+==============================================================================
+  lambda 0    : N* =  555  N* g^2 =  49.95  best odd       delta = 0.0500  I_tr = 0.964  S keeps 46.988 of its excess energy  2Ic = 0.0254  [record]  (no window just below: True)   41s
+  lambda 0.01 : N* =  534  N* g^2 =  48.06  best even      delta = 0.0500  I_tr = 0.958  S keeps 35.055 of its excess energy  2Ic = 0.0128  [record]  (no window just below: True)   78s
+  lambda 0.02 : N* =  487  N* g^2 =  43.83  best odd       delta = 0.0499  I_tr = 0.943  S keeps 26.231 of its excess energy  2Ic = 0.0000  [record]  (no window just below: True)   111s
+  lambda 0.03 : N* =  438  N* g^2 =  39.42  best even      delta = 0.0498  I_tr = 0.918  S keeps 20.337 of its excess energy  2Ic = 0.0000  [record]  (no window just below: True)   136s
+  lambda 0.05 : N* =  358  N* g^2 =  32.22  best even      delta = 0.0499  I_tr = 0.847  S keeps 13.503 of its excess energy  2Ic = 0.0000  [record]  (no window just below: True)   151s
+  lambda 0.07 : N* =  303  N* g^2 =  27.27  best odd       delta = 0.0497  I_tr = 0.761  S keeps 9.841 of its excess energy  2Ic = 0.0000  [record]  (no window just below: True)   162s
+  lambda 0.1  : N* =  246  N* g^2 =  22.14  best even      delta = 0.0499  I_tr = 0.635  S keeps 6.754 of its excess energy  2Ic = 0.0000  [record]  (no window just below: True)   168s
+  lambda 0.15 : N* =  189  N* g^2 =  17.01  best odd       delta = 0.0498  I_tr = 0.468  S keeps 4.168 of its excess energy  2Ic = 0.0000  [between]  (no window just below: True)   172s
+  lambda 0.2  : N* =  154  N* g^2 =  13.86  best odd       delta = 0.0499  I_tr = 0.356  S keeps 2.825 of its excess energy  2Ic = 0.0000  [between]  (no window just below: True)   176s
+  lambda 0.3  : N* =  114  N* g^2 =  10.26  best odd       delta = 0.0487  I_tr = 0.225  S keeps 1.481 of its excess energy  2Ic = 0.0000  [between]  (no window just below: True)   178s
+  lambda 0.5  : N* =   74  N* g^2 =   6.66  best even      delta = 0.0495  I_tr = 0.129  S keeps 0.479 of its excess energy  2Ic = 0.0234  [emptying]  (no window just below: True)   179s
+  lambda 1    : N* =   39  N* g^2 =   3.51  best odd       delta = 0.0472  I_tr = 0.082  S keeps 0.028 of its excess energy  2Ic = 0.0345  [emptying]  (no window just below: True)   179s
+
+==============================================================================
+Scoring
+==============================================================================
+  X1 endpoints: lambda 0: N*g^2 = 49.95 (vs 49.9), I_tr = 0.964;  lambda 1: I_tr = 0.082   HOLDS
+  X2 lambda_c (largest record-type lambda) = 0.1   HOLDS
+  X3 grid points strictly between record and emptying: [0.15, 0.2, 0.3]   SNAPS
+  X4 N* non-increasing in lambda: True  rises at []   HOLDS
+  X5 bound check: 0 violations in 7185 fragment evaluations   PASS

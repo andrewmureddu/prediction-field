@@ -1,0 +1,100 @@
+##### noise_key.py
+
+==============================================================================
+K0a the thermal state is the vacuum state plus classical noise; the two models share their marginals
+==============================================================================
+  200 random (r, eta, x, nbar): max |V_shared - thermal_loss covariance| = 1.8e-15;  marginals I(Q:S'), I(Q:F) differ by at most 0.0e+00 bits;  noise entries vs formula 4.9e-16
+  K0a PASS
+
+==============================================================================
+K0b a pure noise key: I(Q:S'|R) = I(Q:S'|E)  (R = purifier of the thermal mode, E = all the lost light)
+==============================================================================
+  20 random (r, eta, nbar): worst difference 1.1e-12 bits   K0b PASS
+  eta = 0.03, nbar = 0.5: nothing held 0.0226;  purifier only 0.2142;  all the light 0.2142
+
+==============================================================================
+K1/K5 does private noise hurt?  J(x) = delta(x) - I(Q:S') at r = 0.5
+==============================================================================
+  eta*_empty: nbar 0.5: 0.0651, nbar 1.0: 0.0954, nbar 2.0: 0.1486   (addendum F: 0.0651, 0.0954, 0.1486)
+   nbar   eta      I0       max J_sh   at x    max J_pr     at x    min J_pr    at x    J_pr(1)     J_sh(1)    J_pr(1)/J_sh(1)
+    0.5   0.0300   0.0226   +0.1916    1.00    +1.73e-02   1.00    -0.0001    0.24    +0.0173     +0.1916    +0.090
+    0.5   0.0651   0.0500   +0.3356    1.00    +2.58e-02   1.00    -0.0003    0.24    +0.0258     +0.3356    +0.077
+    1.0   0.0300   0.0150   +0.2872    1.00    +1.13e-02   1.00    +0.0000    0.00    +0.0113     +0.2872    +0.040
+    1.0   0.0954   0.0500   +0.6156    1.00    +1.85e-02   1.00    +0.0000    0.00    +0.0185     +0.6156    +0.030
+    2.0   0.0300   0.0091   +0.4288    1.00    +6.11e-03   1.00    +0.0000    0.00    +0.0061     +0.4288    +0.014
+    2.0   0.1486   0.0500   +1.0357    1.00    +9.63e-03   1.00    +0.0000    0.00    +0.0096     +1.0357    +0.009
+  K1: SNAPS
+  K5 share of the rise at x = 1, eta = 0.03 due to sharing: nbar 0.5: 91.0%, nbar 2: 98.6%   HOLDS
+
+==============================================================================
+K2 thresholds with private noise (r = 0.5, eps = 0.05 bits)
+==============================================================================
+  nbar = 0.5: eta*_any,private = 0.0654   eta*_empty = 0.0651   ratio 1.005   best share 0.237   (screened set is an interval from 0: True)
+  nbar = 1.0: eta*_any,private = 0.0954   eta*_empty = 0.0954   ratio 1.000   best share 0.000   (screened set is an interval from 0: True)
+  nbar = 2.0: eta*_any,private = 0.1486   eta*_empty = 0.1486   ratio 1.000   best share 0.000   (screened set is an interval from 0: True)
+  parts: band False, above False, falling False, below_vac True, tilt False
+  K2: SNAPS
+
+==============================================================================
+K3/K4 D(x) = delta_shared - delta_private over the grid
+==============================================================================
+  K3: 9090 grid points; smallest D = -7.88e-15 bits at (r, eta, nbar, x) = (0.5, 0.3, 0.01, np.float64(0.0))   HOLDS
+  K4: 30 profiles at r = 0.5; largest decrease of D between neighbouring x = 0.00e+00 bits   HOLDS
+
+==============================================================================
+Table (reported): defect against the share held, eta = 0.03, r = 0.5
+==============================================================================
+   nbar   model     x = 0      x = 0.1    x = 0.25   x = 0.5    x = 0.75   x = 0.9    x = 1.0  
+    0.0   shared    0.0866     0.0607     0.0530     0.0499     0.0530     0.0607     0.0866   
+    0.0   private   0.0866     0.0607     0.0530     0.0499     0.0530     0.0607     0.0866   
+    0.5   shared    0.0226     0.0251     0.0298     0.0419     0.0673     0.1048     0.2142   
+    0.5   private   0.0226     0.0226     0.0225     0.0228     0.0246     0.0285     0.0400   
+    2.0   shared    0.0091     0.0107     0.0141     0.0248     0.0564     0.1265     0.4379   
+    2.0   private   0.0091     0.0091     0.0092     0.0093     0.0099     0.0111     0.0152   
+
+##### noise_key_diag.py
+
+==============================================================================
+E1 K2's thresholds to more digits (private noise)
+==============================================================================
+  nbar = 0.5: eta*_empty = 0.065051   eta*_any,private = 0.065396   ratio 1.00531   best share 0.237
+  nbar = 1.0: eta*_empty = 0.095433   eta*_any,private = 0.095433   ratio 1.00000   best share 0.000
+  nbar = 2.0: eta*_empty = 0.148618   eta*_any,private = 0.148618   ratio 1.00000   best share 0.000
+
+==============================================================================
+E2 ratio eta*_any / eta*_empty (and best share) for four noise models, r = 0.5
+==============================================================================
+   nbar     shared                    private                   S' only                   F only                    
+     0.0   1.881 (0.0300, x 0.50)    1.881 (0.0300, x 0.50)    1.881 (0.0300, x 0.50)    1.881 (0.0300, x 0.50)    
+   0.003   1.583 (0.0298, x 0.48)    1.623 (0.0305, x 0.50)    1.635 (0.0308, x 0.48)    1.849 (0.0295, x 0.53)    
+    0.01   1.366 (0.0296, x 0.45)    1.449 (0.0314, x 0.50)    1.474 (0.0319, x 0.46)    1.801 (0.0288, x 0.57)    
+    0.03   1.140 (0.0297, x 0.35)    1.279 (0.0334, x 0.49)    1.321 (0.0345, x 0.43)    1.716 (0.0274, x 0.64)    
+     0.1   1.000 (0.0349, x 0.00)    1.117 (0.0389, x 0.46)    1.179 (0.0411, x 0.36)    1.575 (0.0252, x 0.74)    
+     0.2   1.000 (0.0438, x 0.00)    1.050 (0.0460, x 0.41)    1.119 (0.0490, x 0.31)    1.483 (0.0237, x 0.81)    
+     0.5   1.000 (0.0651, x 0.00)    1.005 (0.0654, x 0.24)    1.066 (0.0693, x 0.25)    1.371 (0.0219, x 0.89)    
+     1.0   1.000 (0.0954, x 0.00)    1.000 (0.0954, x 0.00)    1.042 (0.0995, x 0.21)    1.305 (0.0208, x 0.93)    
+     2.0   1.000 (0.1486, x 0.00)    1.000 (0.1486, x 0.00)    1.028 (0.1528, x 0.18)    1.259 (0.0201, x 0.97)    
+
+==============================================================================
+E3 J(x) = delta(x) - I(Q:S') at eta = 0.03, nbar = 0.5 (I(Q:S') differs for 'F only', where S' is noiseless)
+==============================================================================
+   model      I(Q:S')    x = 0.1    x = 0.25   x = 0.5    x = 0.75   x = 0.9    x = 1.0  
+   shared     0.0226    +0.0025    +0.0071    +0.0193    +0.0447    +0.0822    +0.1916  
+   private    0.0226    -0.0001    -0.0001    +0.0002    +0.0020    +0.0059    +0.0173  
+   S' only    0.0226    -0.0011    -0.0015    -0.0005    +0.0028    +0.0081    +0.0217  
+   F only     0.0866    -0.0019    -0.0049    -0.0108    -0.0170    -0.0187    -0.0073  
+   vacuum     0.0866    -0.0259    -0.0336    -0.0367    -0.0336    -0.0259    -0.0000  
+
+##### check/indep_g.py
+defect at eta = 0.03 (noise_key.py table: shared 0.0419, 0.2142 / private 0.0228, 0.0400 at nbar 0.5; private 0.0093, 0.0152 at nbar 2)
+  nbar 0.5: shared x = 0.5, 1: 0.0419, 0.2142   private x = 0.5, 1: 0.0228, 0.0400
+  nbar 2.0: shared x = 0.5, 1: 0.0248, 0.4379   private x = 0.5, 1: 0.0093, 0.0152
+K5, nbar 0.5: J_pr(1) = +0.0173, J_sh(1) = +0.1916, share due to sharing 91.0%   (noise_key.py: 91.0%)
+E3, noise on S' only, x = 1: J = +0.0217   (noise_key_diag.py: +0.0217)
+K2, nbar 0.5: private-noise threshold (noise_key_diag.py: eta*_empty 0.065051, eta*_any 0.065396, ratio 1.00531, share 0.237)
+  eta*_empty = 0.065051   eta*_any,private = 0.065396   ratio 1.00531   best share 0.238
+  nbar 1.0: 0.1% above eta*_empty = 0.095433, smallest private-noise defect over 401 shares = 0.05005 (nothing screens)
+  nbar 2.0: 0.1% above eta*_empty = 0.148618, smallest private-noise defect over 401 shares = 0.05006 (nothing screens)
+K3 spot check, D = shared - private >= 0 on 2,000 random (r, eta, nbar, x):
+  smallest D = +1.46e-06 bits
+

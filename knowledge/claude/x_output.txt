@@ -1,0 +1,160 @@
+### xbringup.py (unscored point, run before scoring)
+k tcore 0.98586245526925633238444271216  k xcore 0.98586245526925633238444271216
+het slope closed -0.015913007971272432075342077614  numerical -0.015913007971272432075342077614  rel 3.29e-39
+q slope closed -0.0425643423916120218649734918291  numerical -0.0425643423916120218649734918291  rel 2.73e-39
+0.0s
+
+### xscore.py checks
+# xscore.py checks  start 2026-12-01 08:04:14 UTC  mpmath 1.4.1
+== X0a: slope_het closed form vs tcore.slope('het') (numerical Richardson), eps = 0.05
+  r=0.5 nb=0.02: closed=-0.001952770333672971712370118 numerical=-0.001952770333672971712370118 rel=4.86e-39  |k diff|=7.78e-62
+  r=3.0 nb=2.0: closed=-1.56908233033755168399498 numerical=-1.56908233033755168399498 rel=1.99e-37  |k diff|=1.34e-59
+  r=8.0 nb=1101139.77297: closed=2.250814090380684919412902e-8 numerical=2.250814090380684919412902e-8 rel=2.06e-40  |k diff|=6.68e-64
+== X0b: semi-classical identity slope_het_SC/slope_q_SC = a/(a+1); classical reduction; tcore SC
+  r=0.5 nb=0.05 k=0.9: ratio - a/(a+1) = 0.0;  normal-mode form - classical reduction = -6.79e-82 (form 0.00220797064381)
+  r=2.0 nb=3.0 k=0.7: ratio - a/(a+1) = 1.05e-81;  normal-mode form - classical reduction = -1.1e-79 (form -6.48821045482)
+  r=6.0 nb=1000.0 k=0.98: ratio - a/(a+1) = 1.05e-81;  normal-mode form - classical reduction = 2.83e-75 (form -35074.4659575)
+  tcore SC q at (3, 2): closed=-1.882675181131588713550426 numerical=-1.882675181131588713550426 rel=3.04e-37
+  tcore SC het at (3, 2): closed=-1.568895984276323927958688 numerical=-1.568895984276323927958688 rel=2.06e-37
+== X0c: xcore reproduces T; formulas vs T's measured values (code sign convention)
+  X0c r=8 eps=0.05 q/Q dps=120: N=2221527.130127 n=1101139.52080082138245277995634
+      c1=-0.209789872921  slope@root=9.77e-116  (0.2s)
+  n_q0(8) rel diff vs T = 2.0e-22;  c1_Q(8) = -0.2097898729 (T: -0.2097899)
+  X0c r=6 eps=0.05 q/Q dps=80: N=40688.197856287 n=20167.5829928364508121788607986
+      c1=-0.209787342119  slope@root=-1.61e-77  (0.1s)
+  X0c r=6 eps=0.05 het/Q dps=80: N=40688.197856287 n=20167.582990770480205121603578
+      c1=-0.125726721293  slope@root=-6.98e-78  (0.1s)
+  kappa(6) = 0.1695927159 (T: 0.1695927)
+  eps=0.05: formula c1_Q=-0.2097899201 (T -0.2097899), c1_SC=-0.1260830154 (T -0.126083), c1_het=-0.1257282663 (T -0.125728), kappa=0.1695926795 = 0.1695926795 (T 0.1695927)
+  eps=1: formula c1_Q=-0.2424174785 (T -0.24242), c1_SC=-0.1464466094 (T -0.14645), c1_het=-0.1418252468 (T None), kappa=0.2428511302 = 0.2428511302 (T 0.24285)
+== X0d: r_lo from the n = 0 function f vs M's 0.3558131824; f vs slope_het at nb = 1e-30
+  r_lo(0.05) = 0.355813182393766  |diff vs M| = 6.23e-12
+  r=0.3: f0=0.0113220179016 slope_het(1e-30)=0.00145218403919 predicted from f0=0.00145218403919
+  r=0.5: f0=-0.0142343742689 slope_het(1e-30)=-0.00548727366735 predicted from f0=-0.00548727366735
+  r=1.0: f0=-0.0259173791221 slope_het(1e-30)=-0.051450774754 predicted from f0=-0.051450774754
+# checks done in 1.6s
+
+### xscore.py x12
+# xscore.py x12  start 2026-12-01 08:04:14 UTC  mpmath 1.4.1
+== X1/X2: eps = 3 bits; formulas c1_Q=-0.348941745107 c1_het=-0.189423948242 c1_SC=-0.184699031259
+  X12 r=6 eps=3 q/Q dps=80: N=40688.197856287 n=10627.5455558669414375274309617
+      c1=-0.348937457035  slope@root=-2.18e-76  (0.2s)
+  X12 r=6 eps=3 het/Q dps=80: N=40688.197856287 n=10627.5455519464965665119232474
+      c1=-0.189421620439  slope@root=8.19e-76  (0.2s)
+  X12 r=7 eps=3 q/Q dps=80: N=300650.571041402 n=78530.7247691739540324711611925
+      c1=-0.348941164794  slope@root=1.52e-75  (0.2s)
+  X12 r=7 eps=3 het/Q dps=80: N=300650.571041402 n=78530.7247686433795152707040643
+      c1=-0.189423633218  slope@root=-4.98e-76  (0.2s)
+  X12 r=8 eps=3 q/Q dps=120: N=2221527.130127 n=580271.125328345859437189169314
+      c1=-0.34894166657  slope@root=-1.21e-114  (0.3s)
+  X12 r=8 eps=3 het/Q dps=120: N=2221527.130127 n=580271.125328274053984625299867
+      c1=-0.189423905609  slope@root=3.41e-114  (0.3s)
+X1: c1(6,7,8) = ['-0.348937457', '-0.3489411648', '-0.3489416666']; c1inf(7,8) = -0.348941745107 (from 6,7: -0.348941745117);  |c1inf - registered -0.348942| = 2.55e-7;  |c1inf - exact formula| = 1.84e-13
+X1 verdict: HOLD
+X2: c1(6,7,8) = ['-0.1894216204', '-0.1894236332', '-0.1894239056']; c1inf(7,8) = -0.189423948242 (from 6,7: -0.189423948249);  |c1inf - registered -0.189424| = 5.18e-8;  |c1inf - exact formula| = 1.31e-13
+X2 verdict: HOLD
+# x12 done in 1.4s
+
+### xscore.py x3
+# xscore.py x3  start 2026-12-01 08:04:14 UTC  mpmath 1.4.1
+== X3: eps = 2 bits; kappa formula = 0.375
+  X3 r=6 eps=2 q/Q dps=80: N=40688.197856287 n=13562.3992925119225575687723587
+      c1=-0.288190902915  slope@root=-1.03e-76  (0.3s)
+  X3 r=6 eps=2 het/Q dps=80: N=40688.197856287 n=13562.399289439816382037367794
+      c1=-0.16319243901  slope@root=2.55e-76  (0.2s)
+  r=6: kappa(N) = 0.375004608066
+  X3 r=7 eps=2 q/Q dps=80: N=300650.571041402 n=100216.523681425926701323168231
+      c1=-0.288193965159  slope@root=-9.88e-76  (0.2s)
+  X3 r=7 eps=2 het/Q dps=80: N=300650.571041402 n=100216.523681010162341774191973
+      c1=-0.163194173042  slope@root=2.62e-75  (0.2s)
+  r=7: kappa(N) = 0.375000623645
+  X3 r=8 eps=2 q/Q dps=120: N=2221527.130127 n=740508.710042461825710113272064
+      c1=-0.28819437958  slope@root=-2.78e-115  (0.2s)
+  X3 r=8 eps=2 het/Q dps=120: N=2221527.130127 n=740508.710042405558122753649466
+      c1=-0.163194407714  slope@root=1.06e-114  (0.2s)
+  r=8: kappa(N) = 0.375000084401
+X3: kappa_inf(7,8) = 0.375; |kappa_inf - 0.375| = 3.72e-13
+X3 verdict: HOLD
+# x3 done in 1.3s
+
+### xscore.py x4
+# xscore.py x4  start 2026-12-01 08:04:14 UTC  mpmath 1.4.1
+== X4: r_lo at eps = 1 bit (n = 0 record function f)
+  f0(0.45) = 0.4059696105
+  f0(0.5) = 0.1944454544
+  f0(0.55) = 0.05636507415
+  f0(0.58) = -0.005525028428
+  f0(0.6) = -0.04058607285
+  f0(0.7) = -0.1664726151
+  r_min(1) = 0.318366711248
+  slope_het(nb=1e-30) at r_lo(1 +- 1e-6): -3.402e-7, 3.402e-7
+X4: r_lo(eps=1) = 0.577066324999 (registered [0.570, 0.584], hand 0.577)
+X4 verdict: HOLD
+# x4 done in 0.3s
+
+### xscore.py x5
+# xscore.py x5  start 2026-12-01 08:04:14 UTC  mpmath 1.4.1
+== X5: onset of n_c^het above r_lo = 0.355813182393766 (eps = 0.05)
+  r = r_lo(1 - 1e-4): 44 grid points n in [1e-12, 0.05]; slope_het < 0 at 0 of them; min slope = 1.041e-6
+  delta=1e-3: slope_het(1e-40)=-1.042e-5  n_c^het=2.50593965910034e-5  n_c/delta=0.025059397  n_c ln(1/delta)/delta=0.17310418  slope@root=-4.9e-61
+  delta=1e-4: slope_het(1e-40)=-1.041e-6  n_c^het=2.17171395476888e-6  n_c/delta=0.02171714  n_c ln(1/delta)/delta=0.20002225  slope@root=-1.0e-57
+  delta=1e-5: slope_het(1e-40)=-1.041e-7  n_c^het=1.92141069694753e-7  n_c/delta=0.019214107  n_c ln(1/delta)/delta=0.22121058  slope@root=-1.33e-56
+X5: local exponent p(1e-4, 1e-5) = 1.0531824 (p(1e-3, 1e-4) = 1.062168); help below r_lo: False
+X5 verdict: HOLD
+# x5 done in 2.1s
+
+### indep_x.py c1
+# indep_x.py c1  start 2026-12-01 08:06:20 UTC  mpmath 1.4.1
+== independent c1 and kappa at r = 7 (tcore numerical slopes, bisection to 1e-30)
+  eps=3 r=7: n_q0=78530.72476917395403247116119 n_het=78530.72476864337951527070406
+      c1_Q(7)=-0.348941164794 c1_het(7)=-0.189423633218 kappa(7)=0.610704117408  (5s)
+  eps=2 r=7: n_q0=100216.5236814259267013231682 n_het=100216.523681010162341774192
+      c1_Q(7)=-0.288193965159 c1_het(7)=-0.163194173042 kappa(7)=0.375000623645  (5s)
+# c1 done in 10.5s
+
+### indep_x.py rlo
+# indep_x.py rlo  start 2026-12-01 08:06:20 UTC  mpmath 1.4.1
+== independent r_lo (pure loss, findroot)
+  eps=0.05: r_lo = 0.355813182393766
+  eps=1: r_lo = 0.577066324998763
+# rlo done in 0.1s
+
+### indep_x.py onset
+# indep_x.py onset  start 2026-12-01 08:06:20 UTC  mpmath 1.4.1
+== independent onset check, r_lo = 0.355813182393766
+  r_lo(1 - 1e-4): tcore het slope > 0 at all n = 1e-12..1e-2: True
+  delta=1e-4: n_c^het (tcore) = 2.17171395476888e-6
+  delta=1e-5: n_c^het (tcore) = 1.92141069694753e-7
+# onset done in 3.9s
+
+### xdiag.py (unregistered)
+# xdiag.py start 2026-12-01 08:09:05 UTC
+== D1: formulas across eps, and the eps -> 0 limits (-5/24, -1/8, -1/12, 1/6)
+  eps=1e-8: c1_Q=-0.208333333622 c1_SC=-0.125000000217 curvature=-0.0833333334055 c1_het=-0.125000000144 kappa=0.166666667244
+  eps=0.01: c1_Q=-0.208622645275 c1_SC=-0.125216608277 curvature=-0.0834060369984 c1_het=-0.125144655754 kappa=0.167245793628
+  eps=0.2: c1_Q=-0.214310986204 c1_SC=-0.129330436208 curvature=-0.0849805499962 c1_het=-0.127987091932 kappa=0.178843553336
+  eps=0.5: c1_Q=-0.224046389483 c1_SC=-0.135803404216 curvature=-0.0882429852669 c1_het=-0.132829426357 kappa=0.199692824682
+  eps=1: c1_Q=-0.242417478528 c1_SC=-0.146446609407 curvature=-0.0959708691208 c1_het=-0.141825246762 kappa=0.242851130198
+  eps=2: c1_Q=-0.288194444444 c1_SC=-0.166666666667 curvature=-0.121527777778 c1_het=-0.163194444444 kappa=0.375
+  eps=3: c1_Q=-0.348941745107 c1_SC=-0.184699031259 curvature=-0.164242713848 c1_het=-0.189423948242 kappa=0.610702260396
+  eps=5: c1_Q=-0.540532720942 c1_SC=-0.212444723794 curvature=-0.328087997147 c1_het=-0.263163793879 kappa=1.84640452079
+  T D3 (r = 7): eps 0.01: -0.20862 / -0.12522 / -0.08341 / kappa 0.16725; 0.2: -0.21431 / -0.12933; 0.5: -0.22405 / -0.13580
+== D4: c2 in c1(N) = c1inf + c2/N, from r = 7, 8 (eps = 0.05, 1, 3)
+  eps=0.05: (c1(N) - c1inf)*N = 0.10489496 (r=7), 0.10489496 (r=8)
+  eps=1: (c1(N) - c1inf)*N = 0.12120879 (r=7), 0.12120875 (r=8)
+  eps=3: (c1(N) - c1inf)*N = 0.17447128 (r=7), 0.17447093 (r=8)
+== D2: the onset form above r_lo (eps = 0.05)
+  delta=1e-3: n_c=2.505939659e-5  n_c ln(1/n_c)/delta=0.26548581  n_c/delta=0.025059397
+  delta=1e-4: n_c=2.171713955e-6  n_c ln(1/n_c)/delta=0.28319137  n_c/delta=0.02171714
+  delta=1e-5: n_c=1.921410697e-7  n_c ln(1/n_c)/delta=0.29714686  n_c/delta=0.019214107
+  delta=1e-6: n_c=1.724211064e-8  n_c ln(1/n_c)/delta=0.30821844  n_c/delta=0.017242111
+  delta=1e-7: n_c=1.564420162e-9  n_c ln(1/n_c)/delta=0.31719793  n_c/delta=0.015644202
+  delta=1e-8: n_c=1.432190215e-10  n_c ln(1/n_c)/delta=0.32462949  n_c/delta=0.014321902
+== D3: n_c^het / n_q0 across r (eps = 0.05, closed forms)
+  r=0.36: n_q0=0.04164257392 n_c^het=0.0003636989709 ratio=0.0087338254
+  r=0.4: n_q0=0.05235068438 n_c^het=0.006141424566 ratio=0.11731317
+  r=0.5: n_q0=0.08644392614 n_c^het=0.03374947355 ratio=0.39042042
+  r=1.0: n_q0=0.5368194751 n_c^het=0.4980113718 ratio=0.92770735
+  r=2.0: n_q0=6.283251308 n_c^het=6.277112369 ratio=0.99902297
+  r=3.0: n_q0=49.49406677 n_c^het=49.49323334 ratio=0.99998316
+# xdiag done

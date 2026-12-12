@@ -1,0 +1,86 @@
+===== out_c0.txt =====
+agscore.py c0 start 2026-12-06 03:51:05 UTC
+AG0a: exact transformed blocks vs L (relative to max(1,|L|))
+   r=0.25 x=0.43 rho=1.0: err(1e5) = 6.803e-06 err(1e6) = 2.577e-04 ratio 0.03 -> value PASS, 1/nb scaling FAIL
+   r=0.5 x=0.4 rho=1.9: err(1e5) = 9.500e-06 err(1e6) = 7.631e-05 ratio 0.12 -> value PASS, 1/nb scaling FAIL
+   r=1.0 x=0.7 rho=3.0: err(1e5) = 1.500e-05 err(1e6) = 3.583e-05 ratio 0.42 -> value PASS, 1/nb scaling FAIL
+AG0b: delta_L vs ocore d_q at nb = 1e6 (and 1e5)
+   r=0.25 x=0.43 rho=1.0 nb=1e+05: delta_L = 0.0512412274 d_q = 0.0512228558 diff -1.84e-05 -> PASS
+   r=0.25 x=0.43 rho=1.0 nb=1e+06: delta_L = 0.0512412274 d_q = 0.0531917109 diff +1.95e-03 -> FAIL
+   r=0.5 x=0.4 rho=1.9 nb=1e+05: delta_L = 0.0487885800 d_q = 0.0487886216 diff +4.16e-08 -> PASS
+   r=0.5 x=0.4 rho=1.9 nb=1e+06: delta_L = 0.0487885800 d_q = 0.0525860561 diff +3.80e-03 -> FAIL
+   r=1.0 x=0.7 rho=3.0 nb=1e+05: delta_L = 0.0680378257 d_q = 0.0680714114 diff +3.36e-05 -> PASS
+   r=1.0 x=0.7 rho=3.0 nb=1e+06: delta_L = 0.0680378257 d_q = 0.0693881798 diff +1.35e-03 -> FAIL
+AG0c: x = 0 vs additive-noise I(Q:S')
+   r=0.25 rho=1.0: 0.176750652678 vs 0.176750652678 -> PASS
+   r=0.5 rho=1.9: 0.314580300670 vs 0.314580300670 -> PASS
+   r=1.0 rho=3.0: 0.657242482774 vs 0.657242482774 -> PASS
+AG0d: physicality (smallest symplectic eigenvalue of L)
+   r=0.25 x=0.43 rho=1.0: nu_min = 1.000000000000000 -> PASS
+   r=0.5 x=0.4 rho=1.9: nu_min = 1.000000000000000 -> PASS
+   r=1.0 x=0.7 rho=3.0: nu_min = 0.999999999999982 -> PASS
+done in 0.1 s
+===== out_ag1.txt =====
+agscore.py ag1 start 2026-12-06 03:51:05 UTC
+   bracket f(0.2) = -2.198517e-01, f(0.3) = +2.228651e-01
+AG1: r* (limit model) = 0.246681280
+   AG1 -> HOLD
+done in 13.4 s
+===== out_ag2.txt =====
+agscore.py ag2 start 2026-12-06 03:51:05 UTC
+AG2: rho_inf(0.5) = 1.878665202  (x* = 0.399721)
+   AG2 -> HOLD
+   table r = 0.1: rho_inf = 0.209469836
+   table r = 0.2: rho_inf = 0.780148280
+   table r = 0.25: rho_inf = 1.014683712
+   table r = 0.3: rho_inf = 1.222865123
+   table r = 1.0: rho_inf = 2.930205769
+   table r = 2.0: rho_inf = 4.015067580
+done in 4.1 s
+===== out_ag3.txt =====
+agscore.py ag3 start 2026-12-06 03:51:05 UTC
+   bracket f(0.2) = -2.198517e-01, f(0.3) = +2.228651e-01
+AG3: at r* = 0.246681280, rho = 1: min delta = 0.050000000083 x* = 0.434158
+   AG3 -> HOLD
+done in 14.4 s
+===== out_ag4.txt =====
+agscore.py ag4 start 2026-12-06 03:51:05 UTC
+AG4: rho_inf(4) = 4.333611  (x* = 0.499274)
+   AG4 -> HOLD
+   table r = 2.5: rho_inf = 4.210052
+   table r = 3.0: rho_inf = 4.290819
+   table r = 3.5: rho_inf = 4.321954
+   table r = 5.0: rho_inf = 4.339520
+   table r = 6.0: rho_inf = 4.340322
+done in 3.9 s
+===== out_ag5.txt =====
+agscore.py ag5 start 2026-12-06 03:51:05 UTC
+   bracket f(0.02) = -9.999702e-01, f(0.3) = +1.608911e+00
+AG5: r*(eps = 0.01) = 0.105943388
+   AG5 -> HOLD
+done in 14.1 s
+===== out_diag.txt =====
+D1: large-r saturation of rho_inf and x*
+   eps=0.05: r=4.0: 4.3336113 (x*=0.49927)  r=6.0: 4.3403217 (x*=0.50002)  r=7.0: 4.3404305 (x*=0.50000)  r=8.0: 4.3404442 (x*=0.50000)
+   eps=0.01: r=4.0: 9.7542894 (x*=0.49844)  r=6.0: 9.7861419 (x*=0.50019)  r=7.0: 9.7866155 (x*=0.50000)  r=8.0: 9.7865998 (x*=0.49648)
+   eps=0.2: r=4.0: 2.1010767 (x*=0.49964)  r=6.0: 2.1030516 (x*=0.49999)  r=7.0: 2.1030835 (x*=0.50000)  r=8.0: 2.1030878 (x*=0.50000)
+D2: r* across eps
+   eps=0.01: r* = 0.10594339  sinh^2 r* = 0.01126606  eps/sinh^2 = 0.88762
+(stopped by hand after the first D2 value; nested bisection too slow for the run window)
+===== out_indep.txt =====
+indep_ag.py start 2026-12-06 03:51:41 UTC
+   r=0.5 nb=1e+03: rho = 1.877776010
+   r=0.5 nb=3e+03: rho = 1.878366421
+   r=0.5 nb=1e+04: rho = 1.878558686
+   r=0.5 nb=1e+05: rho = 1.877466125
+   r=0.5 nb=1e+06: rho = 1.795830063
+   r=0.5 nb=1e+07: rho = 0.531118462
+   r=0.5: Richardson (3e3, 1e4, 1/nb) rho_inf = 1.878641086
+   r=0.24668128 nb=1e+03: rho = 1.000018203
+   r=0.24668128 nb=3e+03: rho = 1.000004822
+   r=0.24668128 nb=1e+04: rho = 0.999981452
+   r=0.24668128 nb=1e+05: rho = 0.998475731
+   r=0.24668128 nb=1e+06: rho = 0.933076138
+   r=0.24668128 nb=1e+07: failed (ValueError)
+   r=0.24668128: Richardson (3e3, 1e4, 1/nb) rho_inf = 0.999971436
+done in 4.4 s

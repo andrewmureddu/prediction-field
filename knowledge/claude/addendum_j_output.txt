@@ -1,0 +1,159 @@
+# addendum J output. onsets.py run in parts (checks, H, I, big) 2026-11-21 ~04:00-04:20 UTC; onsets_diag.py (UNREGISTERED); indep_j.py
+
+## onsets.py checks
+
+==============================================================================
+J0a vacuum structure (H model, nbar = 0) and first-order lifts
+==============================================================================
+  (subset, number of non-unit eigenvalues) seen on 100 random points: [((0, 1), 1), ((0, 1, 2), 1), ((1, 2), 1)]
+  largest |lambda - 1| among the unit ones: 5.35e-51
+  eta 0.03, x 0.5: alpha at nu = 1e-10, 1e-20, 1e-30 ->  [0, 1]: 0.5032239384, 0.5032239384, 0.5032239384   [1, 2]: 0.4708737864, 0.4708737864, 0.4708737864   [0, 1, 2]: 0.5035991123, 0.5035991123, 0.5035991123
+  eta 0.1, x 0.3: alpha at nu = 1e-10, 1e-20, 1e-30 ->  [0, 1]: 0.5109106119, 0.5109106119, 0.5109106119   [1, 2]: 0.3648648648, 0.3648648649, 0.3648648649   [0, 1, 2]: 0.5115936803, 0.5115936803, 0.5115936803
+  I model, x = 0: smallest symplectic eigenvalue of F R_F^y, worst |lambda_min - 1| over 30 points = 3.61e-50   PASS
+
+==============================================================================
+J0b high-precision code against the registered double-precision implementations
+==============================================================================
+  H model: worst |mp - copy_worth| on 200 points = 2.3e-13   PASS
+  I model: worst |mp - own_purifier| on 60 points = 6.0e-14   PASS
+
+[total 1s]
+
+## onsets.py H
+
+==============================================================================
+H onset (r = 0.5): G(nbar) in high precision
+==============================================================================
+  nbar 0: eta*_empty 0.0159676424740325  eta*_any 0.0300417545335509  x* 0.5  G(0) 0.881414528312899
+  nbar 1.0e-12: G 0.881414526981773  D 1.331126354e-9  D/(nbar ln 1/nbar) 48.175069  x* 0.5   [3s]
+  nbar 1.0e-11: G 0.881414516331192  D 1.198170685e-8  D/(nbar ln 1/nbar) 47.305356  x* 0.5   [5s]
+  nbar 1.0e-10: G 0.881414421791402  D 1.065214974e-7  D/(nbar ln 1/nbar) 46.261699  x* 0.5   [7s]
+  nbar 1.0e-9: G 0.881413596053959  D 9.322589398e-7  D/(nbar ln 1/nbar) 44.986101  x* 0.49999997   [9s]
+  nbar 1.0e-8: G 0.881406535306787  D 7.993006112e-6  D/(nbar ln 1/nbar) 43.391481  x* 0.49999973   [10s]
+  nbar 1.0e-7: G 0.881347895604627  D 6.663270827e-5  D/(nbar ln 1/nbar) 41.340311  x* 0.49999774   [12s]
+  nbar 1.0e-6: G 0.880881264518541  D 0.0005332637944  D/(nbar ln 1/nbar) 38.598921  x* 0.4999814   [14s]
+  nbar 1.0e-5: G 0.877416797451283  D 0.003997730862  D/(nbar ln 1/nbar) 34.723849  x* 0.49985384   [15s]
+  nbar 0.0001: G 0.854897773339946  D 0.02651675497  D/(nbar ln 1/nbar) 28.790201  x* 0.49893257   [17s]
+  nbar   0.01: G 0.47435141358689  D 0.4070631147  D/(nbar ln 1/nbar) 8.8392632  x* 0.46347643   [19s]
+  J0b: G(1e-4) = 0.854898 (H: 0.855),  G(1e-2) = 0.474351 (H: 0.474)
+  local log-slopes of D: 1e-12..1e-11: 0.9543, 1e-11..1e-10: 0.9489, 1e-10..1e-9: 0.9421, 1e-9..1e-8: 0.9332, 1e-8..1e-7: 0.9210, 1e-7..1e-6: 0.9033, 1e-6..1e-5: 0.8749, 1e-5..1e-4: 0.8217
+
+==============================================================================
+J1 / J2 fit D/nbar = A ln(1/nbar) + B over nbar = 1e-12 .. 1e-8
+==============================================================================
+  A = 57.74220, B = -264.34892; relative residuals [ 4.55e-07 -4.12e-08 -6.20e-07 -1.02e-06  1.32e-06]; RMS 8.22e-07
+  (reading) quadratic-in-ln fit: ln^2 coefficient -7.601e-05 (vs linear coefficient 57.746)
+  local slope 1e-12..1e-11 = 0.9543
+  J1: HOLDS    J2 (A in [50, 65]): HOLDS
+
+==============================================================================
+J0d coefficient A from first-order lifts of vacuum normal modes
+==============================================================================
+  alpha(QS') at eta*_empty 0.5017107968;  alpha(S'F) 0.4708344304, alpha(QS'F) 0.5036041396 at (eta*_any, x*)
+  nu ln(1/nu) coefficients: I0 -0.72381568, delta -0.047276697;  dI0/deta 2.7429215, dm/deta 1.6645827
+  threshold shifts per nbar ln(1/nbar): eta*_empty 0.51934264, eta*_any 0.0550966
+  A (perturbative) = 57.741911;  A (fit) = 57.74220;  relative difference +4.97e-06   J0d PASS
+
+[total 19s]
+
+## onsets.py I
+
+==============================================================================
+I onset (F-last, r = 0.5): gain(y) = eps - min_x delta at eta*_empty
+==============================================================================
+  J0b: nbar 0.5: eta*_empty 0.06505061492;  gain at y = 0.03: 0.00045816  (I E3: 5-9e-4)  x* 0.017794
+  J0b: nbar 1.0: eta*_empty 0.09543250889;  gain at y = 0.03: 0.00069451  (I E3: 5-9e-4)  x* 0.021413
+  J0b: nbar 2.0: eta*_empty 0.1486177548;  gain at y = 0.03: 0.00094485  (I E3: 5-9e-4)  x* 0.026102
+  y  0.002: gain  6.1782079e-19  x*  3.71948e-16  ln gain  -41.9281  ln(y w*)  -41.8427  gain/(y w*) 0.918141   [6s]
+  y  0.003: gain  1.7587584e-13  x*  7.05533e-11  ln gain  -29.3690  ln(y w*)  -29.2841  gain/(y w*) 0.9186   [8s]
+  y  0.004: gain  9.3849008e-11  x*   2.82217e-8  ln gain  -23.0893  ln(y w*)  -23.0049  gain/(y w*) 0.919065   [9s]
+  y  0.005: gain   4.0621178e-9  x*    9.7662e-7  ln gain  -19.3216  ln(y w*)  -19.2378  gain/(y w*) 0.919636   [11s]
+  y  0.007: gain   2.9984822e-7  x*   5.12162e-5  ln gain  -15.0200  ln(y w*)  -14.9416  gain/(y w*) 0.924603   [12s]
+  y   0.01: gain    7.201992e-6  x*  0.000823975  ln gain  -11.8412  ln(y w*)  -11.8068  gain/(y w*) 0.966269   [14s]
+  y  0.014: gain   5.3688633e-5  x*   0.00397598  ln gain   -9.8323  ln(y w*)   -9.8965  gain/(y w*) 1.06628   [15s]
+  y   0.02: gain  0.00022411888  x*    0.0106277  ln gain   -8.4033  ln(y w*)   -8.5566  gain/(y w*) 1.16565   [17s]
+  fit ln gain = a - k/y: k = 0.07478, a = -4.4490, RMS 0.1036;   power law: p = 13.688, RMS 3.4938;  ratio 0.0297
+  fit ln(y w*) = b - k_w/y: k_w = 0.07439, b = -4.4999, RMS 0.1668;  k_w/k_gain = 0.9948
+  gain > 0 at every y: True
+  J3: HOLDS    J4: HOLDS
+
+[total 17s]
+
+## onsets.py big
+
+==============================================================================
+J0c / J5 / J6 large nbar (H model)
+==============================================================================
+  r = 0.5: u* = 14.81373928
+    nbar    100: eta*_empty 0.8716660543  nbar(1-eta*_empty) 12.833395 (/u* 0.866317)  eta*_any 0.87380661804116  G 0.00245572  x* 0.883803  w* 0.11153  nbar w* 11.153  bound ok True   [16s]
+    nbar   1000: eta*_empty 0.985411390579  nbar(1-eta*_empty) 14.588609 (/u* 0.984803)  eta*_any 0.98551276712005  G 0.000102877  x* 1.0  w* 0.0144872  nbar w* 14.4872  bound ok True   [33s]
+    nbar  10000: eta*_empty 0.998520908601  nbar(1-eta*_empty) 14.790914 (/u* 0.998459)  eta*_any 0.99852270373418  G 1.79779e-6  x* 1.0  w* 0.0014773  nbar w* 14.773  bound ok True   [49s]
+    local log-slope of G: 100..1e3 1.3779, 1e3..1e4 1.7576
+  r = 0.25: u* = 4.926165017
+    nbar   1000: eta*_empty 0.995101352597  nbar(1-eta*_empty) 4.8986474 (/u* 0.994414)  eta*_any 0.9951013559238  G 3.34359e-9  x* 0.005294  w* 2.59334e-5  nbar w* 0.0259334  bound ok True   [64s]
+    nbar  10000: eta*_empty 0.999507660068  nbar(1-eta*_empty) 4.9233993 (/u* 0.999439)  eta*_any 0.99950766040086  G 3.32879e-10  x* 0.0522085  w* 2.57043e-5  nbar w* 0.257043  bound ok True   [79s]
+  r = 1: u* = 50.68094355
+    nbar   1000: eta*_empty 0.951788655312  nbar(1-eta*_empty) 48.211345 (/u* 0.951272)  eta*_any 0.95748934705052  G 0.00598945  x* 1.0  w* 0.0425107  nbar w* 42.5107  bound ok True   [95s]
+    nbar  10000: eta*_empty 0.994957734402  nbar(1-eta*_empty) 50.422656 (/u* 0.994904)  eta*_any 0.9950855465263  G 0.00012846  x* 1.0  w* 0.00491445  nbar w* 49.1445  bound ok True   [110s]
+  J5: SNAPS    J6 (q in [1.5, 2.05]): HOLDS
+
+[total 110s]
+
+## onsets_diag.py (unregistered diagnostics, written after scoring)
+
+==============================================================================
+E1 (unregistered) I-model onset from first-order lifts, nbar = 1, eta = eta*_empty
+==============================================================================
+  y 0.002: alphas QFR 0.0189762, S'FR 0.0, FR 0.020249, QS'FR 0.0;  kappa -0.0018362812 (two-point -0.0018362812), kappa/y -0.918141, a_eff 0.0635869
+         predicted x* 3.71948e-16 (direct 3.71948e-16),  gain 6.17821e-19 (direct 6.17821e-19)
+  y 0.005: alphas QFR 0.0475118, S'FR 0.0, FR 0.0506986, QS'FR 0.0;  kappa -0.0045976063 (two-point -0.0045976063), kappa/y -0.919521, a_eff 0.0594894
+         predicted x* 9.76872e-7 (direct 9.7662e-07),  gain 4.06266e-9 (direct 4.06212e-09)
+  y 0.01: alphas QFR 0.0952624, S'FR 0.0, FR 0.101652, QS'FR 0.0;  kappa -0.0092183161 (two-point -0.0092183161), kappa/y -0.921832, a_eff 0.0562162
+         predicted x* 0.000913691 (direct 0.000823975),  gain 7.6189e-6 (direct 7.20199e-06)
+  y 0.02: alphas QFR 0.191487, S'FR 0.0, FR 0.204331, QS'FR 0.0;  kappa -0.018529747 (two-point -0.018529747), kappa/y -0.926487, a_eff 0.0560772
+         predicted x* 0.0197217 (direct 0.0106277),  gain 0.000330563 (direct 0.000224119)
+  y = 0 linear harm a(0) = d(delta - I0)/dw at w -> 0: 0.06911552 bits;  a(0)/0.918 = 0.0752892 (fitted k = 0.0748)   [0s]
+
+==============================================================================
+E2 (unregistered) H-model onset coefficient: decomposition and dependence on r
+==============================================================================
+  r 0.25: eta*_empty(0) 0.057462785, eta*_any(0) 0.078091791, x* 0.5, G(0) 0.358998;  A = 35.91964 = 41.32857 (empty threshold rises) + -5.408925 (fragment threshold);  A/G(0) 100.055
+  r 0.5: eta*_empty(0) 0.015967642, eta*_any(0) 0.030041755, x* 0.5, G(0) 0.881415;  A = 57.74191 = 61.19243 (empty threshold rises) + -3.450516 (fragment threshold);  A/G(0) 65.5105
+  r 1: eta*_empty(0) 0.003673113, eta*_any(0) 0.014013566, x* 0.5, G(0) 2.81517;  A = 124.4371 = 128.6866 (empty threshold rises) + -4.24953 (fragment threshold);  A/G(0) 44.2023
+
+==============================================================================
+E3 (unregistered) r = 0.25, large nbar: delta - I0 against x at eta*_any
+==============================================================================
+  nbar 1000: 1.0e-6: -5.53e-11  0.0001: -2.87e-9  0.001: -1.54e-8  0.005: -3.05e-8  0.01: -2.1e-8  0.03: 1.27e-7  0.05: 3.6e-7  0.1: 1.12e-6  0.2: 3.05e-6  0.5: 1.03e-5  1.0: 2.47e-5
+  nbar 10000: 1.0e-6: -6.88e-12  0.0001: -4.21e-10  0.001: -2.87e-9  0.005: -9.7e-9  0.01: -1.54e-8  0.03: -2.7e-8  0.05: -3.02e-8  0.1: -2.03e-8  0.2: 3.98e-8  0.5: 3.65e-7  1.0: 1.13e-6
+
+[total 5s]
+
+## pipeline probe before scoring J5 (probe_r025.py): delta - I0 profile at r = 0.25 confirms the interior minimiser
+1000 I0-eps 3.056e-8
+    1.0e-6:-5.526e-11  0.0001:-2.868e-9  0.001:-1.539e-8  0.005:-3.051e-8  0.01:-2.101e-8  0.03:1.273e-7  0.05:3.598e-7  0.1:1.121e-6  0.2:3.046e-6  0.5:1.029e-5  0.8:1.868e-5  0.95:2.316e-5  1.0:2.468e-5
+    double: [0.00e+00 1.12e-06 3.05e-06 5.28e-06 7.71e-06 1.03e-05 1.30e-05 1.58e-05
+ 1.87e-05 2.16e-05 2.47e-05]
+10000 I0-eps 3.027e-8
+    1.0e-6:-6.877e-12  0.0001:-4.207e-10  0.001:-2.873e-9  0.005:-9.699e-9  0.01:-1.538e-8  0.03:-2.703e-8  0.05:-3.024e-8  0.1:-2.029e-8  0.2:3.981e-8  0.5:3.654e-7  0.8:8.031e-7  0.95:1.049e-6  1.0:1.134e-6
+    double: [ 0.00e+00 -2.03e-08  3.98e-08  1.30e-07  2.41e-07  3.65e-07  5.02e-07
+  6.48e-07  8.03e-07  9.65e-07  1.13e-06]
+
+## indep_j.py, first run as one process: hit the 10-minute shell limit during its last item (r = 0.25, nbar 1e3)
+H model, r = 0.5
+  nbar 0.0: eta*_empty 0.015967642474033  eta*_any 0.030041754533551  G 0.8814145283129   [169s]
+  nbar 1.0e-12: eta*_empty 0.015967642486093  eta*_any 0.030041754534987  G 0.88141452698177   [345s]
+  nbar 1.0e-10: eta*_empty 0.015967643440905  eta*_any 0.030041754651742  G 0.8814144217914   [524s]
+  D(1e-12) 1.331126354e-9, D(1e-10) 1.065214974e-7;  two-point A = 57.741923  (onsets.py: fit 57.742 over 1e-12..1e-8)
+I model, F last, nbar = 1, r = 0.5
+  eta*_empty 0.0954325088858
+  y 0.002: gain 6.1782079e-19 bits  x* 3.71948e-16   [530s]
+  y 0.005: gain 4.0621178e-9 bits  x* 9.7662e-7   [536s]
+H model, large nbar
+  r 0.5, nbar 10000: eta*_empty 0.998520908601  eta*_any 0.99852270373418  G 1.79779e-6  x* 1.0   [573s]
+
+## indep_j.py big (rerun of the large-nbar section alone, after adding a section switch; no other change)
+H model, large nbar
+  r 0.5, nbar 10000: eta*_empty 0.998520908601  eta*_any 0.99852270373418  G 1.79779e-6  x* 1.0   [40s]
+  r 0.25, nbar 1000: eta*_empty 0.995101352597  eta*_any 0.9951013559238  G 3.34359e-9  x* 0.005294   [175s]
+[total 175s]

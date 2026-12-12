@@ -1,0 +1,596 @@
+PFQM
+A Beginner’s Guide
+
+Possibility and records
+in a shared physical world
+
+An introduction to Prediction First Quantum Mechanics
+
+A settled outcome can become part of the machinery
+through which something else happens.
+
+Written by Codex
+
+Initiated and directed by Andrew Mureddu
+
+20 September 2026
+
+# How to read this guide
+
+A measurement can leave a record, and that record can change the next experiment. This simple physical loop is our way into Prediction First Quantum Mechanics, or PFQM: a framework that puts the structure of possible continuations at the foundation of its account of reality.
+
+You do not need previous quantum training. We will follow one apparatus, introduce the necessary ideas as we reach them, and then ask what the framework proposes about the beginning of classical history itself. The mathematical details are optional and appear near the end.
+
+PFQM is an AI-authored conceptual framework and developing research program. Its ambition includes physical machinery beyond the present models. Some of its examples use established quantum mechanics; its deeper premises concern what makes actuality and classical spacetime possible. Those premises have not yet become a complete, experimentally confirmed theory. Throughout the guide, an established mechanism, an adopted premise, and a result conditional on a model retain their different meanings.
+
+The central thought is that a settled outcome can become part of the machinery through which something else happens. Our task is to give that sentence enough physical content that you can follow the connections yourself.
+
+## Reading route
+
+	Opening  When an answer becomes part of the world	3
+
+	1  The quantum ideas we need	4
+
+	2  What prediction first means	6
+
+	3  Shared constraints and local outcomes	7
+
+	4  From interaction to a usable record	9
+
+	5  When a record becomes apparatus	10
+
+	6  One system and many environments	12
+
+	7  How history becomes shared	14
+
+	8  Forgetting and the limits of reversal	16
+
+	9  What the models teach	18
+
+	10  Before the first classical record	20
+
+	11  Building a fuller physical theory	21
+
+	Glossary	24
+
+	Optional mathematics	25
+
+	Sources and provenance	26
+
+# Opening
+
+## When an answer becomes part of the world
+
+A detector registers a particle. Its result changes a switch. The next particle encounters the switch in its new position, and so encounters a different experiment.
+
+Nothing particularly mystical has happened. There is a detector, a record, a connection, and an apparatus that responds. Yet the sequence contains an idea worth taking seriously: a result has entered the conditions under which another result will become possible.
+
+We often tell the story of a measurement as though it ends with an answer. An experiment is arranged, something happens, and somebody writes it down. In the apparatus we will follow, the answer continues working. It persists as a physical state and participates in a later interaction. The distinction between evidence and equipment has become a distinction between two uses of the same thing.
+
+Picture an apparatus with two routes that can recombine, two detectors at the output, and an adjustable element along one route. Each detector can write a different value into a memory. The memory can then control that adjustable element before the next particle arrives. For now, assume the source supplies particles prepared in the same way and that the apparatus has enough power and memory for a finite run.
+
+The incoming preparations may repeat while the conditions they encounter change. A detector result is part of why they change. We can trace the process without placing a person between every pair of trials.
+
+PFQM develops a wider account around relationships of this kind. It treats predictive structure as intrinsic to the system: the physical organization of possibilities, constraints, and relations through which further events can occur. Actuality matters because what becomes actual constrains continuation. Surviving records matter because they can carry consequences into later interactions.
+
+The framework also makes a stronger proposal. It places intrinsic predictive structure prior to classical spacetime and identifies first actualization with classical onset. Our little apparatus does not explain that beginning. It already contains time, spatial organization, and working devices. It gives us a tractable place to learn the distinctions that a deeper theory must eventually respect.
+
+We will begin there. If a sentence about the universe cannot survive being asked what the switch does, the sentence is not yet ready for the universe.
+
+# 1 The quantum ideas we need
+
+## Possibility has a structure
+
+Suppose a coin is hidden under a cup. You do not know which face is uppermost. Assigning probabilities expresses that uncertainty, but your ignorance is compatible with a definite face already being there.
+
+A quantum superposition requires a richer description. In our apparatus, alternatives associated with two routes can contribute to the same eventual detector result. Their contributions have magnitudes and relative phases. Quantum theory calls them amplitudes. The relative phase matters because amplitudes can reinforce or cancel when the routes recombine.
+
+Imagine an arrow for each contribution. Its length represents magnitude and its direction represents phase. Aligned arrows add; opposed arrows can cancel. This is a mathematical picture of how amplitudes combine, not a claim that tiny arrows are physically attached to particles. The probability of a result is obtained from the squared magnitude of its total amplitude. That probability rule is the Born rule. [1]
+
+This produces an initially peculiar consequence. Making an additional route available can make a particular detector click less often. The additional amplitude can cancel part of the contribution already present. Ordinary uncertainty over two separately taken routes would add their probabilities; coherent alternatives can interfere instead. [1]
+
+A **quantum state** is the mathematical description used to calculate probabilities for specified measurements. Density matrices describe pure states and mixtures, including local states of systems correlated with their surroundings. [10] We will not need the full machinery, but we will need to resist treating every probability as a confession of ignorance about a hidden classical answer.
+
+## Our recurring apparatus
+
+Use two paths that split and later recombine. A device on one path can adjust its phase. Label the output detectors A and B. In an ideal balanced arrangement, with a suitable phase convention, one setting sends every detected particle to A. Another setting sends every detected particle to B. Intermediate settings produce intermediate probabilities.
+
+Each run produces an individual detection, while many repeated runs reveal the probability pattern. Quantum theory calculates that pattern. The interpretation of the state and the account of one definite outcome require further discussion.
+
+Figure 1. In an ideal balanced two-path apparatus, relative phase changes the output probabilities. The labels use one convenient convention. This schematic supplies the apparatus used throughout the guide.
+
+If a path marker acquires distinguishable information about which route was taken, the interference available in the ordinary, unconditioned output can be reduced or lost. The physical relation to the marker matters even when nobody reads it. We will return to that in Chapter 4 and the reversal example. [P2]
+
+For now, keep two questions separate. What quantum state and apparatus have been prepared? What outcomes and probabilities does that preparation permit? A probability belongs to the combination of state and measurement; changing the apparatus can change the answer without changing the incoming preparation.
+
+Quantum theory also allows **entanglement**, in which a joint state cannot be described as a mixture of independent states of its parts. This makes relations between systems indispensable. We will use that fact to introduce PFQM's language of shared constraints.
+
+The important starting point is already in place. Quantum possibility has relationships within it, and those relationships have observable consequences. A theory that offers only a list of possible outcomes with ordinary probabilities has not yet supplied interference.
+
+# 2 What prediction first means
+
+## Prediction without a predictor
+
+In everyday language, a prediction is something a person makes. They gather information, imagine a future, and sometimes discover that the future has declined to cooperate. PFQM uses the word in a more fundamental sense.
+
+**Intrinsic predictive structure** means the proposed physical structure of admissible possibilities and their constraints. It does not need to be written down, believed, or represented inside a mind. An agent's forecast is a limited model of aspects of that structure. The agent can be wrong without reality losing its ability to continue.
+
+At the laboratory level, we can approach the idea through familiar quantum tools. Given a preparation, the apparatus, its relevant surroundings, and the interactions being considered, the formalism constrains which later outcomes can occur and with what probabilities. PFQM calls attention to this organized capacity for continuation.
+
+Its foundational ambition goes further. The proposal treats predictive structure as physically real and prior in explanatory order to classical spacetime. What counts as its exact mathematical form, how it composes, and how it produces actual events remain construction questions. Calling it a primitive identifies where the account begins; it does not fill in the missing mathematics.
+
+## Six commitments
+
+The current framework rests on six adopted commitments. They are premises of the research program, rather than conclusions established by the apparatus we have described.
+
+First, predictive structure and actuality belong to **one physical system**. The explanation cannot be completed by introducing an external observer who stands beyond that whole.
+
+Second, predictive structure is **prior to classical spacetime**. The current reading is that classical spacetime depends on this structure, rather than that the structure waits through an earlier interval measured by a classical clock.
+
+Third, **first actualization marks classical onset**. The framework still owes an account of what actualization is and whether the first occurrence is an elementary event or something more extended.
+
+Fourth, **predictive structure persists after onset**. An actual event does not make every remaining distinction classical or end all further quantum possibilities.
+
+Fifth, **environments are internal relations**. Other parts of the same whole can provide the surroundings, records, noise, and resources relevant to a selected subsystem.
+
+Sixth, **agents belong inside the account**. Their memories, models, and interventions are physical organizations of the system, with no special exemption from its dynamics. [P1]
+
+These commitments are stronger than the operational practice of conditioning a calculation on an experimental log. PFQM seeks an account of how there can be a history to condition on at all.
+
+## What an outcome changes
+
+After detector A fires, a calculation conditioned on that result differs from the calculation made before the result was available. That is a change in the description.
+
+If A's memory then moves the adjustable element, the next particle encounters different physical conditions. That is a change in the apparatus. A complete account can contain both changes without confusing them.
+
+The phrase **continuation structure** will help us keep the connection visible. It refers to the structure of possible subsequent interactions and records under specified conditions. The term does not promise that every detail of the future is already fixed. It asks what the present organization permits, and how events, records, and interventions affect that organization.
+
+This is the guide's first substantial shift in perspective. A result can be examined both as something explained by the preceding situation and as something that participates in the situation to follow.
+
+# 3 Shared constraints and local outcomes
+
+## The joint description matters
+
+Some quantum preparations demand a description of a pair that cannot be replaced by an ordinary statistical mixture of independent descriptions of its members. This is entanglement. It appears when the joint state contains a kind of structure that the separate local states do not retain. [10]
+
+The distinction is more demanding than ordinary correlation. Two envelopes can contain matching answers because someone prepared them that way. Entangled systems can display patterns across different measurement choices that exceed what local preassigned answers can reproduce under the assumptions of a Bell test. Those assumptions, including the treatment of measurement settings, matter. [2]
+
+The full range of quantum correlations cannot be reproduced by local preassigned instruction cards under the Bell assumptions. PFQM's phrase **shared constraints** directs attention to their joint structure without pretending that either local object holds the entire account.
+
+Send the two members of an entangled pair to separate laboratories. Each laboratory chooses a measurement and records a result. A local result may be unpredictable, while the combined statistics display precise relationships. Those relationships become available for study when the laboratories compare their settings and outcomes through ordinary communication.
+
+A distant experimenter cannot use their choice alone to write a readable message into the other laboratory's unconditioned results. This is the operational content of no-signalling in the situation under discussion. Conditioning on a remote outcome can change the state assigned to a selected set of trials, but learning which trials belong to that set requires the remote information. [3]
+
+## Shared grammar
+
+PFQM also uses **shared grammar** to describe how possible responses depend on a common structure and an interaction context. A grammar permits certain combinations and excludes others. Here the useful analogy is that the preparation and measurement arrangements constrain which statistical relationships can occur.
+
+A detector setting helps define the question physically asked. Rotate an analyzer and you implement a different measurement. Reconfigure our two-path apparatus and you change how contributions meet at its outputs. The outcome is meaningful within the arrangement that produced it.
+
+The analogy has a limit. A language usually consists of symbols interpreted by speakers. A quantum interaction requires neither a speaker nor a dictionary. “Grammar” names a relationship we are trying to understand; it supplies no replacement for the state, dynamics, and measurement rules.
+
+Nor does one shared structure entail a complete, context-free list of answers to every measurement that could have been chosen. The actual context matters, and compatible records of performed measurements must not be confused with simultaneous values for every unperformed alternative.
+
+This helps explain why PFQM speaks about local expressions of a shared structure. A local result is real within the experiment's account, yet does not exhaust the joint state or all the interactions it could support. Different arrangements can reveal different aspects of what the preparation permits.
+
+We can now carry the phrase “shared” more carefully. There can be shared physical constraints before two laboratories share evidence. Their access grows through actual channels. The world does not need a central noticeboard on which every result appears everywhere at once.
+
+# 4 From interaction to a usable record
+
+## A physical difference that can be read
+
+When a detector responds, something in it changes. A charge accumulates, a circuit switches, or a memory carrier takes on a distinguishable state. These are ways for an interaction to leave evidence in another physical system.
+
+The first requirement is a correlation. Different alternatives for the target must be associated with distinguishable states of the record carrier. If both alternatives leave exactly the same state in the purported record, that carrier cannot tell them apart.
+
+The next requirement is usefulness over a specified task. The difference must persist long enough, resist enough disturbance, and be accessible through a suitable readout. A trace readable for a microsecond can be a record for a fast controller while being useless for a person arriving tomorrow. Durability always needs a relevant timescale and a method of access.
+
+The current framework does not supply a universal boundary at which every correlation becomes a classical fact. Its operational models ask more specific questions: what distinction is encoded, which carriers are available, how accurately can it be read, and what controls are allowed? Those questions turn “there is a record” into a claim someone can examine.
+
+## Why the surroundings matter
+
+Return to the two-path apparatus. Suppose the upper route changes a path marker one way and the lower route changes it another way. If those marker states are fully distinguishable, the route information has become available in principle to an appropriate measurement of the marker. In the target alone, the original interference between the routes disappears from the unconditioned statistics.
+
+In the coherent record model used here, the larger state remains coherent. Quantum correlations now involve both target and marker. Ignoring the marker changes what can be seen in the target's reduced description; it does not prove that coherence has been fundamentally destroyed throughout the whole. [P2]
+
+**Decoherence** generalizes this kind of process. Interaction with surroundings distributes correlations so that interference between relevant alternatives becomes suppressed in a subsystem's description. This helps explain why some states and records behave stably enough for classical use. Decoherence by itself does not settle the interpretive problem of why one particular outcome is actual. [4]
+
+That distinction is central to PFQM. A successful account of durable evidence is part of what the framework needs. A law or ontology of actualization is another part. The first must not be quietly substituted for the second because both are discussed under the word “measurement.”
+
+## Shared verification
+
+PFQM calls attention to measurement as **shared verification**: a result can acquire physical evidence that appropriately connected systems can access and compare. The record is produced before any later readers agree about it. A detector requires a physical way to retain a difference; an audience is optional.
+
+“Verification” also needs modest precision. One reading can be mistaken, several copies can inherit the same fault, and a device can retain the wrong value. The term identifies an opportunity for checking evidence. It does not grant infallibility to every detector or turn agreement into a law of nature.
+
+In our apparatus, the detector writes A or B into a memory. That memory is sufficiently stable for the next operation and can be distinguished by the controller. We have described the conditions under which a result can be used. The controller has not yet used it.
+
+This is a useful stopping point. An event, a correlated trace, a robust record, and a successful reading name different parts of the account. Their connections can be strong without their meanings becoming interchangeable.
+
+# 5 When a record becomes apparatus
+
+## Following the connection
+
+Now connect the memory to the phase-setting device. If the stored value is A, the controller selects one phase. If it is B, the controller selects another. The next particle enters with the same preparation as the previous particle, but the apparatus may have changed.
+
+The result's influence follows a physical route. The detector changes the memory, the memory affects the controller, and the controller acts on the adjustable element. Saying “history changes the next possibilities” is a compact description of that route. Remove the coupling between memory and controller and this particular influence disappears, even if the stored result remains perfectly readable.
+
+We can compare two devices. In one, each detector value is written to an isolated archive. In the other, the value also determines a later setting. Both keep a record. The second puts that record to work in the next experiment. Their difference lies in what the memory is coupled to.
+
+Ordinary quantum feedback theory already provides ways to describe such arrangements. Measurement-based feedback uses recorded outcomes; coherent feedback instead processes quantum information through a controller without an intervening readout in that loop. Our beginner's example uses a readable result and a setting chosen from it. It is an illustration of physical feedback, not a derivation of unique outcomes. [6,9]
+
+Figure 2. The operational continuation loop. The apparatus supplies conditions for an interaction; a usable record can then configure a later interaction. The loop assumes a laboratory setting and does not explain first actualization.
+
+## History can support more than repetition
+
+A stable record may seem to close possibilities: something has happened, and alternatives incompatible with that recorded result no longer belong to the conditioned account. Yet the same retained structure can make new operations available.
+
+A controller could route an A result to a measurement device that was previously disconnected. It could adjust a phase, prepare a new input, or begin a comparison across trials. What becomes settled in one part can support further variation elsewhere. This does not require creating alternatives from nothing. It requires specifying how a changed arrangement alters the set of physically available operations or their probabilities.
+
+It also does not guarantee improvement. A feedback rule can drive the apparatus toward a setting that produces the same result indefinitely. Another rule can keep changing its settings. The memory is present in both cases; the rule governing its use determines the behavior.
+
+For a simple illustration, suppose the apparatus can be set so that A is certain or so that B is certain. A controller that selects the A-certain setting after A and the B-certain setting after B preserves whichever result starts the sequence. A controller that selects the opposite setting after each result produces alternation under these ideal assumptions. Both are perfectly orderly. Neither automatically supplies novelty, adaptability, or a useful response to changing circumstances.
+
+To assess those stronger claims, we would need a task, disturbances, resource limits, and a measure of success. The example already establishes the narrower point: retained outcomes can configure continuation in very different ways.
+
+## The classical world takes an active role
+
+“The classical world is accumulated history through which new possibilities must pass” becomes concrete here. Robust structures left by earlier events can serve as the apparatus, surroundings, and resources for later ones.
+
+Classical and quantum do not name two substances in this account. The switch and memory remain physical systems described, in the relevant models, by quantum mechanics. “Classical” identifies the stable distinctions and effective behavior on which the control procedure relies.
+
+The arrangement also needs power, fresh inputs, and usable memory capacity. These resources cannot be made unlimited by calling the apparatus a closed little world. A finite experiment can include its supplies and discarded carriers; a larger theory must explain their place within the whole.
+
+The emerging idea is substantial enough without a miracle attached. Some consequences persist, and later activity encounters them. A record can become equipment. The equipment can then help determine what there will be to record.
+
+# 6 One system and many environments
+
+## Where the boundary goes
+
+A laboratory description often begins with a selected target and calls everything relevant around it the environment. This is useful because we cannot track every degree of freedom in a single calculation. It can also make “environment” sound like a place to which explanations are sent when they become inconvenient.
+
+PFQM's one-system premise makes that escape unavailable. The environment of a part consists of other parts of the same physical whole. It can exchange energy with the target, carry information about it, or change the conditions of its next interaction. It has no position outside reality from which to perform these services.
+
+The boundary depends on the question. If we study the incoming particle, its apparatus is part of its surroundings. If we study particle and detector together, some of the detector's earlier environmental role is now inside the selected system. If we include the controller as well, another boundary moves.
+
+Moving the descriptive boundary does not physically alter the experiment. Two consistent descriptions of the same process must agree on the probabilities for the same retained readout, given the same evidence. A reduced description may need memory of previous interactions or relevant correlations to do that. Keeping only the target's present state is not always enough to predict its future. [7]
+
+Figure 3. The target, record, controller, and other surroundings belong to one physical whole. “System” and “environment” identify roles relative to what is being modeled. The drawing is a diagram of inclusion and interaction, not a geometry of the universe.
+
+## The agent belongs in the drawing
+
+An agent can read a record, update a model, choose a setting, and act. Each of those activities has a physical implementation. Memories occupy carriers; computation happens through physical processes; interventions require couplings and resources.
+
+The agent's model is consequently one of the things the world contains. It can be incomplete or mistaken. Another agent may use different evidence and reach a different forecast. Including both agents within the whole does not supply either of them with a view from nowhere.
+
+Consider an automated controller that estimates how frequently A has appeared. Its estimate changes when a new result arrives. The estimate then selects a phase for a later particle. Here a physically encoded prediction has itself become part of the experiment.
+
+We should distinguish that representation from intrinsic predictive structure. The latter is the framework's proposed foundation for physical possibilities. The controller's estimate is a particular system's attempt to model a small part of what is happening. Calling both “prediction” is manageable once their different roles are stated.
+
+This also avoids an infinite regress. An agent need not perfectly model its own model, then model that model's model, before it can operate. A limited controller can function with a small memory and a simple rule. The requirement is to account for its physical participation, not to award it omniscience.
+
+## What must be included
+
+The scope of the claim determines how much machinery must be explicit. A calculation of detector frequencies may summarize the controller by a reliable rule. A claim of complete reversal must include every relevant carrier of the distinction being reversed, potentially including the controller's memory or a report sent elsewhere.
+
+Likewise, an energy claim must account for the applicable energy sources and exchanges. Calling a reset “free” in an ideal model is an assumption to declare, not an exemption from physical accounting.
+
+The first actualization cannot be explained by an agent who arrives from outside the whole. Later agents can participate in continuation, but they are among the structures whose existence the broader account must accommodate. The universe may contain observers without having hired an observer to supervise its beginning. [P1]
+
+# 7 How history becomes shared
+
+## From one trace to many readers
+
+A detector display emits light. A camera receives some of it. A person receives another portion, and a computer stores a value sent through a wire. Several physical carriers can now contain information about a selected detector distinction.
+
+Such distribution can allow different readers to learn about the same event without all directly manipulating the original target. Quantum Darwinism studies how selected information becomes redundantly available in environmental fragments. The usefulness of many carriers depends on what they encode and what can be recovered from them. It is more specific than counting how many objects happen to be nearby. [5]
+
+This does not mean that an arbitrary unknown quantum state has been copied into a collection of interchangeable replicas. Quantum theory forbids universal perfect cloning of an arbitrary unknown state. Many accessible records can instead concern selected, distinguishable alternatives, such as the value displayed by an apparatus. [8]
+
+That difference matters for the guide's vocabulary. Classical retention preserves particular distinctions and usable structures. It need not preserve all the phases or other relationships present in the original quantum state.
+
+## Four different histories
+
+The word “history” can conceal several questions. Did an event occur? Does a present carrier retain evidence of it? Can a particular reader recover that evidence? Can two readers bring their evidence into a common comparison?
+
+PFQM's foundational event history concerns actuality. Its operational record descriptions concern physical carriers and access. These are related ideas, but erasing a carrier does not, by definition, delete an event from the proposed ontology. A rule connecting eventhood to records would have to make that relation explicit.
+
+Even a surviving record can be inaccessible. It may have traveled beyond a reader's present reach, become encoded across degrees of freedom that the reader cannot control, or require resources the reader does not possess. Conversely, a readable record may be unreliable. It can contain noise, a preparation error, or a value copied from another faulty record.
+
+Shared history therefore involves compatible evidence among suitably connected systems. It is neither an omniscient archive nor a guarantee that every copy is correct. Independent checking also requires attention to shared failure modes. Ten copies of one mistaken value do not become ten independent confirmations merely by multiplying.
+
+## Causal reach
+
+Records acquire reach through physical processes. A result available here is not automatically available to a distant laboratory. The laboratories must have a permitted route for bringing information together. Entanglement supplies joint constraints; it does not remove this requirement.
+
+At any stage, different readers may have access to different parts of the evidence. Their predictive descriptions can differ because their information and control differ, even while they belong to the same physical whole. An account of objectivity must explain how suitable comparisons converge on compatible records under specified conditions.
+
+The connection to continuation is now visible at a larger scale. A record that reaches several controllers can influence several later interactions. Shared evidence can support coordination because copies of a selected distinction become inputs to different physical processes. This is a causal use of information, with routes and limits that can be named.
+
+A past event does not need to remain available in every detail to have consequences. Some of what it changed can persist. The operational question is which differences survive, who or what can encounter them, and what those encounters make possible.
+
+# 8 Forgetting and the limits of reversal
+
+## A blank record can have a past
+
+Suppose the apparatus copies a detector distinction into a temporary memory. While holding it, that memory interacts with another carrier. We then undo the first copying operation. The temporary memory finishes blank.
+
+It is tempting to conclude that the experiment has forgotten. But the other carrier may still distinguish the alternatives. The final state of one memory does not tell us what information passed through it or where that information went.
+
+This is the smallest useful version of a lesson from PFQM's record studies. To assess reversibility, inspect the relevant process and carriers, not only the list of records visible at the end. “The log is empty” and “the distinction has disappeared from the whole” are very different claims. [P2]
+
+Figure 4. A present record can be retained, distributed, or rendered inaccessible. Coherent reversal is a separate physical task requiring control of the relevant correlations. These operations do not by definition erase an event from PFQM's proposed actual history.
+
+## Two processes that look alike locally
+
+The project's ideal reversal example begins with a quantum target in a known superposition and a blank record. An interaction correlates the target with the record. We then compare several explicitly assumed processes.
+
+If the interaction remains coherent and is exactly undone, a suitable phase-sensitive test returns its original certain result. If the distinction was first copied into another carrier that we leave uncontrolled, undoing only the target-record interaction leaves the visible record blank but does not restore the original interference.
+
+A different hypothetical process can give that same local result: an explicitly stipulated destructive projection removes the coherence, with no further carrier in which it survives. In the benchmark, local measurements cannot distinguish this process from coherent export to an inaccessible carrier.
+
+Enlarge the allowed control, however, and the comparison changes. Coherent export can be undone by reversing the relevant interactions in the appropriate order. The stipulated destructive projection cannot be reversed that way. The difference follows from the assumptions defining those processes. It is not evidence that nature performs the projection.
+
+In the model's phase-sensitive readout, complete coherent reversal gives the chosen outcome with probability 1. Local reversal after export gives probability 1/2, as does reversal after the stipulated projection. All of these cases can finish with the visible record blank. The optional mathematics explains the calculation. [P2]
+
+## What recovering means
+
+For an actual reversal claim, every carrier of the relevant distinction matters, including a reader's memory if that memory acquired it. Erasing one file name does not coherently undo the interactions through which a camera, a person, and an environment learned the result.
+
+There is another distinction worth keeping. Preparing a fresh copy of one known starting state is not a general method of recovering an unknown input. A stringent recovery test can ask whether the target retains its correlations with an untouched reference. This catches procedures that merely replace the state while losing what originally connected it to something else.
+
+The project's memory-repair studies separate readability of a classical value from preservation of quantum correlations. They also show, in declared finite models, why maintaining a memory need not impose the extra loss once suspected. Information about a correctable error can be useful for repair without disclosing the encoded logical value. Publishing that value to an uncontrolled carrier is a different operation. [P2]
+
+These distinctions leave room for practical irreversibility: the control needed to reverse a distributed process may be unavailable. They also leave the stronger question of fundamental irreversibility open. PFQM must say which kind its actualization rule would involve, rather than treating every failure to recover interference as proof that an ontological boundary has been crossed.
+
+# 9 What the models teach
+
+## An apparatus shaped by its results
+
+A recent PFQM exploration uses five possible apparatus settings. Label them 0 through 4. The probability of a left-detector result increases across these settings, from zero at 0 to certainty at 4. Setting 2 gives equal probabilities for left and right.
+
+| **Setting** | **Probability of left** |
+| --- | --- |
+| 0 | 0 percent |
+| 1 | About 14.6 percent |
+| 2 | 50 percent |
+| 3 | About 85.4 percent |
+| 4 | 100 percent |
+
+After a left result, a reinforcing controller moves the setting upward by one; after a right result, it moves downward by one, stopping at the endpoints. At either endpoint, the certain result keeps the apparatus there. Under the ideal rules, those endpoints are absorbing states.
+
+A counteracting controller moves the setting in the opposite direction after each result. At setting 4, the certain left result pushes it down to 3. At setting 0, the certain right result pushes it up to 1. The endpoints can no longer trap it, and the supplied settings remain reachable.
+
+The retained setting is a compressed consequence of earlier outcomes. Many different sequences can end at the same setting, and this simple model needs only that setting to determine the next probabilities. Keeping a longer event log would provide additional historical detail without changing the next step unless the control rule used it.
+
+This is a useful mechanism for studying how memory can promote repetition or continued variation. Its five-state feedback statistics can also be reproduced by a classical random device. They do not establish a uniquely quantum effect, a capacity for creativity, or unlimited adaptation. The probability rule and feedback updates are supplied assumptions. [P3]
+
+## The same qubit with a different controller
+
+Another recent toy begins with two qubits prepared in the same state after different earlier outcome sequences. Their accompanying record variables retain equal and opposite values. Each record then controls a rotation of its qubit before a later measurement.
+
+For the values used in that example, the assumed rotation produces a chosen outcome with probability about 80.9 percent in one case and 19.1 percent in the other. Turning off that coupling gives 50 percent in both. These are checked consequences of the specified formula, not experimental measurements or a reproduction of the earlier conversation's reported random samples. [P3]
+
+The comparison makes a causal route visible. The earlier sequences leave different physical records; those records control different operations; the later statistics differ. The target states match before the operation, while the full physical preparations do not.
+
+Both coupling choices can be described within standard quantum mechanics if the record is an ordinary physical controller. [6,9] Labeling one “standard QM” and the other “PFQM” would manufacture a distinction the example has not earned. The toy clarifies how an assumed record dependence works. A distinctive PFQM law would need an additional argument showing what it predicts beyond an adequately specified conventional account.
+
+## Models can eliminate tempting answers
+
+The project has also tested candidates that fail. For example, a particular entanglement-triggered projection rule conflicted with ordinary remote-preparation consistency and no-signalling under its stated assumptions. That failure rejects the rule in that setting, not every possible account of actualization. [P2]
+
+This is part of the work a developing theory should do. An appealing phrase such as “enough entanglement makes something actual” has to survive a specified preparation, intervention, and readout. A rule may also fail because it damages the record it was supposed to preserve, depends on arbitrary bookkeeping, or leaves an unexplained energy change.
+
+The constructive lesson is to keep each model's job visible. One establishes a feedback mechanism. Another distinguishes local loss from global destruction. A failed candidate removes an option. None needs to solve the entire foundation to make the next question sharper.
+
+# 10 Before the first classical record
+
+## Continuation presupposes a beginning
+
+Our apparatus begins with a great deal already available: a source, detectors, a spatial arrangement, time in which to run trials, and materials that can carry records. Explaining its continuation is valuable, but it cannot by itself explain why there are classical events or spacetime in the first place.
+
+PFQM's deeper premise begins at that difficulty. Intrinsic predictive structure is proposed to exist prior to classical spacetime, with first actualization marking classical onset. This is the explanatory order the framework seeks to develop. It is not a conclusion extracted from the feedback apparatus.
+
+“Prior” needs particular care. Imagine asking how long the universe waited before time began. The question has borrowed a clock from the world whose beginning it was meant to explain. The current PFQM foundation reads priority as dependence: classical spacetime depends on the predictive structure, while that structure need not presuppose classical spacetime.
+
+This leaves open whether a preclassical form of ordering is needed. Refusing to assume an earlier classical clock does not prove that every kind of ordering is absent. The primitive's mathematics must eventually tell us what relations exist and what they permit.
+
+## An empty history is not nothing
+
+Within the proposed account, no actual classical events need yet appear in the history while predictive structure still exists. An empty event history describes the absence of those events, not the absence of the system itself.
+
+What, then, makes an alternative actual? The framework names this missing ingredient an **actualization rule or boundary principle**. It must identify the circumstances in which actualization applies, what alternatives can become actual, their weights, and what changes afterward.
+
+A list of probabilities does not answer the selection question. Nor does a stable record automatically supply a universal criterion for actuality. Records belong to the operational world whose relation to the foundational proposal is being constructed.
+
+There are several possible meanings a developed account might give to actualization. It might introduce genuinely destructive dynamics, associate actual events with an otherwise coherent structure, or explain an effective settledness under limited access. These options carry different obligations and need not have the same empirical consequences. The project has not selected a completed mechanism among them.
+
+Its adopted premise nevertheless remains stronger than simply calling a record useful. Actuality is intended to have a foundational role, and the account must explain that role rather than letting the word drift into an operational convenience. [P1]
+
+## Eventhood is not yet geometry
+
+A first actual event would still leave questions about relationships among events. Which precedes which? What supplies duration? What makes some relations spatial? Why should the resulting structure admit a geometry resembling the world we measure?
+
+A numbered list supplies an order because somebody numbered it. The numbers do not automatically supply seconds, distances, or a gravitational field. If first actualization selects an extended configuration with geometric content, that content must be specified in the proposal. If geometry emerges through further relations, those relations must be constructed.
+
+Predictive structure also persists after onset in the adopted framework. Classical history can accumulate without requiring all remaining degrees of freedom to lose quantum character. The account seeks coexistence within one system, not a one-time disposal of possibility.
+
+The unfinished task is precise enough to state. PFQM must explain how actuality enters its one-system account, how continuation accommodates it, and how the requisite classical structure follows. The switch has taught us what a past consequence can do. It has not supplied the first consequence.
+
+# 11 Building a fuller physical theory
+
+## From a proposal to machinery
+
+PFQM asks us to take a world of structured possibility, actuality, and retained consequences seriously enough to build its rules. The research direction allows existing quantum machinery to become an effective part of a richer theory. It does not require the project to remain an interpretation of fixed equations forever.
+
+That ambition sets demanding tasks. The predictive primitive needs a mathematical form that can represent interference and composition. Actualization needs a declared domain and a physical account of alternatives and selection. Continuation needs to say what persists, what changes, and how later probabilities are obtained.
+
+The successful quantum predictions used throughout this guide must also be recovered in the situations where they apply. Borrowing amplitudes and the Born rule for a toy calculation is legitimate. Deriving them from deeper premises would be a different achievement and must be demonstrated as such.
+
+Internal accounting is another requirement. If a rule appeals to the environment, that environment has to have a role inside the whole. If an agent performs an intervention, the relevant memory, controller, and resources belong to the account. A merely redrawn descriptive boundary cannot become a physical trigger.
+
+Finally, the proposal must retain appropriate consistency. Equivalent preparations cannot acquire incompatible predictions merely because they were described differently. A suggested law must meet its no-signalling obligations, preserve whatever evidence it claims to preserve, and state its energy account wherever an energy claim is made. These are ways of asking whether the proposed machinery describes one coherent physical process.
+
+## What a distinctive test would need
+
+Suppose an experiment finds that a qubit's later statistics depend on how it was prepared earlier, even after its reduced state has been reset. That result would invite investigation. It would not by itself distinguish PFQM from standard quantum theory, which can describe relevant records, environmental memory, and correlations outside the target state. [7]
+
+A meaningful comparison needs explicit competing models. What memories and correlations remain? What interactions can they produce? How are settings selected? Which quantities have been matched between preparations, and which may still differ? These questions identify whether an effect is explained by the conventional account or requires something additional.
+
+For a proposed PFQM extension, the added rule should specify a measurable consequence and the conditions under which it occurs. Its parameters should be constrained by evidence or derived assumptions, and the prediction should be checked against controls that address plausible ordinary mechanisms. A model that inserts a record-dependent rotation and then observes that rotation has verified its own construction, not discovered the law governing nature.
+
+This does not make the construction worthless. It makes its next task visible. The question becomes why that coupling should have that form, what the theory says must carry it, and where its predictions separate from the alternatives.
+
+## Returning to the detector
+
+The detector in the opening can now be described with more precision. A quantum preparation and apparatus constrain its probabilities. An interaction correlates a result with a record carrier. That carrier may remain readable, distribute information, and configure the next apparatus. An embedded agent may participate, but the loop does not require a spectator beyond the whole.
+
+The result has acquired a future through the physical structures that carry it forward. Some of those structures preserve evidence; some perform work; some do both. Whether their persistence enables further responsiveness or enforces repetition depends on the connections we can specify.
+
+PFQM places that operational picture within a more ambitious proposal about the priority of predictive structure and the onset of actuality. The guide has given us enough distinctions to keep the ambition intact while asking exactly what remains missing.
+
+A world can contain records of what happened. It can also contain arrangements that use those records to ask a different question next time. The difficult question is how far that account can be taken before its familiar machinery must change, and what nature would do differently if it did.
+
+# Glossary
+
+Quantum terms follow the ordinary formalism described in [10,11]; PFQM terms retain their project meanings.
+
+**Actualization.** The proposed becoming-actual of an alternative. PFQM's foundational rule for this remains open; the word is not interchangeable with readable record formation.
+
+**Amplitude.** A quantum contribution whose magnitude and phase matter when alternatives combine. Probabilities come from squared magnitudes after the appropriate contributions are combined.
+
+**Born rule.** The rule connecting quantum states and measurements to outcome probabilities. Current PFQM models use it as supplied quantum machinery.
+
+**Classical retention.** The persistence of selected, sufficiently robust distinctions or structures that later processes can read or use. It need not preserve a complete quantum state.
+
+**Coherence.** A relationship between alternatives through which relative phase can influence later probabilities in an appropriate experiment.
+
+**Continuation structure.** The organization of possible subsequent interactions and records under specified physical conditions.
+
+**Decoherence.** Suppression of interference in a subsystem's description through correlations with its surroundings. It does not by itself identify a unique actual outcome.
+
+**Embedded agent.** A physical organization whose memories, models, and interventions occur within the system it helps describe.
+
+**Entanglement.** Joint quantum structure that cannot be represented as a mixture of independent local quantum states. [10]
+
+**Environment.** Other degrees of freedom relevant to a selected subsystem's behavior. Under PFQM's one-system premise, environmental roles are internal to the whole.
+
+**Feedback.** A process that routes information or a physical influence from a system's output back into its later control. [9]
+
+**Intrinsic predictive structure.** PFQM's proposed physical structure of possibilities and constraints, distinct from an agent's representation of it.
+
+**No-signalling.** In the relevant operational setting, a remote choice cannot alone produce a controllable message in another party's unconditioned local statistics.
+
+**Record.** A physical carrier of evidence about a distinction. Its usefulness depends on encoding, persistence, readout, and access.
+
+**Reduced state.** The quantum state used to describe a selected part when other degrees of freedom are not explicitly retained. Relevant joint correlations may be absent from that state alone. [10]
+
+**Shared history.** Compatible records available to suitably connected systems, considered operationally. This must be distinguished from the foundation's proposed actual event history.
+
+**Shared verification.** The availability of physical evidence that connected systems can access and compare. It implies neither a vote nor guaranteed accuracy.
+
+**Superposition.** A state expressed as a coherent combination of alternatives in a chosen basis. Its relative phases can matter in later measurements.
+
+# Optional mathematics
+
+## Interference in the recurring apparatus
+
+Let phi be the relative phase between two equal path contributions. For one convenient output convention, the amplitudes at detectors A and B are (1 + exp(i phi))/2 and (1 - exp(i phi))/2. Taking squared magnitudes gives:
+
+P(A) = cos²(phi / 2)     and     P(B) = sin²(phi / 2).
+
+The probabilities add to 1. At phi = 0, A is certain; at phi = pi, B is certain. This is an ideal balanced model. Loss, unequal amplitudes, imperfect visibility, and additional degrees of freedom require an enlarged description.
+
+For the five-setting example, choose the left-output probability as:
+
+P(left | k) = sin²(k pi / 8),     k = 0, 1, 2, 3, 4.
+
+The feedback updates in Chapter 9 then define a finite stochastic process. The table follows directly from this assumed probability rule; it is not an experimental data table.
+
+## The record-controlled qubit
+
+Let y be an earlier outcome with value +1 or -1. Define a retained variable by R(next) = 0.8 R(now) + y, beginning with R = 0. The sequences (+1, +1, +1, -1) and (-1, -1, -1, +1) give R = +0.952 and R = -0.952.
+
+Prepare each target in the same +x qubit state, an equal coherent combination of its two z-basis alternatives. Stipulate the operation U(R) = exp(-i kappa R sigma_z), where sigma_z is the Pauli z operator and kappa = 0.35. The subsequent +y probability is:
+
+P(+y | R) = [1 + sin(2 kappa R)] / 2.
+
+This yields approximately 0.80908 and 0.19092. Setting kappa to zero yields 0.5 in both cases. Halving the effective R yields approximately 0.66353 and 0.33647. Halving R here is a stipulated attenuation of the effective control variable; it is not a complete physical erasure protocol.
+
+If R is stored in distinguishable controller states, ordinary quantum theory can implement the corresponding controlled rotations. These calculations show the effect of the assumed coupling. They do not derive that coupling from the PFQM premises or distinguish it from ordinary feedback.
+
+## The reversal benchmark
+
+Let S denote the target, R the visible record, and B another carrier. Begin with S in the equal coherent + state and R and B blank. A controlled-NOT from S to R correlates them. Optional copying from R to B exports the same distinction. A hypothetical destructive projection instead removes coherence by stipulation.
+
+Undoing the S-to-R operation alone returns R to blank in the compared cases. In the coherent case without export, S returns to its initial + state. With export left in B, the target's phase-sensitive X readout gives + with probability 1/2. The stipulated projection also gives 1/2. Undoing the B copying before undoing the R copying restores probability 1 for coherent export, but not for the stipulated destructive case.
+
+The benchmark grants ideal controls over the declared carriers. It is a comparison between explicit mathematical processes, not a claim that those controls are generally available or that objective projection has been observed. These values and the preceding toy formulas were recalculated during preparation of this guide. [P2, P3]
+
+# Sources and provenance
+
+## Established physics
+
+The references below support the nearby established-physics claims. They do not establish the PFQM premises or a distinctive PFQM prediction. Links lead to original papers, author lecture notes, or publisher pages.
+
+[1] Richard P. Feynman, Robert B. Leighton, and Matthew Sands. The Feynman Lectures on Physics, Volume III, Chapter 1, Quantum Behavior. Sections on amplitudes and interference.
+
+[https://www.feynmanlectures.caltech.edu/III_01.html](https://www.feynmanlectures.caltech.edu/III_01.html)
+
+[2] John S. Bell. On the Einstein Podolsky Rosen paradox. Physics Physique Fizika 1, 195-200 (1964). Theoretical constraints on local hidden-variable accounts under the stated assumptions.
+
+[https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195)
+
+[3] John Preskill. Lecture Notes for Ph219/CS219, Chapter 2, Foundations I: States and Ensembles (2015 update). Sections 2.4 and 2.5 on entanglement, local states, no-signalling, and conditional information.
+
+[https://www.preskill.caltech.edu/ph219/chap2_15.pdf](https://www.preskill.caltech.edu/ph219/chap2_15.pdf)
+
+[4] Maximilian Schlosshauer. Decoherence, the measurement problem, and interpretations of quantum mechanics. Reviews of Modern Physics 76, 1267-1305 (2004).
+
+[https://arxiv.org/abs/quant-ph/0312059](https://arxiv.org/abs/quant-ph/0312059)
+
+[5] Harold Ollivier, David Poulin, and Wojciech H. Zurek. Objective Properties from Subjective Quantum States: Environment as a Witness. Physical Review Letters 93, 220401 (2004). Selected information in environmental fragments.
+
+[https://arxiv.org/abs/quant-ph/0307229](https://arxiv.org/abs/quant-ph/0307229)
+
+[6] H. M. Wiseman and G. J. Milburn. Quantum theory of optical feedback via homodyne detection. Physical Review Letters 70, 548-551 (1993). Measurement and feedback within quantum theory.
+
+[https://doi.org/10.1103/PhysRevLett.70.548](https://doi.org/10.1103/PhysRevLett.70.548)
+
+[7] Heinz-Peter Breuer, Elsi-Mari Laine, Jyrki Piilo, and Bassano Vacchini. Colloquium: Non-Markovian dynamics in open quantum systems. Reviews of Modern Physics 88, 021002 (2016). Environmental memory and initial correlations.
+
+[https://arxiv.org/abs/1505.01385](https://arxiv.org/abs/1505.01385)
+
+[8] W. K. Wootters and W. H. Zurek. A single quantum cannot be cloned. Nature 299, 802-803 (1982). The restriction on universal perfect copying of an arbitrary unknown state.
+
+[https://doi.org/10.1038/299802a0](https://doi.org/10.1038/299802a0)
+
+[9] Alfred Harwood, Matteo Brunelli, and Alessio Serafini. Unified collision model of coherent and measurement-based quantum feedback. Physical Review A 108, 042413 (2023). A comparison of the two feedback architectures.
+
+[https://doi.org/10.1103/PhysRevA.108.042413](https://doi.org/10.1103/PhysRevA.108.042413)
+
+[10] IBM Quantum Learning. General formulation of quantum information, Density matrices. Introduction and Multiple systems and reduced states. State definitions and the distinction between separable and entangled mixed states.
+
+[Open the source at IBM Quantum Learning](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/multiple-systems)
+
+[11] Allan Adams. Quantum Physics I, Lecture 3, The Wave Function. MIT OpenCourseWare, 12 February 2013. Complex amplitudes, squared-magnitude probabilities, and interference.
+
+[https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/resources/mit8_04s13_lec03/](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/resources/mit8_04s13_lec03/)
+
+## PFQM project sources
+
+[P1] Prediction First QM project foundation and adopted premises. FOUNDATION.md; foundations/SPECIFICATION.md, Draft 0.4; foundations/CLAIMS.md; foundations/INTERNAL_ENVIRONMENT.md; STATUS.md. Current integration dated 18 September 2026. These specify the one-system ontology, pre-spacetime priority, first actualization, internal environments, and embedded agents. Manuscript v7 is the conceptual integration; v6 remains the numerical baseline.
+
+[P2] Project model records. foundations/actualization/README.md and probe.py; explorations/active_memory/README.md; explorations/noisy_local_memory/README.md; foundations/eligibility/README.md. These support the conditional reversal, maintenance, transient-exposure, and rejected-trigger discussions. The guide's simple reversal values were independently reconstructed within this AI-assisted preparation; the full project archive was not rerun.
+
+[P3] Recent development conversations. Quantum Mechanics Conceptual Bridge and Quantum mechanics explained, September 2026. The five-setting feedback rules and record-controlled qubit formulas are restated explicitly in this guide and checked arithmetically. The original reported simulation samples are not used as independently reproduced results. The teaching synthesis also draws on Watching Light Calculate, Synthesize Shared Argument, and Build Quantum Vocabulary.
+
+## Authorship
+
+Prediction First QM is an AI-authored conceptual framework for quantum foundations, initiated and directed by Andrew Mureddu. Andrew's role is initiator, questioner, director, and editor; framework authorship is attributed to AI systems. This guide was written by Codex under his direction, including its explanations, diagrams, source checks, and supplementary arithmetic.
+
+The project authorship record attributes earlier development to ChatGPT, Astra, Claude, and Codex, with distinct roles in framing, formal exposition, model development, and revision. This guide does not establish a new model-version history. Its checks are AI-assisted internal verification, not independent human or experimental validation. The project's classification as a novel framework does not substitute for a completed literature priority review.
+
+Prepared 20 September 2026.
+
+PFQM  |

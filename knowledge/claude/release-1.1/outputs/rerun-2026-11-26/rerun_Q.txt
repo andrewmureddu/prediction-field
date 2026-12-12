@@ -1,0 +1,115 @@
+# Batch Q rerun, 2026-11-26 (Claude, Anthropic; human-in-the-loop Andrew Mureddu). Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1. Layout: all files flat in Q/ (ocore.py byte-identical to O's). Sections run sequentially (the reference ran the four qscore sections in parallel). Wall times: out_checks.txt rc=0 4.505159007s;out_q12.txt rc=0 1.882692995s;out_q3.txt rc=0 98.045630634s;out_q45.txt rc=0 8.246656649s;out_d1.txt rc=0 46.661853349s;out_d2.txt rc=0 11.566545300s;out_d3.txt rc=0 5.284187172s;out_d4.txt rc=0 463.905326976s;out_d5.txt rc=0 106.033794644s;out_indep.txt rc=0 1.774294001s;
+
+######## out_checks.txt  (python3 qscore.py checks)
+== Q0a: reproduce P ==
+  qsign(r=0.5) on grid: 0.0001:- 0.0003:- 0.001:- 0.003:- 0.01:- 0.02:- 0.03:- 0.05:- 0.07:- 0.1:+ 0.15:+ 0.2:+ 0.3:+ 0.5:+ 0.7:+ 1:+ 1.5:+ 2:+ 3:+ 5:+ 10:+ 20:+ 50:+ 100:+
+  n_q0(0.5) roots = [0.08626843030309592]
+  G_bell(1, 0.01) = 8.729617969e-03  (P: 8.729618e-03)
+== Q0b: reproduce N's homodyne ==
+  G_hom(1, 1.0) = 0.648579  x*=0.2417 th*=0.5985 c*=tan(th)=0.6820
+  G_hom(1, 0.25) = 0.646614  x*=1.0000 th*=1.1150 c*=tan(th)=2.0400
+== Q0c: y = 0 homodyne of F alone above n_c^het ==
+  G_hom(0.05, y=0) = 0.000e+00, depth m0 - eps = -1.735e-15
+[checks done in 4.4s]
+
+######## out_q12.txt  (python3 qscore.py q12)
+== n_q0 at r = 0.25 ==
+  qsign on grid: 0.0001:- 0.0003:- 0.001:- 0.003:- 0.01:- 0.02:+ 0.03:+ 0.05:+ 0.07:+ 0.1:+ 0.15:+ 0.2:+ 0.3:+ 0.5:+ 0.7:+ 1:+ 1.5:+ 2:+ 3:+ 5:+ 10:+ 20:+ 50:+ 100:+
+  sign changes (roots) = ['0.0191804']
+  qsign at n=100: 9.6004e-07   (1s)
+== n_q0 at r = 1.0 ==
+  qsign on grid: 0.0001:- 0.0003:- 0.001:- 0.003:- 0.01:- 0.02:- 0.03:- 0.05:- 0.07:- 0.1:- 0.15:- 0.2:- 0.3:- 0.5:- 0.7:+ 1:+ 1.5:+ 2:+ 3:+ 5:+ 10:+ 20:+ 50:+ 100:+
+  sign changes (roots) = ['0.536012']
+  qsign at n=100: 1.4632e-07   (1s)
+== n_q0 at r = 1.5 ==
+  qsign on grid: 0.0001:- 0.0003:- 0.001:- 0.003:- 0.01:- 0.02:- 0.03:- 0.05:- 0.07:- 0.1:- 0.15:- 0.2:- 0.3:- 0.5:- 0.7:- 1:- 1.5:- 2:- 3:+ 5:+ 10:+ 20:+ 50:+ 100:+
+  sign changes (roots) = ['2.03391']
+  qsign at n=100: 8.3965e-08   (2s)
+[q12 done in 1.8s]
+
+######## out_q3.txt  (python3 qscore.py q3)
+== Q3: r = 1.0, y = 0.01 ==
+  n=1e-07: G_cl=0.655104  G_q=2.81502  diff=-2.1599e+00   (3s)
+  n=1e-05: G_cl=0.665543  G_q=2.80576  diff=-2.1402e+00   (7s)
+  n=0.001: G_cl=0.749705  G_q=2.47746  diff=-1.7278e+00   (10s)
+  n=0.003: G_cl=0.798409  G_q=2.17311  diff=-1.3747e+00   (13s)
+  n=0.01: G_cl=0.864384  G_q=1.69032  diff=-8.2594e-01   (17s)
+  n=0.02: G_cl=0.902937  G_q=1.36014  diff=-4.5720e-01   (21s)
+  n=0.03: G_cl=0.9217  G_q=1.15722  diff=-2.3552e-01   (25s)
+  n=0.05: G_cl=0.935083  G_q=0.898555  diff=+3.6528e-02   (28s)
+  n=0.1: G_cl=0.916338  G_q=0.558207  diff=+3.5813e-01   (31s)
+  n=0.2: G_cl=0.821782  G_q=0.259294  diff=+5.6249e-01   (34s)
+  n=0.5: G_cl=0.543221  G_q=0.0263765  diff=+5.1684e-01   (37s)
+  n=1: G_cl=0.281251  G_q=0.0112628  diff=+2.6999e-01   (40s)
+  sign changes between grid indices: [6]
+  n_x in (0.03, 0.05): 0.0465908   (98s)
+[q3 done in 97.9s]
+
+######## out_q45.txt  (python3 qscore.py q45)
+== Q4/Q5: single homodyne at n = 1, r = 0.5 ==
+  y=0.005: G_hom=3.940372e-02  depth m0-eps=-2.1124e-03  x*=1.00000 th*=1.41656 c*=tan=6.4319 (1/sqrt y=14.142)   (3s)
+  y=0.0025: G_hom=2.020005e-02  depth m0-eps=-1.0815e-03  x*=1.00000 th*=1.45905 c*=tan=8.9119 (1/sqrt y=20.000)   (6s)
+  y=0.001: G_hom=8.208535e-03  depth m0-eps=-4.3892e-04  x*=1.00000 th*=1.49902 c*=tan=13.9074 (1/sqrt y=31.623)   (8s)
+[q45 done in 8.1s]
+
+######## out_d1.txt  (python3 qdiag.py d1)
+== D1: n = 1, r = 0.5: readouts across y ==
+  y=0.001: G_hom=8.20854e-03 (G/y=8.209, c*=13.907, x*=1.000)  G_pair=0.00000e+00 (c*=0.018)  G_bell=0.00000e+00  G_q=0.00000e+00   (4s)
+  y=0.0025: G_hom=2.02001e-02 (G/y=8.080, c*=8.912, x*=1.000)  G_pair=0.00000e+00 (c*=0.779)  G_bell=0.00000e+00  G_q=0.00000e+00   (7s)
+  y=0.005: G_hom=3.94037e-02 (G/y=7.881, c*=6.432, x*=1.000)  G_pair=1.33562e-05 (c*=0.824)  G_bell=1.29796e-05  G_q=7.35637e-08   (15s)
+  y=0.01: G_hom=7.52796e-02 (G/y=7.528, c*=4.718, x*=1.000)  G_pair=8.72962e-03 (c*=1.000)  G_bell=8.72962e-03  G_q=1.34713e-04   (21s)
+  y=0.02: G_hom=1.39070e-01 (G/y=6.954, c*=3.546, x*=1.000)  G_pair=4.45431e-02 (c*=1.000)  G_bell=4.45431e-02  G_q=4.15582e-03   (27s)
+  y=0.05: G_hom=2.89372e-01 (G/y=5.787, c*=2.550, x*=1.000)  G_pair=1.85723e-01 (c*=1.000)  G_bell=1.85723e-01  G_q=3.58812e-02   (34s)
+  y=0.1: G_hom=4.60851e-01 (G/y=4.609, c*=2.071, x*=1.000)  G_pair=4.54217e-01 (c*=1.000)  G_bell=4.54217e-01  G_q=1.02996e-01   (40s)
+  y=0.25: G_hom=6.46614e-01 (G/y=2.586, c*=2.040, x*=1.000)  G_pair=1.32000e+00 (c*=1.000)  G_bell=1.32000e+00  G_q=3.18854e-01   (47s)
+[d1 done in 46.6s]
+
+######## out_d2.txt  (python3 qdiag.py d2)
+== D2: x- vs p-homodyne ==
+  (n=1.0, y=0.005): x-hom 0.03940372 th=1.41656; p-hom 0.03940372 th=-1.41656
+  (n=1.0, y=1.0): x-hom 0.64857877 th=0.59852; p-hom 0.64857877 th=-0.59852
+  (n=1.0, y=0.25): x-hom 0.64661372 th=1.11503; p-hom 0.64661372 th=-1.11503
+[d2 done in 11.4s]
+
+######## out_d3.txt  (python3 qdiag.py d3)
+== D3: n_q0(r) across r, against sinh^2 r ==
+  r=0.1: roots=[0.00250912]  sinh^2 r=0.0100  ratio=0.2501   (1s)
+  r=0.25: roots=[0.0191804]  sinh^2 r=0.0638  ratio=0.3006   (1s)
+  r=0.375: roots=[0.0453798]  sinh^2 r=0.1473  ratio=0.3080   (2s)
+  r=0.5: roots=[0.0862684]  sinh^2 r=0.2715  ratio=0.3177   (2s)
+  r=0.75: roots=[0.236171]  sinh^2 r=0.6762  ratio=0.3493   (3s)
+  r=1.0: roots=[0.536012]  sinh^2 r=1.3811  ratio=0.3881   (4s)
+  r=1.25: roots=[1.085]  sinh^2 r=2.5661  ratio=0.4228   (4s)
+  r=1.5: roots=[2.03391]  sinh^2 r=4.5338  ratio=0.4486   (5s)
+  r=2.0: roots=[6.27645]  sinh^2 r=13.1541  ratio=0.4771   (5s)
+[d3 done in 5.2s]
+
+######## out_d4.txt  (python3 qdiag.py d4)
+== D4: n_x(y) at r = 0.5 with the single homodyne added to G_cl ==
+  y=1.0: diffs 0.0001:-7.202e-01 0.001:-3.995e-01 0.003:-5.547e-02 0.01:+5.807e-01 0.02:+1.124e+00 0.03:+1.516e+00 0.05:+2.083e+00 0.07:+2.490e+00 0.0862:+2.747e+00
+     crossovers (with hom) = ['0.0034319']   (127s)
+  y=0.1: diffs 0.0001:-7.854e-01 0.001:-5.914e-01 0.003:-3.861e-01 0.01:-5.412e-02 0.02:+1.800e-01 0.03:+3.237e-01 0.05:+4.969e-01 0.07:+5.928e-01 0.0862:+6.397e-01
+     crossovers (with hom) = ['0.011817']   (239s)
+  y=0.01: diffs 0.0001:-8.079e-01 0.001:-6.624e-01 0.003:-5.080e-01 0.01:-2.706e-01 0.02:-1.166e-01 0.03:-2.937e-02 0.05:+6.379e-02 0.07:+1.027e-01 0.0862:+1.116e-01
+     crossovers (with hom) = ['0.034731']   (357s)
+  y=0.001: diffs 0.0001:-8.151e-01 0.001:-6.843e-01 0.003:-5.441e-01 0.01:-3.297e-01 0.02:-1.917e-01 0.03:-1.137e-01 0.05:-2.979e-02 0.07:+6.746e-03 0.0862:+1.531e-02
+     crossovers (with hom) = ['0.064689']   (464s)
+[d4 done in 463.8s]
+
+######## out_d5.txt  (python3 qdiag.py d5)
+== D5: r = 1, y = 0.01, with hom ==
+  diffs 0.003:-1.375e+00 0.01:-8.259e-01 0.02:-4.572e-01 0.03:-2.355e-01 0.05:+3.653e-02
+  crossovers = ['0.046591']
+  n=0.01: G_hom=0.36591
+  n=0.03: G_hom=0.38656
+[d5 done in 105.9s]
+
+######## out_indep.txt  (python3 indep_q.py)
+== n_q0 (y = 0) ==
+  r=0.25: qs(0.01)=-1.837e-03, qs(0.03)=+5.041e-08
+  n_q0(0.25) = 0.019180   (0s)
+  r=1.0: qs(0.3)=-4.580e-03, qs(0.7)=+5.018e-08
+  n_q0(1.0) = 0.536012   (1s)
+== G_hom(n=1, y=0.005, r=0.5) ==
+  eta*_empty = 0.0954325089; depth at eta*_empty = -2.1124e-03
+  G_hom = 3.940372e-02   (1s)

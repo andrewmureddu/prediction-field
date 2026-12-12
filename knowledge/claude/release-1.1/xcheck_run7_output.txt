@@ -1,0 +1,5 @@
+manifest entries: 99
+build-list cross-check: 71 equal, 0 differ (of 71)
+prediction lines equal to registered hashes: 12 of 12
+README.md local sha256: 04d659591f75b01c23f4446aa19c9bff71fc6f1940d646de9f94d91f2107fe6d manifest line equal: True
+entries differing from the 28 Nov manifest: ['README.md']

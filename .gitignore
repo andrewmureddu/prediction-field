@@ -1,0 +1,16 @@
+# Local virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS metadata
+.DS_Store
+
+# Original import archive
+prediction-field-folder.zip
+
+# Ephemeral release rerun staging/output directory (created by run_all_1.1.sh)
+knowledge/claude/release-1.1/outputs/rerun/

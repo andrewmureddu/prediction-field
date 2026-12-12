@@ -1,0 +1,137 @@
+# Batch P rerun, 2026-11-26 (Claude, Anthropic; human-in-the-loop Andrew Mureddu). Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1. Layout: all files flat in P/ (ocore.py byte-identical to O's). Wall times: out_pscore.txt rc=0 277.204719193s;out_indep_p.txt rc=0 3.718107345s;out_pdiag.txt rc=1 143.538626794s;out_pdiag2.txt rc=0 29.169502661s;
+
+##### python3 pscore.py
+=== P0a: reproduce O ===
+  (1, 0.02): G_q = 0.004156 (O 0.004156)  G_bell = 0.044543 (O 0.044543)
+  n_x(0.1) = 0.011817 (O 0.0118)   rel +0.0014
+=== P0b: heterodyne threshold of F alone (y = 0) ===
+  n_c^het = 0.03351 (L3 0.0337)   sign at 0.01: -5.704e-04, at 0.1: +5.010e-08
+=== P0c: y = 0 quantum gain at n = 0 and 0.5 ===
+  G_q(0, y=0) = 0.881415   G_q(0.5, y=0) = 0.000e+00
+=== P1: y = 0 quantum threshold n_q0 ===
+  n=0.01: min_x delta_q - eps at 1.000001 eta_empty = -1.3386e-02   G_q(y=0) = 3.6556e-01
+  n=0.03: min_x delta_q - eps at 1.000001 eta_empty = -6.1371e-03   G_q(y=0) = 1.3990e-01
+  n=0.05: min_x delta_q - eps at 1.000001 eta_empty = -2.3492e-03   G_q(y=0) = 4.9297e-02
+  n=0.1: min_x delta_q - eps at 1.000001 eta_empty = +5.0099e-08   G_q(y=0) = 0.0000e+00
+  n=0.2: min_x delta_q - eps at 1.000001 eta_empty = +5.0610e-08   G_q(y=0) = 0.0000e+00
+  n=0.3: min_x delta_q - eps at 1.000001 eta_empty = +5.1011e-08   G_q(y=0) = 0.0000e+00
+  n=0.5: min_x delta_q - eps at 1.000001 eta_empty = +5.1731e-08   G_q(y=0) = 0.0000e+00
+  n_q0 = 0.086268   band [0.03, 0.25]
+=== P2: crossovers at y = 0.05, 0.02, 0.01 ===
+  y=0.05 n=1e-07: G_cl=3.410559e-02 G_q=8.813413e-01 diff=-8.4724e-01
+  y=0.05 n=1e-05: G_cl=4.079774e-02 G_q=8.769716e-01 diff=-8.3617e-01
+  y=0.05 n=1e-03: G_cl=1.036853e-01 G_q=7.256429e-01 diff=-6.2196e-01
+  y=0.05 n=3e-03: G_cl=1.493360e-01 G_q=5.885742e-01 diff=-4.3924e-01
+  y=0.05 n=1e-02: G_cl=2.262692e-01 G_q=3.769613e-01 diff=-1.5069e-01
+  y=0.05 n=2e-02: G_cl=2.846067e-01 G_q=2.392599e-01 diff=+4.5347e-02
+  y=0.05 n=3e-02: G_cl=3.221759e-01 G_q=1.607702e-01 diff=+1.6141e-01
+  y=0.05 n=5e-02: G_cl=3.695877e-01 G_q=7.541388e-02 diff=+2.9417e-01
+  y=0.05 n=1e-01: G_cl=4.208289e-01 G_q=2.076556e-02 diff=+4.0006e-01
+  y=0.05 n=2e-01: G_cl=4.283957e-01 G_q=1.675246e-02 diff=+4.1164e-01
+  y=0.05 n=5e-01: G_cl=3.243393e-01 G_q=2.518232e-02 diff=+2.9916e-01
+  y=0.05: sign changes on grid between indices [4]
+  y=0.05: n_x = 0.017091   (75s)
+  y=0.02 n=1e-07: G_cl=3.382937e-02 G_q=8.813409e-01 diff=-8.4751e-01
+  y=0.02 n=1e-05: G_cl=3.804006e-02 G_q=8.769483e-01 diff=-8.3891e-01
+  y=0.02 n=1e-03: G_cl=7.542940e-02 G_q=7.243755e-01 diff=-6.4895e-01
+  y=0.02 n=3e-03: G_cl=1.003005e-01 G_q=5.856677e-01 diff=-4.8537e-01
+  y=0.02 n=1e-02: G_cl=1.385786e-01 G_q=3.704963e-01 diff=-2.3192e-01
+  y=0.02 n=2e-02: G_cl=1.645240e-01 G_q=2.296761e-01 diff=-6.5152e-02
+  y=0.02 n=3e-02: G_cl=1.794555e-01 G_q=1.490146e-01 diff=+3.0441e-02
+  y=0.02 n=5e-02: G_cl=1.952828e-01 G_q=6.071686e-02 diff=+1.3457e-01
+  y=0.02 n=1e-01: G_cl=2.033579e-01 G_q=6.016925e-03 diff=+1.9734e-01
+  y=0.02 n=2e-01: G_cl=1.832966e-01 G_q=2.190991e-03 diff=+1.8111e-01
+  y=0.02 n=5e-01: G_cl=1.103409e-01 G_q=2.756423e-03 diff=+1.0758e-01
+  y=0.02: sign changes on grid between indices [5]
+  y=0.02: n_x = 0.02629   (73s)
+  y=0.01 n=1e-07: G_cl=3.369007e-02 G_q=8.813408e-01 diff=-8.4765e-01
+  y=0.01 n=1e-05: G_cl=3.664907e-02 G_q=8.769402e-01 diff=-8.4029e-01
+  y=0.01 n=1e-03: G_cl=6.151324e-02 G_q=7.239283e-01 diff=-6.6242e-01
+  y=0.01 n=3e-03: G_cl=7.661258e-02 G_q=5.846335e-01 diff=-5.0802e-01
+  y=0.01 n=1e-02: G_cl=9.752584e-02 G_q=3.681734e-01 diff=-2.7065e-01
+  y=0.01 n=2e-02: G_cl=1.096656e-01 G_q=2.262164e-01 diff=-1.1655e-01
+  y=0.01 n=3e-02: G_cl=1.153953e-01 G_q=1.447632e-01 diff=-2.9368e-02
+  y=0.01 n=5e-02: G_cl=1.191870e-01 G_q=5.540093e-02 diff=+6.3786e-02
+  y=0.01 n=1e-01: G_cl=1.135064e-01 G_q=1.832544e-03 diff=+1.1167e-01
+  y=0.01 n=2e-01: G_cl=9.094282e-02 G_q=7.906641e-05 diff=+9.0864e-02
+  y=0.01 n=5e-01: G_cl=4.267097e-02 G_q=6.783360e-05 diff=+4.2603e-02
+  y=0.01: sign changes on grid between indices [6]
+  y=0.01: n_x = 0.034731   (78s)
+  n_x: {0.1: 0.011816910470272264, 0.05: 0.017091208293603465, 0.02: 0.026290128942879104, 0.01: 0.03473132296825033}   monotone: True
+=== P3: rho = n_x(0.01)/n_q0 ===
+  rho = 0.4026   band [0.5, 1)
+=== P4: Bell record exponent in y at n = 1 ===
+  G_bell(1, 0.01) = 8.729618e-03  G_bell(1, 0.02) = 4.454312e-02   p = 2.3512   band [1.8, 2.2]
+=== P5: switch-off exponent of G_q(n, 0) at n_q0 ===
+  G_q(0.9 n_q0) = 2.562527e-03  G_q(0.95 n_q0) = 6.598155e-04   q = 1.9574   band [1.7, 2.3]
+total 277.1s
+
+##### python3 indep_p.py 0.034731
+indep: n_q0 = 0.086268   (2s)
+indep: G_bell(1, 0.01) = 8.729616e-03   (2s)
+indep: y=0.01 n=0.027785: G_pair(best of 5 c) = 1.144490e-01  G_q = 1.597666e-01  sign -   (3s)
+indep: y=0.01 n=0.043414: G_pair(best of 5 c) = 1.186571e-01  G_q = 7.763138e-02  sign +   (3s)
+
+##### python3 pdiag.py (exit 1: ZeroDivisionError in D3, as in the reference)
+=== D1: y = 0, all readouts ===
+  n=0.01: G_pair=1.18705e-02 (c*=1, x*=0.296)  G_het=1.18705e-02  G_q=3.65556e-01
+  n=0.02: G_pair=3.54239e-03 (c*=1, x*=0.171)  G_het=3.54239e-03  G_q=2.22280e-01
+  n=0.03: G_pair=2.47366e-04 (c*=1, x*=0.0475)  G_het=2.47366e-04  G_q=1.39902e-01
+  n=0.04: G_pair=0.00000e+00 (c*=0.0183, x*=2.93e-13)  G_het=0.00000e+00  G_q=8.59915e-02
+  n=0.05: G_pair=0.00000e+00 (c*=0.0183, x*=0)  G_het=0.00000e+00  G_q=4.92966e-02
+  n=0.07: G_pair=0.00000e+00 (c*=0.0183, x*=0)  G_het=0.00000e+00  G_q=9.14541e-03
+  n=0.08: G_pair=0.00000e+00 (c*=0.0183, x*=0)  G_het=0.00000e+00  G_q=1.36556e-03
+=== D2: crossovers at smaller y ===
+  y=0.005: n_x = 0.043993  gap to n_q0 = 0.04228  (46s)
+  y=0.002: n_x = 0.056386  gap to n_q0 = 0.02988  (43s)
+  y=0.001: n_x = 0.06494  gap to n_q0 = 0.02133  (41s)
+=== D3: local exponent of G_bell in y ===
+  n=1.0: G(0.0025)=0.0000e+00  G(0.005)=1.2980e-05  G(0.01)=8.7296e-03  G(0.02)=4.4543e-02  G(0.05)=1.8572e-01
+Traceback (most recent call last):
+  File "/home/claude/rel/P/pdiag.py", line 19, in <module>
+    print("     exponents: " + "  ".join(f"{math.log(G[i+1]/G[i])/math.log(ys[i+1]/ys[i]):.3f}" for i in range(len(ys)-1)), flush=True)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rel/P/pdiag.py", line 19, in <genexpr>
+    print("     exponents: " + "  ".join(f"{math.log(G[i+1]/G[i])/math.log(ys[i+1]/ys[i]):.3f}" for i in range(len(ys)-1)), flush=True)
+                                                     ~~~~~~^~~~~
+ZeroDivisionError: float division by zero
+
+##### python3 pdiag2.py
+=== D3: G_bell and G_pair vs y ===
+  n=1.0 y=0.0025: G_bell=0.0000e+00  G_pair=0.0000e+00 (c*=0.779, 1/sqrt(y)=20)
+  n=1.0 y=0.005: G_bell=1.2980e-05  G_pair=1.3356e-05 (c*=0.824, 1/sqrt(y)=14.1)
+  n=1.0 y=0.01: G_bell=8.7296e-03  G_pair=8.7296e-03 (c*=1, 1/sqrt(y)=10)
+  n=1.0 y=0.02: G_bell=4.4543e-02  G_pair=4.4543e-02 (c*=1, 1/sqrt(y)=7.07)
+  n=1.0 y=0.05: G_bell=1.8572e-01  G_pair=1.8572e-01 (c*=1, 1/sqrt(y)=4.47)
+  n=0.1 y=0.0025: G_bell=3.0936e-02  G_pair=3.0936e-02 (c*=1, 1/sqrt(y)=20)
+  n=0.1 y=0.005: G_bell=6.0877e-02  G_pair=6.0877e-02 (c*=1, 1/sqrt(y)=14.1)
+  n=0.1 y=0.01: G_bell=1.1351e-01  G_pair=1.1351e-01 (c*=1, 1/sqrt(y)=10)
+  n=0.1 y=0.02: G_bell=2.0336e-01  G_pair=2.0336e-01 (c*=1, 1/sqrt(y)=7.07)
+  n=0.1 y=0.05: G_bell=4.2083e-01  G_pair=4.2083e-01 (c*=1, 1/sqrt(y)=4.47)
+=== D4: best pair c* at the y = 0.01 crossover ===
+  c* = 1, x* = 0.4832, G_pair = 1.16969e-01, G_bell = 1.16969e-01
+total 29.0s
+
+##### python3 pdiag.py, repeated from /home/claude/p/ (the reference's directory; exit 1, 138.470560767s) so the traceback's file path matches
+=== D1: y = 0, all readouts ===
+  n=0.01: G_pair=1.18705e-02 (c*=1, x*=0.296)  G_het=1.18705e-02  G_q=3.65556e-01
+  n=0.02: G_pair=3.54239e-03 (c*=1, x*=0.171)  G_het=3.54239e-03  G_q=2.22280e-01
+  n=0.03: G_pair=2.47366e-04 (c*=1, x*=0.0475)  G_het=2.47366e-04  G_q=1.39902e-01
+  n=0.04: G_pair=0.00000e+00 (c*=0.0183, x*=2.93e-13)  G_het=0.00000e+00  G_q=8.59915e-02
+  n=0.05: G_pair=0.00000e+00 (c*=0.0183, x*=0)  G_het=0.00000e+00  G_q=4.92966e-02
+  n=0.07: G_pair=0.00000e+00 (c*=0.0183, x*=0)  G_het=0.00000e+00  G_q=9.14541e-03
+  n=0.08: G_pair=0.00000e+00 (c*=0.0183, x*=0)  G_het=0.00000e+00  G_q=1.36556e-03
+=== D2: crossovers at smaller y ===
+  y=0.005: n_x = 0.043993  gap to n_q0 = 0.04228  (45s)
+  y=0.002: n_x = 0.056386  gap to n_q0 = 0.02988  (42s)
+  y=0.001: n_x = 0.06494  gap to n_q0 = 0.02133  (40s)
+=== D3: local exponent of G_bell in y ===
+  n=1.0: G(0.0025)=0.0000e+00  G(0.005)=1.2980e-05  G(0.01)=8.7296e-03  G(0.02)=4.4543e-02  G(0.05)=1.8572e-01
+Traceback (most recent call last):
+  File "/home/claude/p/pdiag.py", line 19, in <module>
+    print("     exponents: " + "  ".join(f"{math.log(G[i+1]/G[i])/math.log(ys[i+1]/ys[i]):.3f}" for i in range(len(ys)-1)), flush=True)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/p/pdiag.py", line 19, in <genexpr>
+    print("     exponents: " + "  ".join(f"{math.log(G[i+1]/G[i])/math.log(ys[i+1]/ys[i]):.3f}" for i in range(len(ys)-1)), flush=True)
+                                                     ~~~~~~^~~~~
+ZeroDivisionError: float division by zero

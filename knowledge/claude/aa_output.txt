@@ -1,0 +1,370 @@
+# batch AA output: everything the scripts printed (bring-up, checks, aa1-aa5, indep, diagnostics). Run order as logged.
+
+######## out_bringup.txt
+(bring-up at an unscored point, r = 0.25, nb = 0.005; run after a first bring-up crashed on an unguarded free-w search, see addendum provenance)
+   J optimum: delta - eps = +2.2145722494e-03  x = 0.728394 a = 0.937571 b = 0.937571 s = -5.24e-07 nu = 1.000011 sx = 1.209620e-01 sp = 1.209618e-01
+   w(J optimum) = [-0.3001390847, -0.1081455968];  delta(w0) - eps = +2.2145722494e-03
+   w* = [-0.300139108807, -0.108145594612];  min_w delta - eps = +2.2145722494e-03;  |grad_w| = 5.99e-08
+fibre at xJ 0.9375709272793304 0.12096177567366678 0.0
+   fibre traced at 141 x values in [0.303, 1.000] (max residual 1.1e-16)
+      x = 0.3034  k = 0.651655  sig = -5.456323e-01  slack = -1.1210e+00
+      x = 0.3884  k = 0.718005  sig = -4.123135e-01  slack = -8.9678e-01
+      x = 0.4734  k = 0.778722  sig = -2.789947e-01  slack = -6.7259e-01
+      x = 0.5584  k = 0.835036  sig = -1.456759e-01  slack = -4.4839e-01
+      x = 0.6434  k = 0.887785  sig = -1.235704e-02  slack = -2.2419e-01
+      x = 0.7284  k = 0.937571  sig = 1.209618e-01  slack = +1.0194e-06
+      x = 0.8134  k = 0.984843  sig = 2.542806e-01  slack = +2.2420e-01
+      x = 0.8984  k = 1.029948  sig = 3.875994e-01  slack = +3.2681e-01
+      x = 0.9834  k = 1.073159  sig = 5.209182e-01  slack = +3.6925e-01
+      x = 1.0000  k = 1.081399  sig = 5.469637e-01  slack = +3.7754e-01
+   left end: x = 0.7283937937  k = 0.93757071  sig = 1.209612e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.08139922  sig = 5.469637e-01  (x = 1)
+time 3.7188353538513184
+
+######## out_checks.txt
+aascore.py checks  start 2026-12-03 03:59:55 UTC
+== AA0a: P = D X D symmetry and d_w = zcore.d_Jt (tol 1e-12)
+   eta=0.03 x=0.8 y=1.0 nb=0.003 r=0.5 k=1.6752 sig=5.0477: |PA-DXAD|=0.0e+00 |Cp u - D Cx v|=0.0e+00 |uPBu-vXBv|=0.0e+00 |d_w-d_Jt|=0.0e+00  PASS
+      (Q,S') block x-independent: |XA(x)-XA(0.3)| = 2.8e-17
+   eta=0.031 x=0.95 y=0.01 nb=0.034 r=0.5 k=2.0065 sig=4.3891: |PA-DXAD|=0.0e+00 |Cp u - D Cx v|=0.0e+00 |uPBu-vXBv|=0.0e+00 |d_w-d_Jt|=0.0e+00  PASS
+      (Q,S') block x-independent: |XA(x)-XA(0.3)| = 2.8e-17
+   eta=0.2 x=0.4 y=0.3 nb=1.0 r=1.0 k=0.9604 sig=0.2134: |PA-DXAD|=0.0e+00 |Cp u - D Cx v|=0.0e+00 |uPBu-vXBv|=0.0e+00 |d_w-d_Jt|=6.7e-16  PASS
+      (Q,S') block x-independent: |XA(x)-XA(0.3)| = 8.9e-16
+done in 0.0 s
+
+######## out_aa1.txt
+aascore.py aa1  start 2026-12-03 03:59:55 UTC
+== plateau at the r = 0.25 root (nb = 0.0064719476, y = 1)
+   eta*_q = 0.087499858889
+   J optimum: delta - eps = -1.8257444213e-07  x = 0.762554 a = 0.939603 b = 0.939603 s = +3.70e-07 nu = 1.000001 sx = 1.171455e-01 sp = 1.171457e-01
+   w(J optimum) = [-0.3071505354, -0.1210032320];  delta(w0) - eps = -1.8257442458e-07
+   w* = [-0.307150529018, -0.121003208720];  min_w delta - eps = -1.8257444205e-07;  |grad_w| = 2.02e-07
+   AA0b: min_w delta - eps vs Z D1 -1.8257444e-07: diff = -2.05e-15  PASS;  grad PASS
+   fibre point at x_J = 0.762554: k = 0.93960321 sig = 1.171460e-01 (res 0.0e+00); J had k = 0.939603 sig = 1.171456e-01
+   fibre traced at 141 x values in [0.303, 1.000] (max residual 1.1e-16)
+      x = 0.3026  k = 0.640136  sig = -5.636675e-01  slack = -1.1539e+00
+      x = 0.3876  k = 0.705118  sig = -4.378650e-01  slack = -9.4067e-01
+      x = 0.4726  k = 0.764597  sig = -3.120625e-01  slack = -7.2745e-01
+      x = 0.5576  k = 0.819771  sig = -1.862600e-01  slack = -5.1423e-01
+      x = 0.6426  k = 0.871460  sig = -6.045751e-02  slack = -3.0102e-01
+      x = 0.7276  k = 0.920249  sig = 6.534498e-02  slack = -8.7796e-02
+      x = 0.8126  k = 0.966579  sig = 1.911475e-01  slack = +1.2542e-01
+      x = 0.8976  k = 1.010788  sig = 3.169500e-01  slack = +2.9526e-01
+      x = 0.9826  k = 1.053143  sig = 4.427525e-01  slack = +3.3364e-01
+      x = 1.0000  k = 1.061627  sig = 4.685725e-01  slack = +3.4152e-01
+   left end: x = 0.7625543099  k = 0.93960317  sig = 1.171459e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.06162681  sig = 4.685725e-01  (x = 1)
+== AA0c: delta and X_c along the fibre (r = 0.25)
+   x = 0.802129 k = 0.96101700 sig = 1.757170e-01: d_Jt - min = +1.28e-14  |X_c - (X_A - w*w*^T)| = 2.2e-16
+   x = 0.841703 k = 0.98196397 sig = 2.342881e-01: d_Jt - min = +1.28e-14  |X_c - (X_A - w*w*^T)| = 2.2e-16
+   x = 0.881277 k = 1.00247334 sig = 2.928592e-01: d_Jt - min = +1.28e-14  |X_c - (X_A - w*w*^T)| = 2.2e-16
+   x = 0.920851 k = 1.02257145 sig = 3.514303e-01: d_Jt - min = +1.28e-14  |X_c - (X_A - w*w*^T)| = 2.2e-16
+   x = 0.960426 k = 1.04228207 sig = 4.100014e-01: d_Jt - min = +1.28e-14  |X_c - (X_A - w*w*^T)| = 2.2e-16
+   AA0c: PASS (max 1.3e-14, 2.2e-16)
+== AA0d: Jacobian of w wrt (x, k, sig) at the plateau midpoint (r = 0.25)
+   x = 0.881277 k = 1.002473 sig = 2.928592e-01; singular values 2.1864e-01, 5.6823e-02  PASS
+== AA1: kappa_R(0.25) in [1.060, 1.080], x = 1 end
+   kappa_R = 1.061627 (x = 1); kappa_L = 0.939603 (nu = 1)   AA1: HOLD
+done in 9.9 s
+
+######## out_aa2.txt
+aascore.py aa2  start 2026-12-03 03:59:55 UTC
+== plateau at the r = 0.5 root (nb = 0.003421, y = 1)
+   eta*_q = 0.031488291071
+   J optimum: delta - eps = +3.3685784204e-07  x = 0.857069 a = 0.995589 b = 0.995590 s = +2.73e-07 nu = 2.732490 sx = 2.405003e-02 sp = 2.405006e-02
+   w(J optimum) = [-0.6869483125, -0.1290891987];  delta(w0) - eps = +3.3685785238e-07
+   w* = [-0.686948274103, -0.129089200197];  min_w delta - eps = +3.3685784590e-07;  |grad_w| = 6.47e-07
+   AA0b: min_w delta - eps vs Z D1 +3.3685784e-07: diff = +5.90e-15  PASS;  grad PASS
+   fibre point at x_J = 0.857069: k = 0.99558963 sig = 2.405009e-02 (res 0.0e+00); J had k = 0.995590 sig = 2.405005e-02
+   fibre traced at 141 x values in [0.302, 1.000] (max residual 2.2e-16)
+      x = 0.3021  k = 0.610574  sig = -6.382444e-01  slack = -1.2654e+00
+      x = 0.3871  k = 0.683747  sig = -5.368119e-01  slack = -1.0693e+00
+      x = 0.4721  k = 0.749813  sig = -4.353794e-01  slack = -8.7316e-01
+      x = 0.5571  k = 0.810512  sig = -3.339469e-01  slack = -6.7702e-01
+      x = 0.6421  k = 0.866971  sig = -2.325144e-01  slack = -4.8088e-01
+      x = 0.7271  k = 0.919972  sig = -1.310819e-01  slack = -2.8473e-01
+      x = 0.8121  k = 0.970082  sig = -2.964946e-02  slack = -8.8591e-02
+      x = 0.8971  k = 1.017727  sig = 7.178302e-02  slack = +3.6015e-02
+      x = 0.9821  k = 1.063239  sig = 1.732155e-01  slack = +4.2738e-02
+      x = 1.0000  k = 1.072594  sig = 1.946130e-01  slack = +4.4156e-02
+   left end: x = 0.8504607785  k = 0.99188490  sig = 1.616435e-02  (nu = 1)
+   right end: x = 1.0000000000  k = 1.07259353  sig = 1.946130e-01  (x = 1)
+== AA2: kappa_R(0.5) in [1.060, 1.090], x = 1 end
+   kappa_R = 1.072594 (x = 1); kappa_L = 0.991885 (nu = 1)   AA2: HOLD
+done in 10.0 s
+
+######## out_aa3.txt
+aascore.py aa3  start 2026-12-03 03:59:55 UTC
+== plateau at the r = 1.0 root (nb = 0.0020691338, y = 1)
+   eta*_q = 0.014365829351
+   J optimum: delta - eps = +6.8608045596e-07  x = 0.939760 a = 1.017935 b = 1.017935 s = +3.13e-07 nu = 1.000037 sx = 3.619251e-02 sp = 3.619255e-02
+   w(J optimum) = [-1.6252700667, -0.1909700199];  delta(w0) - eps = +6.8608046253e-07
+   w* = [-1.625270067943, -0.190970020095];  min_w delta - eps = +6.8608045852e-07;  |grad_w| = 3.56e-04
+   AA0b: min_w delta - eps vs Z D1 +6.8608046e-07: diff = -1.48e-15  PASS;  grad FAIL
+   fibre point at x_J = 0.939760: k = 1.01793477 sig = 3.619252e-02 (res 0.0e+00); J had k = 1.017935 sig = 3.619253e-02
+   fibre traced at 141 x values in [0.305, 1.000] (max residual 4.4e-16)
+      x = 0.3048  k = 0.588834  sig = -6.620186e-01  slack = -1.3153e+00
+      x = 0.3898  k = 0.662583  sig = -5.685573e-01  slack = -1.1295e+00
+      x = 0.4748  k = 0.728908  sig = -4.750959e-01  slack = -9.4379e-01
+      x = 0.5598  k = 0.789682  sig = -3.816346e-01  slack = -7.5804e-01
+      x = 0.6448  k = 0.846102  sig = -2.881733e-01  slack = -5.7228e-01
+      x = 0.7298  k = 0.898988  sig = -1.947119e-01  slack = -3.8653e-01
+      x = 0.8148  k = 0.948931  sig = -1.012506e-01  slack = -2.0078e-01
+      x = 0.8998  k = 0.996374  sig = -7.789283e-03  slack = -1.5029e-02
+      x = 0.9848  k = 1.041658  sig = 8.567205e-02  slack = +6.2109e-04
+      x = 1.0000  k = 1.049570  sig = 1.024288e-01  slack = +8.3098e-04
+   left end: x = 0.9396644325  k = 1.01788367  sig = 3.608716e-02  (nu = 1)
+   right end: x = 1.0000000000  k = 1.04957032  sig = 1.024288e-01  (x = 1)
+== AA3: kappa_L(1) in [1.005, 1.016], nu = 1 end
+   kappa_L = 1.017884 (nu = 1); kappa_R = 1.049570 (x = 1)   AA3: SNAP
+done in 10.8 s
+
+######## out_aa4.txt
+aascore.py aa4  start 2026-12-03 03:59:55 UTC
+== AA4: r_B at nb = 0.003, y = 1: root of sig_fibre(k = 1; r)
+   r = 0.500000: eta*_q = 0.0313378310  J: x = 0.84749 k = 0.99763 nu = 4.8739 (delta-eps +2.1597e-03);  min_w - eps = +2.1597e-03 (J excess +2.6e-16);  fibre at k = 1: x = 0.851680 sig = +2.817769e-02 res = 0.0e+00
+   r = 0.600000: eta*_q = 0.0249589126  J: x = 0.86929 k = 0.99673 nu = 1.0313 (delta-eps -8.0154e-05);  min_w - eps = -8.0154e-05 (J excess -8.7e-16);  fibre at k = 1: x = 0.875159 sig = +1.351070e-02 res = 0.0e+00
+   r = 0.700000: eta*_q = 0.0208453385  J: x = 0.89401 k = 1.00056 nu = 7.3943 (delta-eps -2.4505e-03);  min_w - eps = -2.4505e-03 (J excess -4.5e-15);  fibre at k = 1: x = 0.892975 sig = +7.188067e-03 res = 0.0e+00
+   r = 0.800000: eta*_q = 0.0180224579  J: x = 0.90458 k = 0.99895 nu = 1.0002 (delta-eps -4.8269e-03);  min_w - eps = -4.8269e-03 (J excess -2.9e-15);  fibre at k = 1: x = 0.906518 sig = +4.234749e-03 res = 0.0e+00
+   r = 0.900000: eta*_q = 0.0159978897  J: x = 0.91584 k = 0.99944 nu = 1.4323 (delta-eps -7.1181e-03);  min_w - eps = -7.1181e-03 (J excess -9.0e-17);  fibre at k = 1: x = 0.916890 sig = +2.748115e-03 res = 0.0e+00
+   r = 1.000000: eta*_q = 0.0144983825  J: x = 0.92400 k = 0.99952 nu = 1.0005 (delta-eps -9.2612e-03);  min_w - eps = -9.2612e-03 (J excess -2.9e-15);  fibre at k = 1: x = 0.924913 sig = +1.946593e-03 res = 2.8e-17
+   sign changes on the grid: 0  (valid points 6/6)
+   AA4: KILL (no single sign change)
+done in 31.8 s
+
+######## out_aa5.txt
+aascore.py aa5  start 2026-12-03 03:59:55 UTC
+== AA5: no plateau at the y = 0.01 root (r = 0.5, nb = 0.034121)
+   eta*_q = 0.030003860266
+   J optimum: delta - eps = +2.3728140468e-07  x = 1.000000 a = 1.461684 b = 1.461684 s = -4.92e-08 nu = 1.000000 sx = 1.136519e+00 sp = 1.136519e+00
+   w_J = [-0.529160926002, -0.061760904410];  d_w(w_J) - eps = +2.3728140509e-07;  |grad_w| at w_J = 3.004e-01
+      x = 0.999900: k = 1.46161270 sig = 1.13629395e+00 slack = -1.7747e-05 res = 0.0e+00  
+      x = 0.995738: k = 1.45865872 sig = 1.12692880e+00 slack = -7.5646e-04 res = 0.0e+00  
+      x = 0.991575: k = 1.45569875 sig = 1.11756366e+00 slack = -1.4952e-03 res = 6.9e-18  
+      x = 0.987413: k = 1.45273274 sig = 1.10819851e+00 slack = -2.2339e-03 res = 0.0e+00  
+      x = 0.983250: k = 1.44976066 sig = 1.09883337e+00 slack = -2.9726e-03 res = 6.9e-18  
+      x = 0.979087: k = 1.44678248 sig = 1.08946822e+00 slack = -3.7113e-03 res = 6.9e-18  
+      x = 0.974925: k = 1.44379816 sig = 1.08010308e+00 slack = -4.4500e-03 res = 0.0e+00  
+      x = 0.970762: k = 1.44080765 sig = 1.07073793e+00 slack = -5.1888e-03 res = 0.0e+00  
+      x = 0.966600: k = 1.43781093 sig = 1.06137279e+00 slack = -5.9275e-03 res = 1.1e-16  
+      x = 0.962438: k = 1.43480795 sig = 1.05200764e+00 slack = -6.6662e-03 res = 0.0e+00  
+      x = 0.958275: k = 1.43179866 sig = 1.04264250e+00 slack = -7.4049e-03 res = 0.0e+00  
+      x = 0.954113: k = 1.42878304 sig = 1.03327735e+00 slack = -8.1436e-03 res = 0.0e+00  
+      x = 0.949950: k = 1.42576104 sig = 1.02391221e+00 slack = -8.8823e-03 res = 6.9e-18  
+      x = 0.945788: k = 1.42273263 sig = 1.01454706e+00 slack = -9.6211e-03 res = 0.0e+00  
+      x = 0.941625: k = 1.41969775 sig = 1.00518192e+00 slack = -1.0360e-02 res = 0.0e+00  
+      x = 0.937462: k = 1.41665637 sig = 9.95816773e-01 slack = -1.1099e-02 res = 6.9e-18  
+      x = 0.933300: k = 1.41360845 sig = 9.86451628e-01 slack = -1.1837e-02 res = 6.9e-18  
+      x = 0.929138: k = 1.41055394 sig = 9.77086483e-01 slack = -1.2576e-02 res = 6.9e-18  
+      x = 0.924975: k = 1.40749280 sig = 9.67721339e-01 slack = -1.3315e-02 res = 6.9e-18  
+      x = 0.920813: k = 1.40442499 sig = 9.58356194e-01 slack = -1.4053e-02 res = 0.0e+00  
+      x = 0.916650: k = 1.40135047 sig = 9.48991049e-01 slack = -1.4792e-02 res = 0.0e+00  
+      x = 0.912488: k = 1.39826918 sig = 9.39625904e-01 slack = -1.5531e-02 res = 6.9e-18  
+      x = 0.908325: k = 1.39518109 sig = 9.30260759e-01 slack = -1.6270e-02 res = 6.9e-18  
+      x = 0.904162: k = 1.39208615 sig = 9.20895615e-01 slack = -1.7008e-02 res = 0.0e+00  
+      x = 0.900000: k = 1.38898431 sig = 9.11530470e-01 slack = -1.7747e-02 res = 0.0e+00  
+   feasible points: 0/25 (x-length ~ 0.0000)   AA5: HOLD
+done in 9.0 s
+
+######## out_indep_ends.txt
+indep_aa.py ends  start 2026-12-03 04:03:07 UTC
+  r = 0.25: eta*_q = 0.087499858657; plateau P* - eps = -1.8273707415e-07; P(1.0) - P* = +1.69e-15; P(1.15) - P* = +3.25e-04
+     right end (excess > 1e-9): kappa = 1.061770
+  r = 0.5: eta*_q = 0.031488291083; plateau P* - eps = +3.3688373431e-07; P(1.02) - P* = +2.50e-16; P(1.15) - P* = +7.80e-04
+     right end (excess > 1e-9): kappa = 1.072671
+  r = 1.0: eta*_q = 0.014365829356; plateau P* - eps = +6.8610484803e-07; P(1.03) - P* = +0.00e+00; P(0.98) - P* = +4.50e-04
+     left end (excess > 1e-9): kappa = 1.016593
+done in 174.5 s
+
+######## out_indep_bell.txt
+indep_aa.py bell  start 2026-12-03 04:03:07 UTC
+  r = 0.5, nb = 0.003: eta*_q = 0.031337831011; plateau P* - eps = +2.1597485333e-03; Bell + tau min - eps = +2.1597485333e-03 (x = 0.851680, tau = 2.817771e-02); excess = +0.00e+00 -> Bell + tau on the plateau
+  r = 1.0, nb = 0.003: eta*_q = 0.014498382470; plateau P* - eps = -9.2612264049e-03; Bell + tau min - eps = -9.2612264049e-03 (x = 0.924913, tau = 1.946552e-03); excess = +0.00e+00 -> Bell + tau on the plateau
+  r = 1.0, nb = 0.0020691338: eta*_q = 0.014365829356; plateau P* - eps = +6.8610484803e-07; Bell + tau min - eps = +8.5871042520e-07 (x = 0.906646, tau = 4.176068e-16); excess = +1.73e-07 -> Bell + tau off the plateau
+done in 64.9 s
+
+######## out_indep_y01.txt
+indep_aa.py y01  start 2026-12-03 04:03:07 UTC
+  y = 0.01 root: eta*_q = 0.030003860300; P(kJ = 1.461684) - eps = +2.3734251824e-07 at x = 1.000000, sig = 1.136520e+00 (floor 1.136520e+00)
+     k = 1.451684: P - P(kJ) = +7.541e-07 at x = 1.000000, sig = 1.107386e+00 (floor 1.107386e+00)  strictly above
+     k = 1.460684: P - P(kJ) = +7.374e-09 at x = 1.000000, sig = 1.133598e+00 (floor 1.133598e+00)  strictly above
+     k = 1.462684: P - P(kJ) = +7.350e-09 at x = 1.000000, sig = 1.139444e+00 (floor 1.139444e+00)  strictly above
+     k = 1.471684: P - P(kJ) = +7.190e-07 at x = 1.000000, sig = 1.165854e+00 (floor 1.165854e+00)  strictly above
+done in 21.9 s
+
+######## out_diag_d1.txt
+(UNREGISTERED diagnostics, written after AA1-AA5 were scored)
+aadiag.py d1 (UNREGISTERED)  start 2026-12-03 04:03:07 UTC
+   J optimum: delta - eps = +6.8608045596e-07  x = 0.939760 a = 1.017935 b = 1.017935 s = +3.13e-07 nu = 1.000037 sx = 3.619251e-02 sp = 3.619255e-02
+   w(J optimum) = [-1.6252700667, -0.1909700199];  delta(w0) - eps = +6.8608046253e-07
+   w* = [-1.625270067943, -0.190970020095];  min_w delta - eps = +6.8608045852e-07;  |grad_w| = 3.56e-04
+   symplectic eigenvalues of the conditional (Q, S') at w*: [np.float64(1.0000015560410478), np.float64(1.113403952063498)]
+   h = 1e-04: grad_w = [+8.6066e-04, +1.0154e+00]
+   h = 1e-05: grad_w = [+7.2027e-06, +1.6033e-01]
+   h = 1e-06: grad_w = [+1.8195e-07, -3.5592e-04]
+   h = 1e-07: grad_w = [+8.9442e-08, -5.9886e-06]
+   h = 1e-08: grad_w = [+2.3766e-07, -2.5705e-06]
+   BFGS from w*: delta - eps = +6.860804585215e-07 (w* gave +6.860804585215e-07); |dw| = 0.00e+00; grad after = 3.56e-04
+   step 1e-06 along -grad: delta change = +8.228e-09 physical = True
+   step 1e-05 along -grad: delta change = +6.318e-07 physical = True
+   step 1e-04 along -grad: delta change = +2.505e-05 physical = True
+   step 1e-03 along -grad: delta change = +5.416e-04 physical = True
+done in 16.2 s
+
+######## out_diag_d2.txt
+(UNREGISTERED diagnostics, written after AA1-AA5 were scored)
+aadiag.py d2 (UNREGISTERED)  start 2026-12-03 04:03:07 UTC
+   r = 1.0: nb = 0.0015: fibre at k = 1: sig = -1.484757e-03 x = 0.891854 res = 0.0e+00
+   r = 1.0: nb = 0.002: fibre at k = 1: sig = -5.992630e-04 x = 0.904828 res = 0.0e+00
+   r = 1.0: nb = 0.0025: fibre at k = 1: sig = +5.443059e-04 x = 0.915611 res = 4.4e-16
+   r = 1.0: nb = 0.003: fibre at k = 1: sig = +1.946593e-03 x = 0.924913 res = 2.8e-17
+   r = 1.0: nb = 0.004: fibre at k = 1: sig = +5.217996e-03 x = 0.940449 res = 2.2e-16
+   r = 1.0: nb = 0.006: fibre at k = 1: sig = +1.136348e-02 x = 0.963353 res = 4.4e-16
+   r = 1.0: n_B = 0.002276 (Bell + tau on the plateau above it)
+   r = 0.75: nb = 0.0015: fibre at k = 1: sig = -2.458529e-03 x = 0.856645 res = 0.0e+00
+   r = 0.75: nb = 0.002: fibre at k = 1: sig = -9.136573e-05 x = 0.873998 res = 0.0e+00
+   r = 0.75: nb = 0.0025: fibre at k = 1: sig = +2.601184e-03 x = 0.888181 res = 6.7e-16
+   r = 0.75: nb = 0.003: fibre at k = 1: sig = +5.448665e-03 x = 0.900205 res = 0.0e+00
+   r = 0.75: nb = 0.004: fibre at k = 1: sig = +1.099135e-02 x = 0.919762 res = 4.4e-16
+   r = 0.75: nb = 0.006: fibre at k = 1: sig = +1.940644e-02 x = 0.947348 res = 0.0e+00
+   r = 0.75: n_B = 0.002018 (Bell + tau on the plateau above it)
+   r = 0.5: nb = 0.0015: fibre at k = 1: sig = +1.615443e-03 x = 0.781255 res = 1.4e-17
+   r = 0.5: nb = 0.002: fibre at k = 1: sig = +1.184782e-02 x = 0.810228 res = 0.0e+00
+   r = 0.5: nb = 0.0025: fibre at k = 1: sig = +2.070828e-02 x = 0.833047 res = 3.3e-16
+   r = 0.5: nb = 0.003: fibre at k = 1: sig = +2.817769e-02 x = 0.851680 res = 0.0e+00
+   r = 0.5: nb = 0.004: fibre at k = 1: sig = +3.947271e-02 x = 0.880506 res = 2.2e-16
+   r = 0.5: nb = 0.006: fibre at k = 1: sig = +5.175212e-02 x = 0.918250 res = 1.1e-16
+done in 191.5 s
+
+######## out_diag_d3.txt
+(UNREGISTERED diagnostics, written after AA1-AA5 were scored)
+aadiag.py d3 (UNREGISTERED)  start 2026-12-03 04:03:07 UTC
+-- y = 1.0: eta*_q = 0.0320278641
+   J optimum: delta - eps = -6.9025705452e-03  x = 0.891668 a = 0.994544 b = 0.994544 s = -9.37e-07 nu = 3.239058 sx = 3.524770e-02 sp = 3.524757e-02
+   fibre traced at 141 x values in [0.302, 1.000] (max residual 1.1e-16)
+      x = 0.3017  k = 0.598376  sig = -6.447292e-01  slack = -1.2867e+00
+      x = 0.3867  k = 0.670052  sig = -5.467664e-01  slack = -1.0978e+00
+      x = 0.4717  k = 0.734769  sig = -4.488037e-01  slack = -9.0892e-01
+      x = 0.5567  k = 0.794230  sig = -3.508409e-01  slack = -7.2004e-01
+      x = 0.6417  k = 0.849540  sig = -2.528781e-01  slack = -5.3116e-01
+      x = 0.7267  k = 0.901462  sig = -1.549154e-01  slack = -3.4228e-01
+      x = 0.8117  k = 0.950552  sig = -5.695261e-02  slack = -1.5340e-01
+      x = 0.8967  k = 0.997229  sig = 4.101015e-02  slack = +3.5476e-02
+      x = 0.9817  k = 1.041817  sig = 1.389729e-01  slack = +5.3591e-02
+      x = 1.0000  k = 1.051185  sig = 1.601010e-01  slack = +5.5111e-02
+   left end: x = 0.8807025984  k = 0.98863020  sig = 2.261033e-02  (nu = 1)
+   right end: x = 1.0000000000  k = 1.05118511  sig = 1.601010e-01  (x = 1)
+   |grad_w| at w_J = 5.823e-08;  plateau kappa-length = 0.062555
+-- y = 0.7: eta*_q = 0.0313612652
+   J optimum: delta - eps = -4.8516248333e-03  x = 1.000000 a = 1.084856 b = 1.084856 s = +2.00e-07 nu = 1.000000 sx = 1.769131e-01 sp = 1.769132e-01
+   fibre traced at 141 x values in [0.305, 1.000] (max residual 2.2e-16)
+      x = 0.3050  k = 0.620170  sig = -6.421471e-01  slack = -1.2575e+00
+      x = 0.3900  k = 0.693910  sig = -5.419743e-01  slack = -1.0605e+00
+      x = 0.4750  k = 0.760534  sig = -4.418014e-01  slack = -8.6339e-01
+      x = 0.5600  k = 0.821773  sig = -3.416286e-01  slack = -6.6632e-01
+      x = 0.6450  k = 0.878756  sig = -2.414557e-01  slack = -4.6924e-01
+      x = 0.7300  k = 0.932262  sig = -1.412829e-01  slack = -2.7217e-01
+      x = 0.8150  k = 0.982859  sig = -4.111006e-02  slack = -7.5098e-02
+      x = 0.9000  k = 1.030977  sig = 5.906277e-02  slack = -3.8500e-03
+      x = 0.9850  k = 1.076946  sig = 1.592356e-01  slack = -5.7750e-04
+      x = 1.0000  k = 1.084856  sig = 1.769132e-01  slack = +2.6915e-13
+   left end: x = 1.0000000000  k = 1.08485629  sig = 1.769132e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.08485629  sig = 1.769132e-01  (x = 1)
+   |grad_w| at w_J = 3.373e-01;  plateau kappa-length = 0.000000
+-- y = 0.5: eta*_q = 0.0309154097
+   J optimum: delta - eps = -1.4789349306e-03  x = 1.000000 a = 1.107179 b = 1.107179 s = +8.97e-09 nu = 1.000000 sx = 2.258447e-01 sp = 2.258447e-01
+   fibre traced at 141 x values in [0.305, 1.000] (max residual 2.2e-16)
+      x = 0.3050  k = 0.632631  sig = -6.324107e-01  slack = -1.2322e+00
+      x = 0.3900  k = 0.707953  sig = -5.274442e-01  slack = -1.0262e+00
+      x = 0.4750  k = 0.775998  sig = -4.224777e-01  slack = -8.2031e-01
+      x = 0.5600  k = 0.838539  sig = -3.175112e-01  slack = -6.1436e-01
+      x = 0.6450  k = 0.896729  sig = -2.125447e-01  slack = -4.0842e-01
+      x = 0.7300  k = 0.951367  sig = -1.075782e-01  slack = -2.0248e-01
+      x = 0.8150  k = 1.003033  sig = -2.611747e-03  slack = -8.6862e-03
+      x = 0.9000  k = 1.052164  sig = 1.023547e-01  slack = -4.6953e-03
+      x = 0.9850  k = 1.099102  sig = 2.073212e-01  slack = -7.0429e-04
+      x = 1.0000  k = 1.107179  sig = 2.258447e-01  slack = +1.4611e-12
+   left end: x = 1.0000000000  k = 1.10717873  sig = 2.258447e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.10717873  sig = 2.258447e-01  (x = 1)
+   |grad_w| at w_J = 3.854e-01;  plateau kappa-length = 0.000000
+-- y = 0.3: eta*_q = 0.0304620822
+   J optimum: delta - eps = +3.3648915052e-03  x = 1.000000 a = 1.144032 b = 1.144032 s = +1.47e-07 nu = 1.000000 sx = 3.088095e-01 sp = 3.088096e-01
+   fibre traced at 141 x values in [0.305, 1.000] (max residual 2.2e-16)
+      x = 0.3050  k = 0.653373  sig = -6.140030e-01  slack = -1.1871e+00
+      x = 0.3900  k = 0.731270  sig = -5.011411e-01  slack = -9.6639e-01
+      x = 0.4750  k = 0.801633  sig = -3.882791e-01  slack = -7.4566e-01
+      x = 0.5600  k = 0.866300  sig = -2.754171e-01  slack = -5.2494e-01
+      x = 0.6450  k = 0.926464  sig = -1.625552e-01  slack = -3.0422e-01
+      x = 0.7300  k = 0.982952  sig = -4.969318e-02  slack = -8.3498e-02
+      x = 0.8150  k = 1.036367  sig = 6.316879e-02  slack = -1.0887e-02
+      x = 0.9000  k = 1.087159  sig = 1.760308e-01  slack = -5.8847e-03
+      x = 0.9850  k = 1.135683  sig = 2.888927e-01  slack = -8.8271e-04
+      x = 1.0000  k = 1.144032  sig = 3.088095e-01  slack = +6.1895e-14
+   left end: x = 1.0000000000  k = 1.14403214  sig = 3.088095e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.14403214  sig = 3.088095e-01  (x = 1)
+   |grad_w| at w_J = 4.119e-01;  plateau kappa-length = 0.000000
+-- y = 0.2: eta*_q = 0.0302289364
+   J optimum: delta - eps = +6.6716126443e-03  x = 1.000000 a = 1.175640 b = 1.175639 s = +1.50e-07 nu = 1.000000 sx = 3.821281e-01 sp = 3.821283e-01
+   fibre traced at 141 x values in [0.305, 1.000] (max residual 2.2e-16)
+      x = 0.3050  k = 0.671257  sig = -5.964821e-01  slack = -1.1459e+00
+      x = 0.3900  k = 0.751343  sig = -4.767960e-01  slack = -9.1228e-01
+      x = 0.4750  k = 0.823678  sig = -3.571098e-01  slack = -6.7866e-01
+      x = 0.5600  k = 0.890155  sig = -2.374237e-01  slack = -4.4505e-01
+      x = 0.6450  k = 0.952000  sig = -1.177375e-01  slack = -2.1143e-01
+      x = 0.7300  k = 1.010066  sig = 1.948653e-03  slack = -1.8286e-02
+      x = 0.8150  k = 1.064971  sig = 1.216348e-01  slack = -1.2529e-02
+      x = 0.9000  k = 1.117181  sig = 2.413210e-01  slack = -6.7724e-03
+      x = 0.9850  k = 1.167057  sig = 3.610071e-01  slack = -1.0159e-03
+      x = 1.0000  k = 1.175639  sig = 3.821282e-01  slack = +3.8575e-13
+   left end: x = 1.0000000000  k = 1.17563949  sig = 3.821282e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.17563949  sig = 3.821282e-01  (x = 1)
+   |grad_w| at w_J = 4.197e-01;  plateau kappa-length = 0.000000
+-- y = 0.1: eta*_q = 0.0299864591
+   J optimum: delta - eps = +1.1178592498e-02  x = 1.000000 a = 1.233453 b = 1.233453 s = -6.02e-09 nu = 1.000000 sx = 5.214055e-01 sp = 5.214054e-01
+   fibre traced at 141 x values in [0.305, 1.000] (max residual 1.1e-16)
+      x = 0.3050  k = 0.704085  sig = -5.613494e-01  slack = -1.0656e+00
+      x = 0.3900  k = 0.788148  sig = -4.289262e-01  slack = -8.0775e-01
+      x = 0.4750  k = 0.864071  sig = -2.965029e-01  slack = -5.4988e-01
+      x = 0.5600  k = 0.933842  sig = -1.640797e-01  slack = -2.9202e-01
+      x = 0.6450  k = 0.998750  sig = -3.165639e-02  slack = -3.4154e-02
+      x = 0.7300  k = 1.059690  sig = 1.007669e-01  slack = -2.2177e-02
+      x = 0.8150  k = 1.117312  sig = 2.331901e-01  slack = -1.5195e-02
+      x = 0.9000  k = 1.172104  sig = 3.656134e-01  slack = -8.2137e-03
+      x = 0.9850  k = 1.224446  sig = 4.980366e-01  slack = -1.2321e-03
+      x = 1.0000  k = 1.233453  sig = 5.214054e-01  slack = +1.2879e-14
+   left end: x = 1.0000000000  k = 1.23345265  sig = 5.214054e-01  (nu = 1)
+   right end: x = 1.0000000000  k = 1.23345265  sig = 5.214054e-01  (x = 1)
+   |grad_w| at w_J = 4.212e-01;  plateau kappa-length = 0.000000
+done in 60.7 s
+
+######## out_diag_d4.txt
+(UNREGISTERED diagnostics, written after AA1-AA5 were scored)
+aadiag.py d4 (UNREGISTERED)  start 2026-12-03 04:03:07 UTC
+   J optimum: delta - eps = -1.8257444213e-07  x = 0.762554 a = 0.939603 b = 0.939603 s = +3.70e-07 nu = 1.000001 sx = 1.171455e-01 sp = 1.171457e-01
+   w(J optimum) = [-0.3071505354, -0.1210032320];  delta(w0) - eps = -1.8257442458e-07
+   w* = [-0.307150529018, -0.121003208720];  min_w delta - eps = -1.8257444205e-07;  |grad_w| = 2.02e-07
+   x step 0.050: second differences of sig: max 2.39e-15; slope dsig/dx = 1.4800293281
+   second differences of k^2: max 2.11e-15; of k: max 1.58e-03
+      x = 0.400  k = 0.71413633  k^2 = 0.50999070  sig = -0.41944512  sig - k^2 = -0.92943583
+      x = 0.450  k = 0.74927460  k^2 = 0.56141243  sig = -0.34544366  sig - k^2 = -0.90685609
+      x = 0.500  k = 0.78283725  k^2 = 0.61283417  sig = -0.27144219  sig - k^2 = -0.88427636
+      x = 0.550  k = 0.81501896  k^2 = 0.66425590  sig = -0.19744073  sig - k^2 = -0.86169662
+      x = 0.600  k = 0.84597732  k^2 = 0.71567763  sig = -0.12343926  sig - k^2 = -0.83911689
+      x = 0.650  k = 0.87584209  k^2 = 0.76709936  sig = -0.04943779  sig - k^2 = -0.81653715
+      x = 0.700  k = 0.90472156  k^2 = 0.81852109  sig = 0.02456367  sig - k^2 = -0.79395742
+      x = 0.750  k = 0.93270726  k^2 = 0.86994283  sig = 0.09856514  sig - k^2 = -0.77137769
+      x = 0.800  k = 0.95987737  k^2 = 0.92136456  sig = 0.17256661  sig - k^2 = -0.74879795
+      x = 0.850  k = 0.98629929  k^2 = 0.97278629  sig = 0.24656807  sig - k^2 = -0.72621822
+      x = 0.900  k = 1.01203163  k^2 = 1.02420802  sig = 0.32056954  sig - k^2 = -0.70363848
+      x = 0.950  k = 1.03712572  k^2 = 1.07562975  sig = 0.39457101  sig - k^2 = -0.68105875
+      x = 1.000  k = 1.06162681  k^2 = 1.12705149  sig = 0.46857247  sig - k^2 = -0.65847901
+done in 14.8 s
+
+######## out_diag_d5.txt
+(UNREGISTERED diagnostics, written after AA1-AA5 were scored)
+aadiag.py d5 (UNREGISTERED)  start 2026-12-03 04:06:02 UTC
+   y = 0.99: J x = 0.887228 k = 0.997113 nu = 3.488357 (delta-eps -6.9461e-03); |grad_w| = 1.23e-07; feasible fibre points 61, x in [0.8812, 1.0000], k in [0.99386, 1.05644]
+   y = 0.95: J x = 1.000000 k = 1.065753 nu = 1.000000 (delta-eps -7.0482e-03); |grad_w| = 1.08e-01; feasible fibre points 2, x in [1.0000, 1.0000], k in [1.06575, 1.06575]
+   y = 0.9: J x = 1.000000 k = 1.069081 nu = 1.000000 (delta-eps -6.8823e-03); |grad_w| = 2.06e-01; feasible fibre points 2, x in [1.0000, 1.0000], k in [1.06908, 1.06908]
+   y = 0.8: J x = 1.000000 k = 1.076397 nu = 1.000000 (delta-eps -6.0661e-03); |grad_w| = 2.93e-01; feasible fibre points 2, x in [1.0000, 1.0000], k in [1.07640, 1.07640]
+done in 16.3 s

@@ -1,0 +1,301 @@
+# batch Z output (all scripts; numpy 2.5.3, scipy 1.18.1). Hashes of transcribed cores:
+861edcbfd82ec93b93abeba32d756337197d516f7a9834811f00ec9d49cd5a34  ocore.py
+15ed79ad1bb4fa1184cce671a37dcabb3f0a74cd691590f69e20ca465c136890  vcore.py
+0386a2d4bcc24e5fc0e659b2167fa1fd7fbcf328c47cdab9e4b56f695888af22  zcore.py
+
+===== zscore.py checks (z0d z0c z0b z0a)
+######## z0d  start 2026-12-02 07:59:44 UTC
+  d_J = 0.690218530560759  d_Jt = 0.690218530560759 [0s]
+  d_J = 0.994092967833157  d_Jt = 0.994092967833157 [0s]
+  d_J = 3.895557005265784  d_Jt = 3.895557005265784 [0s]
+Z0d max |d_J - d_Jt| = 0.00e+00; |d_Jt(Bell, tau = 0) - d_pair(1)| = 0.00e+00  PASS [0s]
+done [0s]
+######## z0c  start 2026-12-02 07:59:45 UTC
+Z0c n = 0, r = 0.25, h = 0.0001: D- = -0.000e+00 (|D-| <= 1e-9: PASS); D+ = -1.093173e+00 [0s]
+Z0c n = 0, r = 0.25, h = 1e-05: D- = -0.000e+00 (|D-| <= 1e-9: PASS); D+ = -1.469978e+00 [0s]
+Z0c n = 0, r = 1.0, h = 0.0001: D- = +1.971e-11 (|D-| <= 1e-9: PASS); D+ = -6.537700e+00 [0s]
+Z0c n = 0, r = 1.0, h = 1e-05: D- = -0.000e+00 (|D-| <= 1e-9: PASS); D+ = -1.034532e+01 [0s]
+done [0s]
+######## z0b  start 2026-12-02 07:59:45 UTC
+Z0b r = 0.25 root, eta*_q = 0.087499858889: delta(1) - eps = +6.7043e-04 (D4 +6.7e-4); delta(0.9) - eps = +1.3224e-04 (D4 +1.3e-4)  PASS [0s]
+done [0s]
+######## z0a  start 2026-12-02 07:59:46 UTC
+Z0a margin(1, 0.0064719476, r = 0.25) = -1.8257e-07  (|m| <= 2e-6: PASS); kappa = 0.939603  x = 0.762554 a = 0.939603 b = 0.939603 s = +0.0000 nu = 1.000001 (sx = 1.1715e-01, sp = 1.1715e-01) [4s]
+done [4s]
+
+===== zscore.py z1
+######## z1  start 2026-12-02 07:59:56 UTC
+  r = 0.25 (n = 0.0064719476, x = 0.762548, eta*_q = 0.087499858889) h = 0.0001: D+ = +2.522768e-03  D- = +3.499539e-02  Delta = D+ - D- = -3.247262e-02 [0s]
+  r = 0.25 (n = 0.0064719476, x = 0.762548, eta*_q = 0.087499858889) h = 1e-05: D+ = +2.515274e-03  D- = +3.509461e-02  Delta = D+ - D- = -3.257933e-02 [0s]
+  r = 0.25: kink CONCAVE (Delta < 0); smooth slope s1 = (D+ + D-)/2 = +1.880494e-02 [0s]
+  r = 0.5 (n = 0.003421, x = 0.892283, eta*_q = 0.031488291071) h = 0.0001: D+ = -1.830088e-02  D- = +2.060942e-02  Delta = D+ - D- = -3.891030e-02 [1s]
+  r = 0.5 (n = 0.003421, x = 0.892283, eta*_q = 0.031488291071) h = 1e-05: D+ = -1.835321e-02  D- = +2.107782e-02  Delta = D+ - D- = -3.943103e-02 [1s]
+  r = 0.5: kink CONCAVE (Delta < 0); smooth slope s1 = (D+ + D-)/2 = +1.362306e-03 [1s]
+  r = 1.0 (n = 0.0020691338, x = 0.939956, eta*_q = 0.014365829351) h = 0.0001: D+ = -4.863712e-02  D- = -3.495472e-03  Delta = D+ - D- = -4.514165e-02 [1s]
+  r = 1.0 (n = 0.0020691338, x = 0.939956, eta*_q = 0.014365829351) h = 1e-05: D+ = -4.883235e-02  D- = -2.265269e-03  Delta = D+ - D- = -4.656708e-02 [1s]
+  r = 1.0: kink CONCAVE (Delta < 0); smooth slope s1 = (D+ + D-)/2 = -2.554881e-02 [1s]
+Z1 concave at 3 of 3 -> HOLD [1s]
+done [1s]
+
+===== zscore.py z2
+######## z2  start 2026-12-02 07:59:56 UTC
+  k = 0.8950: delta - eps = +1.641869e-04 [0s]
+  k = 0.8975: delta - eps = +1.478613e-04 [0s]
+  k = 0.9000: delta - eps = +1.322409e-04 [0s]
+  k = 0.9025: delta - eps = +1.173470e-04 [0s]
+  k = 0.9050: delta - eps = +1.032019e-04 [0s]
+  k = 0.9075: delta - eps = +8.982917e-05 [0s]
+  k = 0.9100: delta - eps = +7.725362e-05 [0s]
+  k = 0.9125: delta - eps = +6.550142e-05 [0s]
+  k = 0.9150: delta - eps = +5.460026e-05 [0s]
+  k = 0.9175: delta - eps = +4.457941e-05 [0s]
+  k = 0.9200: delta - eps = +3.546987e-05 [0s]
+  k = 0.9225: delta - eps = +2.730454e-05 [0s]
+  k = 0.9250: delta - eps = +2.011838e-05 [0s]
+  k = 0.9275: delta - eps = +1.394860e-05 [0s]
+  k = 0.9300: delta - eps = +8.834843e-06 [0s]
+  k = 0.9325: delta - eps = +4.819482e-06 [0s]
+  k = 0.9350: delta - eps = +1.947841e-06 [0s]
+  k = 0.9375: delta - eps = +2.685253e-07 [0s]
+  k = 0.9400: delta - eps = -1.662310e-07 [0s]
+  k = 0.9425: delta - eps = +6.998417e-07 [0s]
+  k = 0.9450: delta - eps = +2.927512e-06 [0s]
+  k = 0.9475: delta - eps = +6.582591e-06 [0s]
+  k = 0.9500: delta - eps = +1.173656e-05 [0s]
+  k = 0.9525: delta - eps = +1.846729e-05 [0s]
+  k = 0.9550: delta - eps = +2.685997e-05 [0s]
+  k = 0.9575: delta - eps = +3.700808e-05 [0s]
+  k = 0.9600: delta - eps = +4.901464e-05 [0s]
+  k = 0.9625: delta - eps = +6.299377e-05 [0s]
+  k = 0.9650: delta - eps = +7.907246e-05 [0s]
+  k = 0.9675: delta - eps = +9.739284e-05 [0s]
+  k = 0.9700: delta - eps = +1.181150e-04 [0s]
+  k = 0.9725: delta - eps = +1.414207e-04 [0s]
+  k = 0.9750: delta - eps = +1.675175e-04 [0s]
+  k = 0.9775: delta - eps = +1.966455e-04 [0s]
+  k = 0.9800: delta - eps = +2.290843e-04 [0s]
+  k = 0.9825: delta - eps = +2.651647e-04 [0s]
+  k = 0.9850: delta - eps = +3.052833e-04 [0s]
+  first quadratic fit (5 lowest): k0 = 0.939541, curvature = 1.041692e-01 [0s]
+  fit on 32 points: d0 = +2.907092e-06  A = 2.864065e-01  k0 = 0.936704  p = 2.2977 (+/- 0.1182) [0s]
+Z2 p = 2.2977 -> SNAP [0s]
+done [0s]
+
+===== zscore.py z34
+######## z34  start 2026-12-02 08:00:05 UTC
+  r = 0.2500: kappa* = 0.937571  (a = 0.937571, b = 0.937571, x = 0.728394, s = -0.0000, nu = 1.000011)  min delta - eps = +2.2146e-03  eta*_q = 0.085754041666 [4s]
+  r = 0.3000: kappa* = 0.958286  (a = 0.958286, b = 0.958286, x = 0.780587, s = +0.0000, nu = 1.000013)  min delta - eps = +5.7194e-04  eta*_q = 0.065217470871 [8s]
+  r = 0.3500: kappa* = 0.981300  (a = 0.981300, b = 0.981300, x = 0.835333, s = -0.0000, nu = 2.178164)  min delta - eps = -1.2091e-03  eta*_q = 0.052128495371 [12s]
+  r = 0.4000: kappa* = 0.991711  (a = 0.991711, b = 0.991711, x = 0.866305, s = +0.0000, nu = 4.145303)  min delta - eps = -3.0725e-03  eta*_q = 0.043201927605 [16s]
+  r = 0.4500: kappa* = 0.984892  (a = 0.984892, b = 0.984892, x = 0.864422, s = -0.0000, nu = 1.000066)  min delta - eps = -4.9801e-03  eta*_q = 0.036800041823 [20s]
+  r = 0.5000: kappa* = 0.994544  (a = 0.994544, b = 0.994544, x = 0.891668, s = -0.0000, nu = 3.239058)  min delta - eps = -6.9026e-03  eta*_q = 0.032027864066 [24s]
+  sign changes of kappa* - 1 on the grid: 0 at intervals [] [24s]
+Z3 no sign change on [0.25, 0.50] -> KILL [24s]
+Z4 not defined (no crossing) -> KILL [24s]
+done [24s]
+
+===== zscore.py z5
+######## z5  start 2026-12-02 08:00:05 UTC
+  eta*_q = 0.087499858889; sharp Bell at x = 0.762548: delta - eps = +6.7043e-04 [5s]
+  J min at the same eta: delta - eps = -1.8257e-07  x = 0.762554 a = 0.939603 b = 0.939603 s = +0.0000 nu = 1.000001 (sx = 1.1715e-01, sp = 1.1715e-01) [5s]
+  Bell + tau optimum: x = 0.876461  tau_x = 2.857310e-01  tau_p = 2.857310e-01 [5s]
+Z5 margin_Bell+tau = -1.825744e-07 -> SNAP [5s]
+done [5s]
+
+===== indep_z.py k1
+indep_z.py k1  start 2026-12-02 08:01:21 UTC
+  r = 0.25: eta*_q = 0.087499858657  D+ = +2.515276e-03  D- = +3.509461e-02  Delta = -3.257933e-02 (concave)
+  r = 0.5: eta*_q = 0.031488291083  D+ = -1.835321e-02  D- = +2.107782e-02  Delta = -3.943103e-02 (concave)
+  r = 1.0: eta*_q = 0.014365829356  D+ = -4.883235e-02  D- = -2.265270e-03  Delta = -4.656708e-02 (concave)
+done in 1.2 s
+
+===== indep_z.py k5
+indep_z.py k5  start 2026-12-02 08:01:23 UTC
+  r = 0.25 root: eta*_q = 0.087499858657; J at batch optimum: delta - eps = -1.82736869e-07
+     Bell + tau at batch optimum: -1.82737068e-07; Powell: -1.82737071e-07 (x = 0.876461, tau_x = 2.857312e-01, tau_p = 2.857312e-01); min = -1.82737071e-07
+done in 0.4 s
+
+===== indep_z.py k34
+indep_z.py k34  start 2026-12-02 08:01:21 UTC
+  r = 0.35, n = 0.005: eta*_q = 0.052128495409; batch optimum (k = 0.9813, nu = 2.178164, x = 0.835333): delta - eps = -1.209093e-03
+     best kappa >= 1 (Powell): delta - eps = -1.209093e-03 at x = 0.908774, k = 1.020970, nu = 4.1482  -> kappa* < 1 confirmed
+     Bell + tau (Powell): delta - eps = -1.209093e-03 at x = 0.869590, tau = 1.250610e-01
+  r = 0.5, n = 0.005: eta*_q = 0.032027864128; batch optimum (k = 0.994544, nu = 3.239058, x = 0.891668): delta - eps = -6.902570e-03
+     best kappa >= 1 (Powell): delta - eps = -6.902570e-03 at x = 0.902739, k = 1.000480, nu = 49.9974  -> kappa* < 1 confirmed
+     Bell + tau (Powell): delta - eps = -6.902570e-03 at x = 0.901842, tau = 4.697321e-02
+  r = 0.25, n = 0.005: eta*_q = 0.085754041388; batch optimum (k = 0.937571, nu = 1.000011, x = 0.728394): delta - eps = +2.214572e-03
+     best kappa >= 1 (Powell): delta - eps = +2.214572e-03 at x = 0.848600, k = 1.003771, nu = 40.9588  -> kappa* < 1 confirmed
+     Bell + tau (Powell): delta - eps = +2.214572e-03 at x = 0.841532, tau = 2.984141e-01
+done in 13.1 s
+
+===== zdiag.py d1 (UNREGISTERED)
+######## d1 (UNREGISTERED)  start 08:02:11 UTC
+D1 r = 0.25 n = 0.0064719476 eta*_q = 0.087499858889 [0s]
+    kappa = 0.5  : min_(x,nu) delta - eps = +5.6672047885e-03  x = 0.547245  nu = 1.00000  noise = 0.75000 [0s]
+    kappa = 0.8  : min_(x,nu) delta - eps = +1.0941464039e-03  x = 0.713291  nu = 1.00000  noise = 0.36000 [1s]
+    kappa = 0.9  : min_(x,nu) delta - eps = +1.2756997235e-04  x = 0.750657  nu = 1.00000  noise = 0.19000 [1s]
+    kappa = 0.94 : min_(x,nu) delta - eps = -1.8257444389e-07  x = 0.763279  nu = 1.01563  noise = 0.11822 [1s]
+    kappa = 0.97 : min_(x,nu) delta - eps = -1.8257444273e-07  x = 0.818995  nu = 3.39560  noise = 0.20068 [1s]
+    kappa = 0.99 : min_(x,nu) delta - eps = -1.8257444218e-07  x = 0.857111  nu = 12.91924  noise = 0.25709 [1s]
+    kappa = 1.01 : min_(x,nu) delta - eps = -1.8257444245e-07  x = 0.896005  nu = 15.65458  noise = 0.31466 [2s]
+    kappa = 1.03 : min_(x,nu) delta - eps = -1.8257444158e-07  x = 0.935677  nu = 6.13091  noise = 0.37337 [2s]
+    kappa = 1.06 : min_(x,nu) delta - eps = -1.8257444345e-07  x = 0.996644  nu = 3.75085  noise = 0.46360 [2s]
+    kappa = 1.2  : min_(x,nu) delta - eps = +7.0318568801e-04  x = 1.000000  nu = 1.60851  noise = 0.70775 [2s]
+    kappa = 1.5  : min_(x,nu) delta - eps = +3.4537913212e-03  x = 1.000000  nu = 1.43242  noise = 1.79053 [2s]
+    Bell + tau = 0.0 : min_x delta - eps = +6.7038626443e-04  x = 0.763712 [2s]
+    Bell + tau = 0.02: min_x delta - eps = +5.2719626405e-04  x = 0.775546 [2s]
+    Bell + tau = 0.05: min_x delta - eps = +3.6855799476e-04  x = 0.789969 [2s]
+    Bell + tau = 0.1 : min_x delta - eps = +1.9480540487e-04  x = 0.810570 [2s]
+    Bell + tau = 0.2 : min_x delta - eps = +3.2192167493e-05  x = 0.847154 [2s]
+    Bell + tau = 0.3 : min_x delta - eps = +5.5300135104e-07  x = 0.881229 [2s]
+    Bell + tau = 0.5 : min_x delta - eps = +1.2081640578e-04  x = 0.945868 [2s]
+    Bell + tau = 1.0 : min_x delta - eps = +8.7066331916e-04  x = 1.000000 [2s]
+D1 r = 0.5 n = 0.003421 eta*_q = 0.031488291071 [2s]
+    kappa = 0.5  : min_(x,nu) delta - eps = +1.2867624829e-02  x = 0.714738  nu = 1.00000  noise = 0.75000 [3s]
+    kappa = 0.8  : min_(x,nu) delta - eps = +3.8633910284e-03  x = 0.807502  nu = 1.00000  noise = 0.36000 [3s]
+    kappa = 0.9  : min_(x,nu) delta - eps = +1.3927684567e-03  x = 0.831390  nu = 1.00000  noise = 0.19000 [3s]
+    kappa = 0.94 : min_(x,nu) delta - eps = +5.9772499544e-04  x = 0.840180  nu = 1.00000  noise = 0.11640 [4s]
+    kappa = 0.97 : min_(x,nu) delta - eps = +1.5120290994e-04  x = 0.846409  nu = 1.00000  noise = 0.05910 [4s]
+    kappa = 0.99 : min_(x,nu) delta - eps = +2.0521045445e-06  x = 0.850159  nu = 1.00000  noise = 0.01990 [4s]
+    kappa = 1.01 : min_(x,nu) delta - eps = +3.3685784142e-07  x = 0.883008  nu = 2.73648  noise = 0.05500 [4s]
+    kappa = 1.03 : min_(x,nu) delta - eps = +3.3685784181e-07  x = 0.919625  nu = 1.62068  noise = 0.09870 [4s]
+    kappa = 1.06 : min_(x,nu) delta - eps = +3.3685784287e-07  x = 0.975897  nu = 1.34183  noise = 0.16585 [4s]
+    kappa = 1.2  : min_(x,nu) delta - eps = +1.7112790111e-03  x = 1.000000  nu = 1.01893  noise = 0.44833 [4s]
+    kappa = 1.5  : min_(x,nu) delta - eps = +7.8363752635e-03  x = 1.000000  nu = 1.01561  noise = 1.26951 [5s]
+    Bell + tau = 0.0 : min_x delta - eps = +5.4064225997e-05  x = 0.851075 [5s]
+    Bell + tau = 0.02: min_x delta - eps = +6.5093864284e-06  x = 0.859592 [5s]
+    Bell + tau = 0.05: min_x delta - eps = +7.3581222619e-06  x = 0.871457 [5s]
+    Bell + tau = 0.1 : min_x delta - eps = +8.4956263935e-05  x = 0.890801 [5s]
+    Bell + tau = 0.2 : min_x delta - eps = +3.6257852306e-04  x = 0.928941 [5s]
+    Bell + tau = 0.3 : min_x delta - eps = +7.1055251457e-04  x = 0.966675 [5s]
+    Bell + tau = 0.5 : min_x delta - eps = +1.5527759862e-03  x = 1.000000 [5s]
+    Bell + tau = 1.0 : min_x delta - eps = +4.4810269018e-03  x = 1.000000 [5s]
+D1 r = 1.0 n = 0.0020691338 eta*_q = 0.014365829351 [5s]
+    kappa = 0.5  : min_(x,nu) delta - eps = +2.1420865733e-02  x = 0.847975  nu = 1.00000  noise = 0.75000 [5s]
+    kappa = 0.8  : min_(x,nu) delta - eps = +7.2895023150e-03  x = 0.884743  nu = 1.00000  noise = 0.36000 [5s]
+    kappa = 0.9  : min_(x,nu) delta - eps = +3.2070060063e-03  x = 0.895993  nu = 1.00000  noise = 0.19000 [6s]
+    kappa = 0.94 : min_(x,nu) delta - eps = +1.7372944922e-03  x = 0.900373  nu = 1.00000  noise = 0.11640 [6s]
+    kappa = 0.97 : min_(x,nu) delta - eps = +7.4551454530e-04  x = 0.903607  nu = 1.00000  noise = 0.05910 [6s]
+    kappa = 0.99 : min_(x,nu) delta - eps = +1.8710727296e-04  x = 0.905722  nu = 1.00000  noise = 0.01990 [6s]
+    kappa = 1.01 : min_(x,nu) delta - eps = +7.2166396929e-07  x = 0.925037  nu = 1.00000  noise = 0.02010 [6s]
+    kappa = 1.03 : min_(x,nu) delta - eps = +6.8608045786e-07  x = 0.962517  nu = 1.00517  noise = 0.06121 [7s]
+    kappa = 1.06 : min_(x,nu) delta - eps = +7.3905180384e-05  x = 1.000000  nu = 1.00076  noise = 0.12369 [7s]
+    kappa = 1.2  : min_(x,nu) delta - eps = +5.8417842342e-03  x = 1.000000  nu = 1.00000  noise = 0.44000 [7s]
+    kappa = 1.5  : min_(x,nu) delta - eps = +2.1121033805e-02  x = 1.000000  nu = 1.00000  noise = 1.25000 [7s]
+    Bell + tau = 0.0 : min_x delta - eps = +8.5868603524e-07  x = 0.906646 [7s]
+    Bell + tau = 0.02: min_x delta - eps = +7.4565118530e-05  x = 0.915384 [7s]
+    Bell + tau = 0.05: min_x delta - eps = +2.4105509681e-04  x = 0.928335 [7s]
+    Bell + tau = 0.1 : min_x delta - eps = +5.6376910805e-04  x = 0.949865 [7s]
+    Bell + tau = 0.2 : min_x delta - eps = +1.2663988708e-03  x = 0.992819 [7s]
+    Bell + tau = 0.3 : min_x delta - eps = +2.1855363417e-03  x = 1.000000 [7s]
+    Bell + tau = 0.5 : min_x delta - eps = +4.8865943224e-03  x = 1.000000 [7s]
+    Bell + tau = 1.0 : min_x delta - eps = +1.2356196461e-02  x = 1.000000 [7s]
+D1 r = 0.5 n = 0.1 eta*_q = 0.058649201604 [7s]
+    kappa = 0.5  : min_(x,nu) delta - eps = -2.7460519266e-02  x = 0.909858  nu = 1.00000  noise = 0.75000 [7s]
+    kappa = 0.8  : min_(x,nu) delta - eps = -4.9995321371e-02  x = 0.999656  nu = 1.00000  noise = 0.36000 [7s]
+    kappa = 0.9  : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.838441  nu = 1.34183  noise = 0.25495 [8s]
+    kappa = 0.94 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.804783  nu = 2.00110  noise = 0.23293 [8s]
+    kappa = 0.97 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.666080  nu = 1.00000  noise = 0.05910 [8s]
+    kappa = 0.99 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.636947  nu = 1.00000  noise = 0.01990 [8s]
+    kappa = 1.01 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.636808  nu = 1.00000  noise = 0.02010 [9s]
+    kappa = 1.03 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.664769  nu = 1.00000  noise = 0.06090 [9s]
+    kappa = 1.06 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.707740  nu = 1.00000  noise = 0.12360 [9s]
+    kappa = 1.2  : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.924580  nu = 1.00000  noise = 0.44000 [9s]
+    kappa = 1.5  : min_(x,nu) delta - eps = -4.3642957166e-02  x = 1.000000  nu = 1.03957  noise = 1.29946 [9s]
+    Bell + tau = 0.0 : min_x delta - eps = -5.0000000000e-02  x = 0.623032 [9s]
+    Bell + tau = 0.02: min_x delta - eps = -5.0000000000e-02  x = 0.636794 [9s]
+    Bell + tau = 0.05: min_x delta - eps = -5.0000000000e-02  x = 0.657642 [9s]
+    Bell + tau = 0.1 : min_x delta - eps = -5.0000000000e-02  x = 0.692940 [9s]
+    Bell + tau = 0.2 : min_x delta - eps = -5.0000000000e-02  x = 0.765606 [9s]
+    Bell + tau = 0.3 : min_x delta - eps = -5.0000000000e-02  x = 0.841045 [9s]
+    Bell + tau = 0.5 : min_x delta - eps = -4.9999997383e-02  x = 1.000000 [9s]
+    Bell + tau = 1.0 : min_x delta - eps = -4.6564391636e-02  x = 1.000000 [9s]
+D1 r = 0.5 n = 1.0 eta*_q = 0.301176988883 [9s]
+    kappa = 0.5  : min_(x,nu) delta - eps = +7.0084563700e-02  x = 0.635461  nu = 1.00000  noise = 0.75000 [9s]
+    kappa = 0.8  : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.988105  nu = 1.20252  noise = 0.43291 [10s]
+    kappa = 0.9  : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.699104  nu = 1.38997  noise = 0.26409 [10s]
+    kappa = 0.94 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.573488  nu = 1.28592  noise = 0.14968 [10s]
+    kappa = 0.97 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.500794  nu = 1.30763  noise = 0.07728 [10s]
+    kappa = 0.99 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.448479  nu = 1.00000  noise = 0.01990 [10s]
+    kappa = 1.01 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.448303  nu = 1.00000  noise = 0.02010 [11s]
+    kappa = 1.03 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.483471  nu = 1.00000  noise = 0.06090 [11s]
+    kappa = 1.06 : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.537515  nu = 1.00000  noise = 0.12360 [11s]
+    kappa = 1.2  : min_(x,nu) delta - eps = -5.0000000000e-02  x = 0.810238  nu = 1.00000  noise = 0.44000 [11s]
+    kappa = 1.5  : min_(x,nu) delta - eps = -2.2031541744e-02  x = 1.000000  nu = 1.08356  noise = 1.35445 [11s]
+    Bell + tau = 0.0 : min_x delta - eps = -5.0000000000e-02  x = 0.430977 [11s]
+    Bell + tau = 0.02: min_x delta - eps = -5.0000000000e-02  x = 0.448134 [11s]
+    Bell + tau = 0.05: min_x delta - eps = -5.0000000000e-02  x = 0.473586 [11s]
+    Bell + tau = 0.1 : min_x delta - eps = -5.0000000000e-02  x = 0.515382 [11s]
+    Bell + tau = 0.2 : min_x delta - eps = -5.0000000000e-02  x = 0.597277 [11s]
+    Bell + tau = 0.3 : min_x delta - eps = -5.0000000000e-02  x = 0.677724 [11s]
+    Bell + tau = 0.5 : min_x delta - eps = -5.0000000000e-02  x = 0.836639 [11s]
+    Bell + tau = 1.0 : min_x delta - eps = -4.5604865096e-02  x = 1.000000 [11s]
+done [11s]
+
+===== zdiag.py d2
+######## d2 (UNREGISTERED)  start 08:02:11 UTC
+D2 r = 0.25 n = 0 h = 1e-02: D+ = -3.60592682e-01 [0s]
+D2 r = 0.25 n = 0 h = 1e-03: D+ = -7.18002545e-01 [0s]
+D2 r = 0.25 n = 0 h = 1e-04: D+ = -1.09317305e+00 [0s]
+D2 r = 0.25 n = 0 h = 1e-05: D+ = -1.46997772e+00 [0s]
+D2 r = 0.25 n = 0 h = 1e-06: D+ = -1.84708384e+00 [0s]
+D2 r = 0.25 n = 0 h = 1e-07: D+ = -2.42905408e+00 [0s]
+D2 r = 0.25 n = 0 h = 1e-08: D+ = -1.16162263e+01 [0s]
+D2 r = 0.25: D+ ~ -0.955673 ln(1/h) +9.512007 (fit h = 1e-4..1e-8) [0s]
+D2 r = 1.0 n = 0 h = 1e-02: D+ = -8.14023707e-01 [0s]
+D2 r = 1.0 n = 0 h = 1e-03: D+ = -3.03465343e+00 [0s]
+D2 r = 1.0 n = 0 h = 1e-04: D+ = -6.53770020e+00 [0s]
+D2 r = 1.0 n = 0 h = 1e-05: D+ = -1.03453180e+01 [0s]
+D2 r = 1.0 n = 0 h = 1e-06: D+ = -1.41892079e+01 [0s]
+D2 r = 1.0 n = 0 h = 1e-07: D+ = -1.80457879e+01 [0s]
+D2 r = 1.0 n = 0 h = 1e-08: D+ = -2.36239777e+01 [0s]
+D2 r = 1.0: D+ ~ -1.818522 ln(1/h) +10.575417 (fit h = 1e-4..1e-8) [0s]
+done [0s]
+
+===== zdiag.py d3
+######## d3 (UNREGISTERED)  start 08:02:11 UTC
+D3 window +/-0.04: 79 pts; power fit p = 2.3779 k0 = 0.936886; cubic fit coeffs (c3, c2, c1, c0) = +7.1041e-01 +1.1129e-01 +5.1434e-05 -1.3464e-06 [0s]
+D3 window +/-0.02: 39 pts; power fit p = 2.1140 k0 = 0.938940; cubic fit coeffs (c3, c2, c1, c0) = +6.4146e-01 +1.0564e-01 +8.0843e-05 -2.2742e-07 [0s]
+D3 window +/-0.01: 19 pts; power fit p = 2.0516 k0 = 0.939449; cubic fit coeffs (c3, c2, c1, c0) = +6.2709e-01 +1.0440e-01 +8.2289e-05 -1.6951e-07 [0s]
+D3 window +/-0.005: 9 pts; power fit p = 2.0338 k0 = 0.939572; cubic fit coeffs (c3, c2, c1, c0) = +6.2375e-01 +1.0412e-01 +8.2365e-05 -1.6638e-07 [0s]
+done [0s]
+
+===== zdiag.py d4
+######## d4 (UNREGISTERED)  start 08:02:12 UTC
+D4 r = 0.25 kappa = 0.9: x fixed (nu = 1) +1.3224e-04;  x, nu free +1.2756997235e-04 [0s]
+D4 r = 0.25 kappa = 0.97: x fixed (nu = 1) +1.1812e-04;  x, nu free -1.8257444273e-07 [0s]
+D4 r = 0.25 kappa = 1.0: x fixed (nu = 1) +6.7043e-04;  x, nu free +6.7038626443e-04 [0s]
+D4 r = 0.25 kappa = 1.02: x fixed (nu = 1) +7.5010e-04;  x, nu free -1.8257444229e-07 [1s]
+D4 r = 0.25 kappa = 1.05: x fixed (nu = 1) +9.5126e-04;  x, nu free -1.8257444259e-07 [1s]
+D4 r = 0.5 kappa = 0.9: x fixed (nu = 1) +1.7818e-03;  x, nu free +1.3927684567e-03 [2s]
+D4 r = 0.5 kappa = 0.97: x fixed (nu = 1) +3.8558e-04;  x, nu free +1.5120290994e-04 [2s]
+D4 r = 0.5 kappa = 1.0: x fixed (nu = 1) +2.4577e-04;  x, nu free +5.4064225997e-05 [2s]
+D4 r = 0.5 kappa = 1.02: x fixed (nu = 1) +6.4742e-05;  x, nu free +3.3685784107e-07 [2s]
+D4 r = 0.5 kappa = 1.05: x fixed (nu = 1) +2.2379e-04;  x, nu free +3.3685784184e-07 [2s]
+D4 r = 1.0 kappa = 0.9: x fixed (nu = 1) +3.8323e-03;  x, nu free +3.2070060063e-03 [2s]
+D4 r = 1.0 kappa = 0.97: x fixed (nu = 1) +1.1834e-03;  x, nu free +7.4551454530e-04 [3s]
+D4 r = 1.0 kappa = 1.0: x fixed (nu = 1) +3.7172e-04;  x, nu free +8.5868603524e-07 [3s]
+D4 r = 1.0 kappa = 1.02: x fixed (nu = 1) +3.8092e-06;  x, nu free +6.8608045859e-07 [3s]
+D4 r = 1.0 kappa = 1.05: x fixed (nu = 1) +5.8890e-04;  x, nu free +8.2397651391e-07 [3s]
+done [3s]
+
+===== zdiag5.py
+######## d5 (UNREGISTERED)  start 08:02:59 UTC
+D5 r = 0.25 n = 0.0064719476 eta*_q = 0.087499858889
+   k = 0.95  x = 0.78165683 noise = 0.14541786 delta - eps = -1.8257444290e-07
+      Xc = [1.033284512 0.116975741 1.008336780]  Pc = [1.033284512 -0.116975741 1.008336780]  XA_SS = 1.022978560
+   k = 0.97  x = 0.81899508 noise = 0.20067970 delta - eps = -1.8257444176e-07
+      Xc = [1.033284520 0.116975743 1.008336781]  Pc = [1.033284520 -0.116975743 1.008336781]  XA_SS = 1.022978560
+   k = 1.0   x = 0.87646092 noise = 0.28573081 delta - eps = -1.8257444321e-07
+      Xc = [1.033284525 0.116975743 1.008336780]  Pc = [1.033284525 -0.116975743 1.008336780]  XA_SS = 1.022978560
+   k = 1.03  x = 0.93567728 noise = 0.37337286 delta - eps = -1.8257444284e-07
+      Xc = [1.033284522 0.116975745 1.008336782]  Pc = [1.033284522 -0.116975745 1.008336782]  XA_SS = 1.022978560
+   k = 1.05  x = 0.97612713 noise = 0.43323955 delta - eps = -1.8257444259e-07
+      Xc = [1.033284511 0.116975741 1.008336780]  Pc = [1.033284511 -0.116975741 1.008336780]  XA_SS = 1.022978560
+D5 r = 0.5 n = 0.003421 eta*_q = 0.031488291071
+   k = 1.01  x = 0.88300759 noise = 0.05500315 delta - eps = +3.3685784161e-07
+      Xc = [1.071182633 0.119861143 1.007063217]  Pc = [1.071182633 -0.119861143 1.007063217]  XA_SS = 1.023727238
+   k = 1.03  x = 0.91962466 noise = 0.09869909 delta - eps = +3.3685784184e-07
+      Xc = [1.071182645 0.119861142 1.007063216]  Pc = [1.071182645 -0.119861142 1.007063216]  XA_SS = 1.023727238
+   k = 1.05  x = 0.95695991 noise = 0.14325216 delta - eps = +3.3685784148e-07
+      Xc = [1.071182640 0.119861143 1.007063217]  Pc = [1.071182640 -0.119861143 1.007063217]  XA_SS = 1.023727238

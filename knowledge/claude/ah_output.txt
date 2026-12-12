@@ -1,0 +1,159 @@
+===== bringup_output.txt =====
+bring-up r=1.5 x=0.3 rho=3.5: 0.0584032826269798 0.07083119544964234
+===== out_c0_run1_crash.txt =====
+ahscore.py c0 start 2026-12-06 07:51:03 UTC
+AH0a: rho_inf(8; 0.05) = 4.34044424 vs 4.34044 -> PASS
+AH0b: eps=1.0: rho_inf(7) = 0.79168793 rho_inf(8) = 0.79168947 diff +1.54e-06 -> PASS
+Traceback (most recent call last):
+  File "/home/claude/ah/ahscore.py", line 66, in <module>
+    globals()[sys.argv[1]](); P(f"done in {time.time()-T0:.1f} s")
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/ah/ahscore.py", line 12, in c0
+    a, b = A.rho_inf(7.0, eps), A.rho_inf(8.0, eps)
+                                ~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 61, in rho_inf
+    if f(math.exp(m)) > 0: a = m
+       ~^^^^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 53, in <lambda>
+    f = lambda rho: min_x(r, rho)[0] - eps
+                    ~~~~~^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 45, in min_x
+    vals = [delta_L(r, x, rho) for x in grid]
+            ~~~~~~~^^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 40, in delta_L
+    return delta_XP(X, DP @ X @ DP)
+  File "/home/claude/ah/agcore.py", line 33, in delta_XP
+    return e([0, 2, 3]) + e([1, 2, 3]) - e([2, 3]) - e([0, 1, 2, 3])
+                                                     ~^^^^^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 32, in <lambda>
+    e = lambda m: o.ent(X[np.ix_(m, m)], P[np.ix_(m, m)])
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ah/ocore.py", line 30, in ent
+    L = np.linalg.cholesky(X)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 887, in cholesky
+    r = gufunc(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 147, in _raise_linalgerror_nonposdef
+    raise LinAlgError("Matrix is not positive definite")
+numpy.linalg.LinAlgError: Matrix is not positive definite
+===== out_c0.txt =====
+ahscore.py c0 start 2026-12-06 07:51:20 UTC
+AH0a: rho_inf(8; 0.05) = 4.34044424 vs 4.34044 -> PASS
+AH0b: eps=1.0: rho_inf(7) = 0.79168793 rho_inf(8) = 0.79168947 diff +1.54e-06 -> PASS
+AH0b: eps=0.002: r = 8 failed (LinAlgError); comparing r = 6 and 7 instead
+AH0b: eps=0.002: rho_inf(7) = 21.91722448 rho_inf(8) = 21.91875859 diff +1.53e-03 -> FAIL
+AH0b: eps=0.05: rho_inf(7) = 4.34043047 rho_inf(8) = 4.34044424 diff +1.38e-05 -> PASS
+AH0c: r=8 x=0: 18.978786764152 vs 18.978786764152 -> PASS
+done in 5.3 s
+===== out_ah1.txt =====
+ahscore.py ah1 start 2026-12-06 07:51:03 UTC
+   r=0.25 x=0.3 rho=1.0: delta_L(x) = 0.054046692444 delta_L(1-x) = 0.061446284974 diff -7.400e-03
+   r=0.5 x=0.2 rho=1.9: delta_L(x) = 0.059460270063 delta_L(1-x) = 0.089330146001 diff -2.987e-02
+   r=1.0 x=0.1 rho=3.0: delta_L(x) = 0.092787587322 delta_L(1-x) = 0.162009600015 diff -6.922e-02
+   r=2.0 x=0.35 rho=4.0: delta_L(x) = 0.053438940550 delta_L(1-x) = 0.057536013747 diff -4.097e-03
+   r=0.1 x=0.45 rho=0.2: delta_L(x) = 0.051647072559 delta_L(1-x) = 0.051643435611 diff +3.637e-06
+   r=3.0 x=0.25 rho=4.3: delta_L(x) = 0.065247069179 delta_L(1-x) = 0.066582802565 diff -1.336e-03
+   AH1 worst |diff| = 6.922e-02 -> KILL
+done in 0.0 s
+===== out_ah2.txt =====
+ahscore.py ah2 start 2026-12-06 07:51:03 UTC
+   r*=0.24668128: min on [0.3,0.5]: x=0.434157 delta=0.050000000060; min on [0.5,0.7]: x=0.500000 delta=0.050571972933; delta(1/2) = 0.050571972933
+     x=0.4: 0.050160864078
+     x=0.42: 0.050027276631
+     x=0.434: 0.050000003414
+     x=0.45: 0.050033629498
+     x=0.48: 0.050278563462
+     x=0.5: 0.050571972933
+     x=0.52: 0.050969631954
+     x=0.55: 0.051765238463
+     x=0.566: 0.052290310944
+     x=0.58: 0.052809511358
+     x=0.6: 0.053652046711
+   twins: False, strict max at 1/2 (gap -3.708e-14): False
+   AH2 -> KILL
+done in 0.1 s
+===== out_ah3.txt =====
+ahscore.py ah3 start 2026-12-06 07:51:03 UTC
+   r=0.5: rho_inf=1.878665 d2delta/dx2(1/2) = +3.883221e-01
+   r=1.0: rho_inf=2.930206 d2delta/dx2(1/2) = +4.379264e-01
+   r=2.0: rho_inf=4.015068 d2delta/dx2(1/2) = +3.945905e-01
+   r=3.0: rho_inf=4.290819 d2delta/dx2(1/2) = +3.913447e-01
+   r=4.0: rho_inf=4.333611 d2delta/dx2(1/2) = +3.918547e-01
+   r=5.0: rho_inf=4.339520 d2delta/dx2(1/2) = +3.918144e-01
+   r=6.0: rho_inf=4.340322 d2delta/dx2(1/2) = +3.858733e-01
+   r=8.0: rho_inf=4.340444 d2delta/dx2(1/2) = +3.702963e-01
+   sign changes: 0
+   no pitchfork on [0.5, 8] -> AH3 KILL
+done in 4.7 s
+===== out_ah4.txt =====
+ahscore.py ah4 start 2026-12-06 07:51:03 UTC
+AH4: rho_inf(8; 1 bit) = 0.79168947  (x* = 0.50000); 1/(2^eps-1) - 1.5 rho^2 = 0.05984
+   AH4 -> HOLD
+done in 0.5 s
+===== out_ah5_run1_crash.txt =====
+ahscore.py ah5 start 2026-12-06 07:51:03 UTC
+Traceback (most recent call last):
+  File "/home/claude/ah/ahscore.py", line 66, in <module>
+    globals()[sys.argv[1]](); P(f"done in {time.time()-T0:.1f} s")
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/ah/ahscore.py", line 61, in ah5
+    v = A.rho_inf(8.0, 0.002); P(f"AH5: rho_inf(8; 0.002) = {v:.8f}  (x* = {A.min_x(8.0, v)[1]:.5f}); 1/(2^eps-1) - 1.5 rho^2 = {1/(2**0.002-1) - 1.5*v*v:.5f}")
+  File "/home/claude/ah/agcore.py", line 61, in rho_inf
+    if f(math.exp(m)) > 0: a = m
+       ~^^^^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 53, in <lambda>
+    f = lambda rho: min_x(r, rho)[0] - eps
+                    ~~~~~^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 45, in min_x
+    vals = [delta_L(r, x, rho) for x in grid]
+            ~~~~~~~^^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 40, in delta_L
+    return delta_XP(X, DP @ X @ DP)
+  File "/home/claude/ah/agcore.py", line 33, in delta_XP
+    return e([0, 2, 3]) + e([1, 2, 3]) - e([2, 3]) - e([0, 1, 2, 3])
+                                                     ~^^^^^^^^^^^^^^
+  File "/home/claude/ah/agcore.py", line 32, in <lambda>
+    e = lambda m: o.ent(X[np.ix_(m, m)], P[np.ix_(m, m)])
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ah/ocore.py", line 30, in ent
+    L = np.linalg.cholesky(X)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 887, in cholesky
+    r = gufunc(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 147, in _raise_linalgerror_nonposdef
+    raise LinAlgError("Matrix is not positive definite")
+numpy.linalg.LinAlgError: Matrix is not positive definite
+===== out_ah5.txt =====
+ahscore.py ah5 start 2026-12-06 07:51:20 UTC
+   r = 5.0: rho_inf = 21.89841931
+   r = 6.0: rho_inf = 21.91722448
+   r = 7.0: rho_inf = 21.91875859
+   r = 8.0: failed (LinAlgError)
+AH5: rho_inf(largest r that ran; 0.002) = 21.91875859; 1/(2^eps-1) - 1.5 rho^2 = 0.19967
+   AH5 -> HOLD
+done in 1.9 s
+===== out_diag.txt =====
+   r=0.2467: rho_inf=1.000083 x*=0.434152 x*-1/2=-6.58e-02
+   r=0.3: rho_inf=1.222865 x*=0.421711 x*-1/2=-7.83e-02
+   r=0.5: rho_inf=1.878665 x*=0.399721 x*-1/2=-1.00e-01
+   r=1.0: rho_inf=2.930206 x*=0.405390 x*-1/2=-9.46e-02
+   r=2.0: rho_inf=4.015068 x*=0.468367 x*-1/2=-3.16e-02
+   r=3.0: rho_inf=4.290819 x*=0.494792 x*-1/2=-5.21e-03
+   r=4.0: rho_inf=4.333611 x*=0.499274 x*-1/2=-7.26e-04
+   r=5.0: rho_inf=4.339520 x*=0.499900 x*-1/2=-1.00e-04
+   r=6.0: rho_inf=4.340322 x*=0.500015 x*-1/2=+1.54e-05
+   r=7.0: rho_inf=4.340430 x*=0.499984 x*-1/2=-1.64e-05
+   r=8.0: rho_inf=4.340444 x*=0.500000 x*-1/2=+0.00e+00
+===== out_indep.txt =====
+indep_ah.py start 2026-12-06 07:51:51 UTC
+   asym r=0.5 x=0.2 rho=1.9 nb=2000: delta(x) = 0.0594218647 delta(1-x) = 0.0892967683 diff -2.987e-02
+   asym r=0.5 x=0.2 rho=1.9 nb=4000: delta(x) = 0.0594410450 delta(1-x) = 0.0893132654 diff -2.987e-02
+   asym r=1.0 x=0.1 rho=3.0 nb=2000: delta(x) = 0.0926499768 delta(1-x) = 0.1618616613 diff -6.921e-02
+   asym r=1.0 x=0.1 rho=3.0 nb=4000: delta(x) = 0.0927188181 delta(1-x) = 0.1619356292 diff -6.922e-02
+   rho(r=6, eps=1, nb=1000) = 0.79175887
+   rho(r=6, eps=1, nb=3000) = 0.79170397
+   x-profile at r = 0.246681, rho = 1, nb = 3000:
+     x=0.4: 0.0501610461
+     x=0.434: 0.0500004640
+     x=0.5: 0.0505727362
+     x=0.566: 0.0522913362
+     x=0.6: 0.0536531636
+done in 0.7 s

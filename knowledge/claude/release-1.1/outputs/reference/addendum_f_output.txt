@@ -1,0 +1,186 @@
+##### exact_readout.py
+
+==============================================================================
+F1 exact pointer gain Delta_x(G) = 2 f(sqrt(c(c+G)/(1+cG))) - f(c) - phi(G)
+==============================================================================
+  200 random (r, g): worst |covariance - closed form| = 3.50e-13 bits
+  r = 0.5: sign changes on g in [1e-3, 31.6]: 1;  root g = 0.523210  (audit: 0.5232)
+  roots at other r: r = 0.25: 0.7277, r = 1.0: 0.2821, r = 1.5: 0.1672
+  F1: HOLDS
+
+==============================================================================
+F2 weak-coupling coefficients, QND record (g = 1e-3): chi/g^2 against the closed forms
+==============================================================================
+     r    readout     chi_Q/g^2  formula     chi_S/g^2  formula     worst rel. error
+   0.25  hom  0°     0.275562   0.275563     1.290374   1.290375   8.9e-07
+   0.25  hom 30°     0.206672   0.206672     1.221484   1.221485   8.4e-07
+   0.25  hom 60°     0.068891   0.068891     1.083702   1.083703   8.3e-07
+   0.25  hom 90°     0.000000   0.000000     1.014812   1.014813   8.8e-07
+   0.25  het         0.137781   0.137781     1.152593   1.152594   8.2e-07
+    0.5  hom  0°     0.769042   0.769043     1.325877   1.325878   1.0e-06
+    0.5  hom 30°     0.576782   0.576782     1.133616   1.133617   7.5e-07
+    0.5  hom 60°     0.192261   0.192261     0.749095   0.749096   3.6e-07
+    0.5  hom 90°     0.000000   0.000000     0.556834   0.556835   4.0e-07
+    0.5  het         0.384521   0.384522     0.941356   0.941356   5.0e-07
+    1.0  hom  0°     2.584158   2.584164     2.780611   2.780616   2.0e-06
+    1.0  hom 30°     1.938120   1.938123     2.134573   2.134576   1.5e-06
+    1.0  hom 60°     0.646041   0.646041     0.842493   0.842494   4.9e-07
+    1.0  hom 90°     0.000000   0.000000     0.196453   0.196453   1.4e-07
+    1.0  het         1.292081   1.292082     1.488533   1.488535   9.8e-07
+    1.5  hom  0°     7.214385   7.214422     7.286272   7.286309   5.1e-06
+    1.5  hom 30°     5.410796   5.410816     5.482683   5.482703   3.8e-06
+    1.5  hom 60°     1.803603   1.803605     1.875490   1.875492   1.3e-06
+    1.5  hom 90°     0.000000   0.000000     0.071887   0.071887   7.8e-08
+    1.5  het         3.607202   3.607211     3.679089   3.679098   2.5e-06
+  worst relative error over 20 cases: 5.1e-06
+  Full law Delta = (c/4) g^2 [log2(1/g^2) + log2(4e/c)] - K L g^2:
+    r = 0.25 pointer   : K L = 1.565938   rel. error 5.7e-08 (g = 1e-3), 5.6e-08 (g = 1e-4)
+    r = 0.25 heterodyne: K L = 1.290375   rel. error 1.3e-07 (g = 1e-3), 2.2e-07 (g = 1e-4)
+    r = 0.5  pointer   : K L = 2.094921   rel. error 2.0e-07 (g = 1e-3), 9.2e-08 (g = 1e-4)
+    r = 0.5  heterodyne: K L = 1.325878   rel. error 3.3e-07 (g = 1e-3), 2.7e-08 (g = 1e-4)
+    r = 1.0  pointer   : K L = 5.364780   rel. error 4.7e-07 (g = 1e-3), 9.5e-09 (g = 1e-4)
+    r = 1.0  heterodyne: K L = 2.780616   rel. error 8.4e-07 (g = 1e-3), 2.4e-07 (g = 1e-4)
+    r = 1.5  pointer   : K L = 14.500730   rel. error 1.1e-06 (g = 1e-3), 9.9e-07 (g = 1e-4)
+    r = 1.5  heterodyne: K L = 7.286309   rel. error 2.2e-06 (g = 1e-3), 8.5e-08 (g = 1e-4)
+  r = 0.5: chi'_Q + chi'_S = (cosh 4r / 4) L = 2.094921;  second-order coefficient (c/4) log2(4e/c) - that = -1.008252  (fitted in G1: -1.0082)
+  F2: DRAGS
+
+==============================================================================
+F3 weak loss (loss fraction e = 1e-3): chi/e against the closed forms, and the full law
+==============================================================================
+  r = 0.25: chi_Q/e = 0.275593 (formula 0.275563)  chi_S/e = 0.016517 (formula 0.016530)   QND chi_Q/g^2 = 0.275562   Delta law rel. error 2.1e-05, 1.6e-06
+  r = 0.5 : chi_Q/e = 0.769047 (formula 0.769043)  chi_S/e = 0.164080 (formula 0.164231)   QND chi_Q/g^2 = 0.769042   Delta law rel. error 7.5e-05, 5.6e-06
+  r = 1.0 : chi_Q/e = 2.581662 (formula 2.584164)  chi_S/e = 1.495961 (formula 1.498881)   QND chi_Q/g^2 = 2.584158   Delta law rel. error 6.2e-04, 4.4e-05
+  r = 1.5 : chi_Q/e = 7.185259 (formula 7.214422)  chi_S/e = 5.880974 (formula 5.910728)   QND chi_Q/g^2 = 7.214385   Delta law rel. error 2.6e-03, 1.7e-04
+  worst relative coefficient error (4 r x 3 angles): 5.0e-03;  worst Delta-law error at e = 1e-3: 2.6e-03
+  F3: SNAPS
+
+==============================================================================
+F4 the conjugate (p) readout is exact removal
+==============================================================================
+  100 random cases (N <= 6, unequal couplings, vacuum and thermal): worst |T_p(F read) - I(F never coupled)| = 1.39e-13
+  vacuum cases: worst |T_p(all) - 2 f(c)| = 7.18e-13;  worst |Delta_er - (S(QS) - [f(sqrt(c(c+G))) - f(c)])| = 5.62e-13
+  F4: HOLDS
+
+##### thermal_loss.py
+
+==============================================================================
+T0 check: three-mode reduction against a full six-mode thermal loss environment
+==============================================================================
+  62 fragments x nbar in (0.5, 2): worst difference 1.1e-14 bits   T0 PASS
+
+==============================================================================
+Thresholds (r = 0.5, eps = 0.05 bits)
+==============================================================================
+  nbar = 0.0: eta*_empty = 0.0160   eta*_any = 0.0300   ratio 1.881   best F share of lost light at eta*_any = 0.500   (screened sets are intervals from 0: True)
+             m(0.5) = 0.8496 bits (best share 0.500)   I(Q:S') at eta*_any with nothing held = 0.0867
+  nbar = 0.5: eta*_empty = 0.0651   eta*_any = 0.0651   ratio 1.000   best F share of lost light at eta*_any = 0.000   (screened sets are intervals from 0: True)
+             m(0.5) = 0.5058 bits (best share 0.000)   entanglement-breaking below eta = 0.333, where m = 0.2999 bits   I(Q:S') at eta*_any with nothing held = 0.0500
+  nbar = 1.0: eta*_empty = 0.0954   eta*_any = 0.0954   ratio 1.000   best F share of lost light at eta*_any = 0.000   (screened sets are intervals from 0: True)
+             m(0.5) = 0.3712 bits (best share 0.000)   entanglement-breaking below eta = 0.500, where m = 0.3712 bits   I(Q:S') at eta*_any with nothing held = 0.0500
+  nbar = 2.0: eta*_empty = 0.1486   eta*_any = 0.1486   ratio 1.000   best F share of lost light at eta*_any = 0.000   (screened sets are intervals from 0: True)
+             m(0.5) = 0.2468 bits (best share 0.000)   entanglement-breaking below eta = 0.667, where m = 0.4251 bits   I(Q:S') at eta*_any with nothing held = 0.0500
+
+==============================================================================
+Scoring
+==============================================================================
+  T1 eta*_empty vs first-order estimate: nbar 0.5: 0.0651 vs 0.066 (-1.4%), nbar 1.0: 0.0954 vs 0.097 (-1.6%), nbar 2.0: 0.1486 vs 0.152 (-2.2%)   monotone True   HOLDS
+  T2 eta*_any over nbar = 0, 0.5, 1, 2: 0.0300, 0.0651, 0.0954, 0.1486   HOLDS
+  T3 ratios at nbar = 0.5, 1, 2: 1.000, 1.000, 1.000 (vacuum 1.881);  best shares over nbar = 0, 0.5, 1, 2: 0.500, 0.000, 0.000, 0.000  tilt False   KILLED
+  T4 eta*_any below the entanglement-breaking point at every nbar: True;  no screening at eta = 0.5 for nbar <= 2: True   HOLDS
+
+##### exhaustive_fragments.py
+
+==============================================================================
+H1 fine collisions: g = 0.3, N = 12 (4,094 fragments per lambda)
+==============================================================================
+  lambda 0    : family min 0.966046 (odd     )   exhaustive min 0.966046 (collisions [1, 2, 3, 4, 5, 6])   gap +0.000%
+  lambda 0.01 : family min 0.968306 (odd     )   exhaustive min 0.968306 (collisions [2, 3, 6, 7, 10, 11])   gap +0.000%
+  lambda 0.02 : family min 0.970414 (even    )   exhaustive min 0.970414 (collisions [1, 3, 7, 8, 9, 11])   gap +0.000%
+  lambda 0.03 : family min 0.972369 (odd     )   exhaustive min 0.972369 (collisions [1, 3, 7, 8, 9, 11])   gap +0.000%
+  lambda 0.05 : family min 0.975811 (odd     )   exhaustive min 0.975810 (collisions [1, 3, 7, 8, 9, 11])   gap +0.000%
+  lambda 0.07 : family min 0.978617 (even    )   exhaustive min 0.978615 (collisions [1, 3, 7, 8, 9, 11])   gap +0.000%
+  lambda 0.1  : family min 0.981606 (even    )   exhaustive min 0.981603 (collisions [1, 3, 7, 8, 9, 11])   gap +0.000%
+  lambda 0.15 : family min 0.983257 (even    )   exhaustive min 0.983249 (collisions [1, 3, 7, 8, 9, 11])   gap +0.001%
+  lambda 0.2  : family min 0.980670 (even    )   exhaustive min 0.980655 (collisions [1, 3, 7, 8, 9, 11])   gap +0.002%
+  lambda 0.3  : family min 0.962849 (odd     )   exhaustive min 0.962818 (collisions [1, 3, 7, 8, 9, 11])   gap +0.003%
+  lambda 0.5  : family min 0.882001 (odd     )   exhaustive min 0.881937 (collisions [1, 4, 6, 7, 10, 11])   gap +0.007%
+  lambda 1    : family min 0.560965 (odd     )   exhaustive min 0.560830 (collisions [3, 4, 6, 7, 8, 9])   gap +0.024%
+  largest gap 0.024%   H1: HOLDS
+
+==============================================================================
+H2 coarse collisions: g = 0.7, N = 10 (1,022 fragments per lambda)
+==============================================================================
+  lambda 0    : family min 0.391593 (odd     )   exhaustive min 0.391593 (collisions [1, 2, 3, 4, 5])   gap +0.000%
+  lambda 0.01 : family min 0.392504 (odd     )   exhaustive min 0.392503 (collisions [3, 4, 5, 7, 8])   gap +0.000%
+  lambda 0.02 : family min 0.392888 (odd     )   exhaustive min 0.392882 (collisions [3, 4, 5, 7, 8])   gap +0.001%
+  lambda 0.03 : family min 0.392740 (even    )   exhaustive min 0.392728 (collisions [3, 4, 5, 7, 8])   gap +0.003%
+  lambda 0.05 : family min 0.390853 (odd     )   exhaustive min 0.390817 (collisions [3, 4, 5, 7, 8])   gap +0.009%
+  lambda 0.07 : family min 0.386877 (odd     )   exhaustive min 0.386803 (collisions [3, 4, 5, 7, 8])   gap +0.019%
+  lambda 0.1  : family min 0.377183 (even    )   exhaustive min 0.377029 (collisions [3, 4, 5, 6, 9])   gap +0.041%
+  lambda 0.15 : family min 0.352063 (first 4 )   exhaustive min 0.351973 (collisions [2, 4, 5, 7, 9])   gap +0.025%
+  lambda 0.2  : family min 0.319107 (first 4 )   exhaustive min 0.318695 (collisions [1, 5, 6, 7, 8])   gap +0.129%
+  lambda 0.3  : family min 0.242118 (first 3 )   exhaustive min 0.241405 (collisions [1, 3, 4, 7])   gap +0.295%
+  lambda 0.5  : family min 0.110985 (odd     )   exhaustive min 0.110125 (collisions [2, 4, 5, 6, 8])   gap +0.781%
+  lambda 1    : family min 0.007860 (first 1 )   exhaustive min 0.007810 (collisions [1, 5, 6, 9])   gap +0.643%
+  largest gap 0.781%; gap at lambda = 1: 0.643%   H2: SNAPS
+
+##### addendum_f_diag.py
+
+==============================================================================
+D1 loss coefficients as limits: relative error of chi/e against the F3 closed forms
+==============================================================================
+  r = 0.5:   e = 1e-03: chi_Q +4.6e-06, chi_S -9.2e-04   e = 1e-04: chi_Q +4.5e-07, chi_S -9.2e-05   e = 1e-05: chi_Q +4.5e-08, chi_S -9.2e-06   e = 1e-06: chi_Q +5.0e-09, chi_S -9.2e-07
+  r = 1.5:   e = 1e-03: chi_Q -4.0e-03, chi_S -5.0e-03   e = 1e-04: chi_Q -4.1e-04, chi_S -5.1e-04   e = 1e-05: chi_Q -4.1e-05, chi_S -5.1e-05   e = 1e-06: chi_Q -4.1e-06, chi_S -5.1e-06
+
+==============================================================================
+D2 small-nbar scan: does holding part of the lost light help?
+==============================================================================
+   nbar    eta*_empty  eta*_any   ratio   best F share at eta*_any
+     0.0   0.0160      0.0300     1.881   0.500
+   0.001   0.0174      0.0299     1.723   0.494
+   0.003   0.0188      0.0298     1.583   0.484
+    0.01   0.0217      0.0296     1.366   0.449
+    0.02   0.0242      0.0296     1.222   0.399
+    0.03   0.0261      0.0297     1.140   0.348
+    0.05   0.0291      0.0306     1.049   0.239
+     0.1   0.0349      0.0349     1.000   0.000
+     0.2   0.0438      0.0438     1.000   0.000
+     0.5   0.0651      0.0651     1.000   0.000
+
+==============================================================================
+D3 defect against F's share of the lost light (eta = 0.03)
+==============================================================================
+   nbar    share 0     share 0.1   share 0.25  share 0.5   share 0.75  share 0.9   share 1.0 
+     0.0   0.0866      0.0607      0.0530      0.0499      0.0530      0.0607      0.0866    
+    0.01   0.0684      0.0579      0.0525      0.0508      0.0550      0.0636      0.0913    
+    0.05   0.0515      0.0498      0.0491      0.0513      0.0590      0.0709      0.1058    
+     0.5   0.0226      0.0251      0.0298      0.0419      0.0673      0.1048      0.2142    
+     2.0   0.0091      0.0107      0.0141      0.0248      0.0564      0.1265      0.4379    
+
+==============================================================================
+D4 fragments that also hold their own purifiers (the thermal environment's 'other half')
+==============================================================================
+  duality check, delta(F R_F) = delta(Fbar R_Fbar): 4.4e-15
+   nbar   eta*_empty   eta*_any (modes only)   eta*_any (modes + purifiers)   best share   I(Q:S') there
+    0.0   0.0160       0.0300                  0.0300                         0.500        0.0867
+    0.5   0.0651       0.0651                  0.1732                         0.274        0.1413
+    1.0   0.0954       0.0954                  0.3012                         0.313        0.1852
+    2.0   0.1486       0.1486                  0.4795                         0.347        0.2304
+
+##### check/indep_f.py
+defect vs share of lost light held by F (eta = 0.03); addendum D3 rows:
+  nbar 0.0: share 0, 0.5, 1 -> 0.0866 0.0499 0.0866   (addendum: 0.0866 0.0499 0.0866)
+  nbar 0.5: share 0, 0.5, 1 -> 0.0226 0.0419 0.2142   (addendum: 0.0226 0.0419 0.2142)
+  nbar 2.0: share 0, 0.5, 1 -> 0.0091 0.0248 0.4379   (addendum: 0.0091 0.0248 0.4379)
+eta*_empty (I(Q:S') = 0.05) and whether any share beats holding nothing there:
+  nbar 0.0: eta*_empty = 0.0160 (addendum 0.016);  2% above it, smallest defect over 401 shares = 0.0271 (a fragment screens)
+  nbar 0.5: eta*_empty = 0.0651 (addendum 0.0651);  2% above it, smallest defect over 401 shares = 0.0510 (nothing screens)
+  nbar 1.0: eta*_empty = 0.0954 (addendum 0.0954);  2% above it, smallest defect over 401 shares = 0.0511 (nothing screens)
+  nbar 2.0: eta*_empty = 0.1486 (addendum 0.1486);  2% above it, smallest defect over 401 shares = 0.0511 (nothing screens)
+fragments holding their purifiers (addendum D4: 0.1732, 0.3012, 0.4795):
+  nbar 0.5: at eta = 0.1732, smallest delta(F R_F) = 0.0500 at share 0.274
+  nbar 1.0: at eta = 0.3012, smallest delta(F R_F) = 0.0500 at share 0.313
+  nbar 2.0: at eta = 0.4795, smallest delta(F R_F) = 0.0500 at share 0.347
+F4: p readout on the whole QND environment restores 2 f(c). X/P route, N = 3, g = (0.4, 1.1, 2.0):
+  T_p(all) = 1.9027790278   2 f(c) = 1.9027790278

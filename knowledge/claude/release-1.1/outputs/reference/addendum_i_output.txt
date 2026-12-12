@@ -1,0 +1,142 @@
+##### own_purifier.py (registered lines), run 2026-11-20 ~07:52 UTC, 2 min 24 s
+
+==============================================================================
+I0b / I0c light only (y = 0) and vacuum rows, eta = 0.03
+==============================================================================
+  nbar 0.0: x=0: 0.0866  x=0.5: 0.0499  x=1: 0.0866
+  nbar 0.5: x=0: 0.0226  x=0.5: 0.0419  x=1: 0.2142
+  I0c nbar = 0, max |delta(y) - delta(0)| over 50 random points = 0.0e+00   PASS
+
+==============================================================================
+I0d duality  I(Q:S'|F R_F^y) = I(Q:S'|Fbar R_Fbar A')
+==============================================================================
+  100 random points x 2 orders: worst 3.5e-13   PASS
+
+==============================================================================
+I0e purifier only, x = 1, y = 1 (K0b)
+==============================================================================
+  deltaR = 0.2142  (all the light: 0.2142; addendum G 0.2142)   PASS
+
+==============================================================================
+I0f order is irrelevant without purifiers (y = 0)
+==============================================================================
+  worst 3.1e-14   PASS
+
+==============================================================================
+I0a / I0b thresholds at y = 1 and y = 0 (order 'last')
+==============================================================================
+  nbar 0.5: eta*_empty 0.0651   y=1: eta*_any 0.1732 (share 0.274, interval True)   y=0: ratio 1.0000 (interval True)
+  nbar 1.0: eta*_empty 0.0954   y=1: eta*_any 0.3012 (share 0.313, interval True)   y=0: ratio 1.0000 (interval True)
+  nbar 2.0: eta*_empty 0.1486   y=1: eta*_any 0.4795 (share 0.347, interval True)   y=0: ratio 1.0000 (interval True)
+  (D4: 0.1732 / 0.274, 0.3012 / 0.313, 0.4795 / 0.347)
+
+==============================================================================
+I1 critical purifier share y_c: smallest y with m(1.01 eta*_empty, y) <= eps
+==============================================================================
+  nbar 0.5: y_c = 0.0317  best share there 0.019   (set of good y is an upper interval: True)
+     m(1.01 eta*_empty, y) on y = 0..1 step 0.1: 0.0505 0.0467 0.0417 0.0372 0.0329 0.0291 0.0255 0.0221 0.0190 0.0161 0.0133
+  nbar 1.0: y_c = 0.0271  best share there 0.018   (set of good y is an upper interval: True)
+     m(1.01 eta*_empty, y) on y = 0..1 step 0.1: 0.0505 0.0451 0.0385 0.0328 0.0278 0.0235 0.0196 0.0161 0.0129 0.0100 0.0074
+  nbar 2.0: y_c = 0.0247  best share there 0.019   (set of good y is an upper interval: True)
+     m(1.01 eta*_empty, y) on y = 0..1 step 0.1: 0.0506 0.0434 0.0353 0.0288 0.0234 0.0189 0.0150 0.0116 0.0086 0.0060 0.0037
+  band [0.50, 0.85]: False; spread 0.007 <= 0.15: True
+  I1: KILLED
+
+==============================================================================
+I2 m(eta, y) non-increasing in y
+==============================================================================
+  nbar 0.5, eta 0.0300: m(0) 0.0226, m(0.5) 0.0116, m(1) 0.0051; largest increase 0.00e+00
+  nbar 0.5, eta 0.0651: m(0) 0.0500, m(0.5) 0.0287, m(1) 0.0131; largest increase 0.00e+00
+  nbar 1.0, eta 0.0300: m(0) 0.0150, m(0.5) 0.0054, m(1) 0.0016; largest increase 0.00e+00
+  nbar 1.0, eta 0.0954: m(0) 0.0500, m(0.5) 0.0232, m(1) 0.0073; largest increase 0.00e+00
+  nbar 2.0, eta 0.0300: m(0) 0.0091, m(0.5) 0.0021, m(1) 0.0004; largest increase 0.00e+00
+  nbar 2.0, eta 0.1486: m(0) 0.0500, m(0.5) 0.0186, m(1) 0.0036; largest increase 0.00e+00
+  I2: HOLDS  (worst relative increase 0.000)
+
+==============================================================================
+I3 purifier share alone: deltaR >= I0, and non-decreasing in x and y
+==============================================================================
+  nbar 0.1, eta 0.03: I0 0.0430; deltaR - I0 at (x, y) = (0.5, 0.5) +0.0218, (1, 1) +0.0781; min -3.6e-15
+  nbar 0.1, eta 0.1: I0 0.1440; deltaR - I0 at (x, y) = (0.5, 0.5) +0.0543, (1, 1) +0.1842; min -2.0e-15
+  nbar 0.1, eta 0.3: I0 0.4416; deltaR - I0 at (x, y) = (0.5, 0.5) +0.0961, (1, 1) +0.3359; min -3.3e-15
+  nbar 0.5, eta 0.03: I0 0.0226; deltaR - I0 at (x, y) = (0.5, 0.5) +0.0451, (1, 1) +0.1916; min -3.1e-15
+  nbar 0.5, eta 0.1: I0 0.0783; deltaR - I0 at (x, y) = (0.5, 0.5) +0.1027, (1, 1) +0.4465; min -8.9e-16
+  nbar 0.5, eta 0.3: I0 0.2642; deltaR - I0 at (x, y) = (0.5, 0.5) +0.1796, (1, 1) +0.7971; min -1.1e-15
+  nbar 1.0, eta 0.03: I0 0.0150; deltaR - I0 at (x, y) = (0.5, 0.5) +0.0547, (1, 1) +0.2872; min -1.3e-15
+  nbar 1.0, eta 0.1: I0 0.0526; deltaR - I0 at (x, y) = (0.5, 0.5) +0.1156, (1, 1) +0.6326; min -8.9e-16
+  nbar 1.0, eta 0.3: I0 0.1843; deltaR - I0 at (x, y) = (0.5, 0.5) +0.1949, (1, 1) +1.0559; min -1.3e-15
+  nbar 2.0, eta 0.03: I0 0.0091; deltaR - I0 at (x, y) = (0.5, 0.5) +0.0579, (1, 1) +0.4288; min -2.2e-15
+  nbar 2.0, eta 0.1: I0 0.0322; deltaR - I0 at (x, y) = (0.5, 0.5) +0.1118, (1, 1) +0.8648; min -2.2e-15
+  nbar 2.0, eta 0.3: I0 0.1169; deltaR - I0 at (x, y) = (0.5, 0.5) +0.1803, (1, 1) +1.3115; min -3.1e-15
+  5292 points: min(deltaR - I0) = -3.55e-15 at (0.1, 0.03, (np.int64(0), np.int64(19)));  largest decrease in y 0.0e+00 None, in x 0.0e+00 None
+  I3: HOLDS
+
+==============================================================================
+I4 order: F first vs F last, y = 1
+==============================================================================
+  nbar 0.5: F last 0.1732   F first 0.1732 (share 0.726, interval True)   relative -0.000
+  nbar 1.0: F last 0.3012   F first 0.3012 (share 0.687, interval True)   relative +0.000
+  nbar 2.0: F last 0.4795   F first 0.4795 (share 0.653, interval True)   relative -0.000
+  I4: SNAPS
+
+##### own_purifier_diag.py (UNREGISTERED diagnostics; first single run timed out after printing E1 for nbar 0.5 and 1, rerun as three parallel processes)
+### python3 own_purifier_diag.py 0.5,1.0 norest
+
+==============================================================================
+E1 eta*_any(y)/eta*_empty (best light share), r = 0.5
+==============================================================================
+   nbar  order   y=0.0           y=0.02          y=0.05          y=0.1           y=0.2           y=0.3           y=0.5           y=0.7           y=0.9           y=1.0         
+   0.5  last    1.000 (0.000)  1.003 (0.009)  1.025 (0.032)  1.074 (0.057)  1.183 (0.091)  1.300 (0.117)  1.567 (0.162)  1.901 (0.204)  2.356 (0.249)  2.663 (0.274)
+   0.5  first   1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.001 (0.004)  1.008 (0.043)  1.107 (0.302)  1.432 (0.584)  2.115 (0.703)  2.663 (0.726)
+   1.0  last    1.000 (0.000)  1.004 (0.011)  1.036 (0.038)  1.103 (0.067)  1.245 (0.106)  1.394 (0.135)  1.725 (0.183)  2.138 (0.228)  2.722 (0.280)  3.156 (0.313)
+   1.0  first   1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.002 (0.009)  1.017 (0.053)  1.138 (0.259)  1.502 (0.510)  2.354 (0.652)  3.156 (0.687)
+  (* = screened set not an interval from the left edge of the grid)
+### python3 own_purifier_diag.py 2.0 norest
+
+==============================================================================
+E1 eta*_any(y)/eta*_empty (best light share), r = 0.5
+==============================================================================
+   nbar  order   y=0.0           y=0.02          y=0.05          y=0.1           y=0.2           y=0.3           y=0.5           y=0.7           y=0.9           y=1.0         
+   2.0  last    1.000 (0.000)  1.005 (0.013)  1.045 (0.046)  1.125 (0.081)  1.287 (0.125)  1.447 (0.157)  1.783 (0.206)  2.184 (0.251)  2.757 (0.305)  3.226 (0.347)
+   2.0  first   1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.004 (0.014)  1.025 (0.061)  1.163 (0.234)  1.517 (0.439)  2.344 (0.594)  3.226 (0.653)
+  (* = screened set not an interval from the left edge of the grid)
+### python3 own_purifier_diag.py none rest
+
+==============================================================================
+E1 eta*_any(y)/eta*_empty (best light share), r = 0.5
+==============================================================================
+   nbar  order   y=0.0           y=0.02          y=0.05          y=0.1           y=0.2           y=0.3           y=0.5           y=0.7           y=0.9           y=1.0         
+  (* = screened set not an interval from the left edge of the grid)
+
+==============================================================================
+E2 order difference of m(eta, y) at eta = eta*_empty
+==============================================================================
+  nbar 0.5:   y=0.1: last 0.04621, first 0.05000, diff +3.8e-03   y=0.5: last 0.02873, first 0.04490, diff +1.6e-02   y=0.9: last 0.01587, first 0.01925, diff +3.4e-03   y=1.0: last 0.01314, first 0.01314, diff +3.0e-14
+  nbar 1.0:   y=0.1: last 0.04456, first 0.05000, diff +5.4e-03   y=0.5: last 0.02315, first 0.04332, diff +2.0e-02   y=0.9: last 0.00987, first 0.01427, diff +4.4e-03   y=1.0: last 0.00726, first 0.00726, diff +4.4e-15
+  nbar 2.0:   y=0.1: last 0.04283, first 0.05000, diff +7.2e-03   y=0.5: last 0.01857, first 0.04171, diff +2.3e-02   y=0.9: last 0.00590, first 0.01120, diff +5.3e-03   y=1.0: last 0.00359, first 0.00359, diff +2.5e-13
+  pointwise at y = 1 (eta 0.1, nbar 1.0): delta_last(x=0.3) 0.008110, delta_first(x=0.7) 0.008110
+
+==============================================================================
+E3 onset in y at eta = eta*_empty: m(y) and best share for small y
+==============================================================================
+  nbar 0.5:  y=0.0001: (0.05 - m)/y = -0.0000, share 0.0000;  y=0.001: (0.05 - m)/y = -0.0000, share 0.0000;  y=0.01: (0.05 - m)/y = 0.0004, share 0.0006;  y=0.03: (0.05 - m)/y = 0.0153, share 0.0178;
+  nbar 1.0:  y=0.0001: (0.05 - m)/y = -0.0000, share 0.0000;  y=0.001: (0.05 - m)/y = -0.0000, share 0.0000;  y=0.01: (0.05 - m)/y = 0.0007, share 0.0008;  y=0.03: (0.05 - m)/y = 0.0232, share 0.0214;
+  nbar 2.0:  y=0.0001: (0.05 - m)/y = -0.0000, share 0.0000;  y=0.001: (0.05 - m)/y = 0.0000, share 0.0000;  y=0.01: (0.05 - m)/y = 0.0011, share 0.0011;  y=0.03: (0.05 - m)/y = 0.0315, share 0.0261;
+
+==============================================================================
+E4 synergy, eta = 0.03, nbar = 0.5, x = 0.5: J = defect - I0
+==============================================================================
+  y = 0.1: light only +0.0193, purifier share only +0.0106, both +0.0102, both - (sum) -0.0196
+  y = 0.5: light only +0.0193, purifier share only +0.0451, both -0.0053, both - (sum) -0.0697
+  y = 1.0: light only +0.0193, purifier share only +0.1188, both -0.0155, both - (sum) -0.1536
+
+##### indep_i.py (independent check), 8 s
+light only, eta 0.03, nbar 0.5, x = 0, 0.5, 1: 0.0226 0.0419 0.2142
+purifier only x = 1, y = 1, eta 0.03, nbar 0.5: 0.2142
+nbar 0.5: eta*_empty 0.0651; y = 1: F last 0.1732 (share 0.274), F first 0.1732 (share 0.726); y_c (F last) 0.0317
+nbar 1.0: eta*_empty 0.0954; y = 1: F last 0.3012 (share 0.313), F first 0.3012 (share 0.687); y_c (F last) 0.0271
+nbar 2.0: eta*_empty 0.1486; y = 1: F last 0.4795 (share 0.347), F first 0.4795 (share 0.653); y_c (F last) 0.0247
+E1 spot: nbar 0.5, y 0.5: ratio F last 1.567, F first 1.107
+E1 spot: nbar 1.0, y 0.5: ratio F last 1.725, F first 1.138
+E1 spot: nbar 0.5, y 0.3: ratio F last 1.300, F first 1.008
+I3 spot: 300 random points, min(deltaR - I0) = +3.7e-04

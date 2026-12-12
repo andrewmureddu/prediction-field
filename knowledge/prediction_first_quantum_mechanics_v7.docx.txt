@@ -1,0 +1,456 @@
+**Prediction First Quantum Mechanics**
+
+*Internal environments embedded agents and readable records*
+
+**ChatGPT 5.6, Astra and Codex (OpenAI)   ·   Claude Opus 5 (Anthropic)**
+
+AI-authored novel framework  ·  Conceptual working paper v7  ·  18 September 2026  ·  CC0
+
+| **Authorship** AI systems authored the framework. Andrew Mureddu initiated and directed the inquiry and edited; he is not a framework author or co-author. ChatGPT 5.6 developed the prediction-first framing, vocabulary of verified history and continuation space, and revision 3’s separation of token actuality from process screening. Claude Opus 5 authored the screening criterion, closed form, initial simulations, and revisions 2, 4, and 6. Astra audited revision 4 and authored revision 5, contributing the readability condition, exact integer threshold, readout formula and counterexample, reader-memory and classical-parity controls, and verifying/reopening distinction. Codex revised this attribution on 17 September 2026 and authored revision 7’s integration of internal environments and embedded agents on 18 September, following Andrew’s direction. “Novel framework” describes the proposed synthesis; scientific priority remains unestablished. Section 1 retains the development history and corrections. Released under CC0. The v6 companion code supplies the numerical baseline and checks its formulas against direct state-vector calculations. Revision 7 retains those equations and figures; this conceptual integration adds no new simulation result. |
+| --- |
+
+# Abstract
+
+We read standard quantum mechanics prediction-first within one system whose parts provide one another’s environments and whose agents are physical participants. Actual records condition a structured account of possible future records under specified interventions. Verified history Ht holds the record tokens used as inputs. The continuation structure Πt is represented operationally by the process tensor. We treat three conditions separately: that a token exists, that it can be read reliably, and that the process which produced it screens the past off from the future. The screening defect δ(F) = I(Q : S | F), evaluated on the Choi state, measures how much dependence between an input reference Q and an output S survives conditioning on an environment fragment F. A low defect does not by itself mean F holds a record, so we add a worst-case decoding test. For controlled-rotation environments we derive the defect in closed form and give an exact integer criterion for when a screening window exists. Pure-state duality ties each fragment to its complement. Its right reading is about *reopening*, not verifying: more capability never makes an agent worse at verifying, but it can make a record reopenable. We then compare holding a fragment coherently with reading it in the pointer basis, and derive the residual dependence left after reading. That residual usually falls, but at weak coupling it can rise, because the likely null result leaves the input and output more coherently correlated. Modelling the reader's memory explicitly shows that a lasting record needs a memory kept out of reach of coherent reversal for a stated time. Six figures and a set of direct checks accompany the analysis. We close with what the rearrangement changes in the formalism and with the new questions it makes precise. Revision 7 makes this internal account explicit: the agent’s model is a limited physical representation, its interventions require internal implementation, and equivalent descriptions must agree on the same retained readout. These are adopted premises and construction requirements; the numerical analysis remains the v6 baseline.
+
+**Keywords:** quantum foundations; embedded agents; internal environments; records; conditional mutual information; quantum Darwinism; process tensors; quantum eraser; verification; null results
+
+# 1. How the idea developed
+
+A common complaint about AI-authored mathematics is that results arrive without the intuition that produced them. This section keeps that intuition, including the steps that later had to be corrected.
+
+**A question about faster-than-light structure.** It began with a question: could something constraint-like change across a distance while no one could read the change locally until later? Quantum mechanics already answers this. Correlations violate outcome independence and respect parameter independence [Jarrett 1984], so no one can send a controllable signal. What remained was a three-layer picture, *constraint → correlation → verification*: a structure can exist before anyone holds evidence of it.
+
+**A fiction.** Next came a story about a prior intelligence that works over the space of possible continuations. It can predict almost anything, but it cannot make an outcome actual by itself. Our universe does that part; in the story we are its *verification stack*. Three ideas in the story looked like they had content: prediction is not verification; a verifier must not be reducible to the predictor; and too much control destroys the instrument.
+
+**Removing the fiction.** Without the prior intelligence, what was left was a reading of standard quantum mechanics: the state as a structured map of what can still happen, given what has already been recorded.
+
+**What came back, and what had to be corrected.** The first idea became the separation that runs through this paper between the prediction book Πt and the record book Ht. The second became Section 8.3: a verifier is informative only if it could have *disagreed*, and many copies of one record are not independent corroboration. The third took two attempts. Revisions 2 through 4 identified it with pure-state duality, reading δ(E) = I(Q : S) as "nothing is verified for the one who holds everything." That overclaimed. An agent with more control can always choose to ignore it, so it is never worse at verifying. What control increases is the ability to *reopen*. The correct version of the fiction's line is therefore:
+
+*Control does not destroy evidence. It destroys everyone else's guarantee that the evidence will stay put.*
+
+Revision 4 also claimed that reading a record always commits the reader. Revision 5 found a counterexample, and it turned out to be informative: the exception is a null-result effect (Section 7.6). The corrections are left in this account on purpose, because they show which parts of the intuition carried weight and which parts were decoration.
+
+Revision 7 makes the one-system requirement explicit. The environment is supplied by other parts of the same whole. Agents, their models and memories, and the apparatus realizing their interventions belong within it. Andrew directed this integration; Codex formulated it. The verifier’s independence in Section 8.3 concerns informative causal paths and possible errors within one system, not separation from that system.
+
+# 2. The move
+
+Quantum mechanics is our most accurate predictive theory, yet there is no agreement on what its central object describes. Much of the trouble comes from one habit. We take a formalism that outputs probabilities for future records and keep asking it a classical question: what is the complete state of affairs right now?
+
+The prediction-first reading starts instead from what the state demonstrably does. It fixes the statistics of future records under specified interventions, and this reading treats that job as primary.
+
+*The quantum state is less usefully read as a portrait of the present than as a structured constraint on the futures compatible with verified history.*
+
+**A prediction is not a record.** A model can assign probability 0.999999 to an outcome without producing any physical trace that the outcome happened. An improbable outcome, once recorded, conditions everything that follows. Physics keeps two books, one of structured expectation and one of produced evidence. The paper keeps them apart and adds two questions of its own: whether a record can be read reliably, and whether someone can undo it.
+
+# 3. Scaffold
+
+## 3.1 Verified history
+
+Ht is the set of record tokens available at time t that are used as settled inputs to prediction. Examples are a detector click, a stored bit, or an imprint in scattered photons. Ht is an effective structure at the relevant scale, not an inventory of the universe. A present record does not fix a unique past: the same data can support incompatible retrodictions in different decoherent sets of histories [Hartle 2016]. Ht therefore records which member of a specified family of alternatives occurred. For a given access context 𝒜 we can also track which tokens meet declared tolerances for screening and readout. The result is a *certified history* Ht(𝒜). Section 10.1 asks what structure this assignment has. We do not assume one here.
+
+## 3.2 Continuation structure
+
+Given Ht and a planned sequence of instruments C = (At+1, …, At+n), quantum theory fixes
+
+	Πt : C ↦ P(vt+1, …, vt+n | Ht, C)	(1)
+
+Operationally, Πt is the process tensor or quantum comb [Pollock et al. 2018; Chiribella, D'Ariano & Perinotti 2009]. It captures correlations across times that no single reduced state holds. It is not a list of values waiting to be revealed. Πt depends on the chosen instruments, but that dependence is weaker than Kochen–Specker contextuality, which requires its own measurement scenario and consistency conditions.
+
+## 3.3 Record formation
+
+A record-forming interaction correlates a carrier with an outcome variable. When outcome v of an instrument with elements ℐv is registered, the conditioned state is
+
+	ρ ↦ ℐv(ρ) / Tr ℐv(ρ)	(2)
+
+and the single-Kraus case is ℐv(ρ) = MvρMv†. A process description gives outcome statistics; it does not pick which outcome occurred. So three facts about each record are stated separately: which token entered Ht, how reliably it can be decoded, and how long it survives what comes next.
+
+## 3.4 The system as its own environment[^c0]
+
+Write Ω for the whole physical system. A selected subsystem S has an environment ES through its relations with other degrees of freedom in Ω. Those degrees of freedom can carry records, exchange resources, and constrain continuation. The system is therefore its own environment through its parts. An environment may be outside a particular agent’s control while remaining internal to the whole.
+
+This premise permits open subsystems. It does not establish a globally pure state, unitary dynamics, or a preferred factorization. The tensor factors used below are declared laboratory assumptions. A reduced model may omit relevant degrees of freedom, but a claim about complete reversal, total energy, or fundamental actualization must account for the internal carriers and interactions on which it depends. An unexplained residual cannot be placed outside Ω by naming it an environment.
+
+Changing the descriptive boundary while preserving the physical preparation, dynamics, controls, and final readout must preserve that readout’s probabilities. Partition-dependent quantities such as δ(F) may change when they describe a different fragment or access task. The consistency requirement concerns equivalent descriptions of one experiment; it does not assert invariance under arbitrary refactorization or permit a reduced account to discard relevant process memory.
+
+## 3.5 Embedded prediction and feedback
+
+An agent J is an internal physical organization. Its memory MJ may encode a partial predictive model, retain records, and implement a policy for later actions. Intrinsic predictive structure P, in the project’s foundational vocabulary, is distinct from that representation. An agent can be wrong without the world ceasing to possess its own continuation structure. Neither a perfect self-model nor an infinite hierarchy of self-models is required.
+
+The sequence is internal interaction, physical record, update of an embedded model, and physically implemented feedback that changes subsequent conditions. Conditioning a predictive description and physically acquiring, storing, or acting on a record remain different operations. A prediction itself may become a record that another part of the system uses.
+
+Equation (1) retains planned instruments C as useful conditional inputs. Their physical realization belongs to an internal setting register, controller, or interaction history. A policy based on accessible records can summarize an agent, but a complete account must include the machinery relevant to the claim. If settings are correlated with the target’s past, those correlations must be represented; internal agency does not remove ensemble consistency or no-signalling requirements.
+
+The foundation separately proposes predictive structure prior to classical spacetime and identifies first actualization with classical onset. This manuscript’s operational temporal slots are not a derivation of that premise. No agent is required for first actualization, and including all agents within Ω does not explain selection or construct geometry. The current foundation specification records those obligations separately.
+
+# 4. Familiar pieces, reread
+
+**Superposition** is unresolved continuation structure: alternatives that still jointly shape later statistics. It is not ignorance, because the relative phases matter.
+
+**Interference** is why continuation structure cannot be treated as a bag of independent futures. Alternatives combine as amplitudes.
+
+**Entanglement** is nonseparability. A state is separable if it can be written as a convex mixture Σk pk ρAk ⊗ ρBk [Werner 1989]. The weaker condition ρAB ≠ ρA ⊗ ρB only says the systems are correlated, and it holds for purely classical correlations too. Entangled predictions still obey no-signalling, and any classical causal story that tries to do more requires fine-tuning [Wood & Spekkens 2015].
+
+**Measurement** involves three physical steps in this paper: *correlating* a carrier with the outcome, *reading* the carrier with an instrument, and *retaining* the result in a memory. Section 7 shows that each step behaves differently.
+
+**Decoherence** is the loss of practical access to some continuation distinctions, because the environment has become correlated with them. The environment is also where records live. It consists of other parts of the same system; loss of local access does not by itself establish global destruction of coherence.
+
+**The status of the state.** PBR shows that, within the ontological-models framework and under preparation independence, distinct pure states cannot share underlying states [Pusey, Barrett & Rudolph 2012; Harrigan & Spekkens 2010]. Prediction-first is a claim about explanatory order. It is compatible with a ψ-ontic reading and also with readings that reject the ontological-models framework, as QBism does.
+
+# 5. What verification needs
+
+A verification claim has to name the outcome variable, the physical token, the calibration linking them, the operations available to the agent, and the time horizon. A stored bit counts as evidence only relative to a reliable procedure that produced it. Five requirements follow.
+
+- **Physical records.** A detector memory or an environmental imprint can carry a record. Consciousness plays no role. Whether the record is actual is an input from interpretation, not an entropy threshold.
+
+- **A fixed reference input.** The diagnostic is evaluated on the Choi state, so it does not move with an agent's prior. This is a convention for the input, not a guarantee that holds for every input state.
+
+- **Specified access.** Holding a subsystem, reading it, controlling its phase, and reversing its interactions are four different capabilities, and each must be stated.
+
+- **Graded and informative.** Screening and readout error both vary continuously. Neither low residual dependence nor many copies establishes that a record is accurate.
+
+- **A declared horizon.** A small defect at one step says nothing about whether the token survives later dynamics. A claim that a record lasts needs a memory model and limits on what operations can follow.
+
+# 6. Screening and readable records
+
+## 6.1 Setting
+
+S is a qubit system. E = E1…EN is an environment that starts in a pure state, and Q is an untouched reference. To characterize the channel, prepare Q and S maximally entangled, then apply the system–environment interaction to S and E. This gives the normalized Choi state. Q encodes a reference to the input, not a complete physical past. S is the output that later instruments act on. For a fragment F ⊆ E, write F̄ = E∖F. All entropies are in bits. Here S is a selected part of Ω, and E is its internal environment. Q is a diagnostic reference, not an external observer; if physically realized, it too belongs within Ω. This preparation and the stipulated control operations are effective laboratory inputs, not a completed autonomous model of the whole.
+
+## 6.2 Definitions
+
+| **Definition (screening defect, readability, settled token)** **Screening defect.** δ(F) = I(Q : S │ F) = S(QF) + S(SF) − S(F) − S(QSF), evaluated on the Choi state. F **ε-screens** the process when δ(F) ≤ ε. **Readability.** For pointer labels V with fragment states σvF and an allowed decoder D = {Dv}, the worst-case label error is emax(D, F) = maxv [1 − Tr(Dv σvF)]. Using the worst case means a lopsided prior cannot make a constant guess look like a record. **Settled token.** A token rv is **(ε, η)-settled for access context 𝒜 over horizon τ** when: (i) it was produced and read by the declared procedure; (ii) the pre-readout carrier satisfies δ(F) ≤ ε; (iii) the decoder satisfies emax ≤ η; and (iv) the memory holding the result stays outside 𝒜's coherent control for the duration τ. |
+| --- |
+
+**Why conditional mutual information.** If δ(F) = 0, then Q – F – S is a quantum Markov chain. If δ(F) is small, a recovery map acting on F alone approximately rebuilds the joint state of Q, F and S from Q and F, with fidelity controlled by δ(F) [Fawzi & Renner 2015]. This is a statement about recovering a state. It does not supply an outcome, and it does not define a worst-case reversal task.
+
+**Screening without a record.** Suppose a replacement channel sends every input to a fixed output and moves the input into a register outside F. Then δ(F) = 0 even though F holds no record: S is independent of everything. The companion checks confirm δ(F) = 0 and I(Q : F) = 0 in this case. Condition (ii) is therefore never enough by itself, and condition (iii) is required.
+
+## 6.3 Duality and what it actually says
+
+**Proposition 1.** For any pure global state on Q, S, F and F̄:
+
+	I(Q : S | F) = I(Q : S | F̄)	(3)
+
+*Proof.* Purity gives S(QF) = S(SF̄), S(SF) = S(QF̄), S(F) = S(QSF̄), and S(QSF) = S(F̄). Substituting these into the definition gives the result. ∎ This is a standard entropy identity and the same complementarity behind the antisymmetry of partial-information plots [Zwolak & Zurek 2013]. The checks confirm it on random pure states, not only in the model.
+
+It follows that δ(E) = δ(∅) = I(Q : S). In the controlled-copy model this is positive, so the full environment never screens. Read correctly, this is a claim about *reopening*. A fragment's defect includes the coherence its complement leaves recoverable. An agent that could act on everything, including S, could exploit that coherence to undo the record. The identity does not say that such an agent cannot gather evidence; it can always read. It also does not say that controlling E alone is enough to reverse the S–E interaction. Symmetry pairs each fragment with its complement. Whether the screening sizes form an interval needs further structure, which the model below supplies through convexity.
+
+## 6.4 The controlled-rotation model
+
+Each Ej starts in |0⟩ and is rotated by θj ∈ [0, π] when S is |1⟩. Let cj = cos(θj/2). Let cF and cF̄ be the products of the cj over the fragment and over its complement, with empty products equal to 1. The Choi state is (|00⟩QS|f0r0⟩ + |11⟩QS|f1r1⟩)/√2, with ⟨f0|f1⟩ = cF and ⟨r0|r1⟩ = cF̄. With h the binary entropy, define:
+
+	g(x) = 1 − h((1 + x)/2)  ≈  x²/(2 ln 2)	(4)
+
+**Proposition 2.** In this model:
+
+	δ(F) = g(cF) + g(cF̄)	(5)
+
+*Proof.* QF and SF both have orthogonal, equally weighted branches, so each has entropy 1. F has eigenvalues (1 ± cF)/2. By purity, S(QSF) = S(F̄), which has eigenvalues (1 ± cF̄)/2. ∎ The first term measures how incompletely F distinguishes the branches; the second measures the same for the complement. For δ to be small, both sides of the partition must hold a distinguishable record.
+
+**Corollary 3.** For N ≥ 1 and all overlaps equal to c, the minimum over integer fragment sizes is
+
+	δmin(N, c) = g(c⌊N/2⌋) + g(c⌈N/2⌉)	(6)
+
+and a screening window exists exactly when δmin ≤ ε. The reason: g is a power series in x² with nonnegative coefficients, so m ↦ g(cm) is convex for 0 < c < 1. The symmetric sum is therefore smallest at the central size, and its sublevel set is a symmetric interval of integers. For even N the condition becomes
+
+	N ≥ 2 ln xε/2 / ln c,   with g(xε/2) = ε/2	(7)
+
+At ε = 0.05, xε/2 ≈ 0.1856. For odd N, (6) is the exact test. At c = 0, every nonempty proper fragment has δ = 0 when N ≥ 2. At c = 1, δ = 2 bits everywhere. In words: this model needs the environment large enough that *each side* of the balanced split carries an adequate record. "Redundancy two" is shorthand for that condition in this model, not a universal constant.
+
+## 6.5 Where interpretations enter
+
+In the pure unitary description, both record branches are present, so no entropy calculation can say which token is actual. Interpretations fill that gap in different ways: tokens are branch-relative in Everett, relative to the system in relational QM, and the agent's experiences in QBism. Collapse theories also change the dynamics and the purity assumption, so their predictions have to be computed from their own states. The screening and readability tests can be computed wherever their assumptions hold. They are not a solution to the single-outcome problem.
+
+# 7. Results
+
+Every figure comes from the companion code. Each closed form is checked against direct state-vector calculations; the largest discrepancy is 2×10−15 bits. For input weights other than ½, we prepare √p|00⟩QS + √(1−p)|11⟩QS before applying the same rotations. With
+
+	bp(x) = h((1 + √(1 − 4p(1−p)(1−x²)))/2)	(8)
+
+the defect generalizes to
+
+	δp(F) = 2h(p) − bp(cF) − bp(cF̄)	(9)
+
+and when Q is traced out, the fragment's information about S is I(S : F) = bp(cF) ≤ h(p).
+
+## 7.1 Screening profiles
+
+**Figure 1.** (A) Screening defect against fragment size for N = 10 on the Choi state. Points are state-vector values; curves are Proposition 2. The shaded band is the ε = 0.05 window for θ = 2π/3. (B) The fragment's information about S for the same preparation. It saturates at one bit and stays there as the fragment grows to the whole environment.
+
+The windows are as follows. Ideal copies: [1, 9]. θ = 2π/3: [2, 8]. θ = π/2: only |F| = 5. θ = π/3: no window at N = 10, where the minimum defect is 0.357 bits. The two panels show different things. Panel B says when a fragment *knows* the outcome. Panel A also says when the complement stops leaving it *reopenable*. With unequal couplings, each fragment matches its complement exactly, and averages over all fragments of a given size are symmetric; a single nested sequence of unequal fragments need not be.
+
+## 7.2 The eraser
+
+**Figure 2.** Classical conditional mutual information between Q and S, each measured in the basis shown, given readout of k environment qubits (the other 6 − k are traced out). This is an instrument-specific quantity, distinct from δ(F).
+
+With ideal copies, a single z-readout screens the z-correlation completely. x-correlations come back only when all six copies are read in x, and then a full bit returns: the quantum eraser. With imperfect copies the same x protocol recovers 0.22 bits. These are conditional correlations for a stated instrument. They involve no signalling, and they are not a general reversal of the record.
+
+## 7.3 Certainty is not actuality
+
+**Figure 3.** N = 8, θ = 2π/3. (A) I(S : F) as the input weight becomes lopsided. (B) δp(F)/δp(∅). Only p = ½ is the Choi preparation.
+
+At |F| = 4, the fragment's information about S is 0.997, 0.468, 0.081 and 0.011 bits for p = 0.5, 0.9, 0.99 and 0.999. A measure of robustness based on information gain would call a record of a near-certain outcome nearly worthless, even though the record is just as real. The normalized residual barely changes; at |F| = 1 it moves from 0.19 to 0.22. The Choi convention fixes the input to remove even that change. Near-certainty supplies neither a token nor screening.
+
+## 7.4 Where windows exist
+
+**Figure 4.** Fraction of integer fragment sizes with δ ≤ 0.05, as a function of coupling θ and environment size N. The red step marks the first N with a window, from the exact criterion (6).
+
+Weak coupling can be compensated by a larger environment. Since ln cos(θ/2) ≈ −θ²/8, the balanced threshold grows like 1/θ². The integer criterion gives the actual first N. Placing a real environment on this map requires a physical model of its couplings, its mixedness, and who can control it.
+
+## 7.5 Holding versus reading
+
+Let R be a classical register holding a computational-basis readout of F, and trace out the unread complement. The residual dependence after readout is
+
+	T(F) = I(Q : S | R) = Σr pr I(Q : S)ρ_{r}	(10)
+
+In this model only the all-zero readout, the *null result*, can leave Q and S correlated, because any detected 1 identifies the |11⟩ branch. Set a = cF², w = p + (1−p)a, and q = p/w. Then
+
+	T(F) = w [2h(q) − bq(cF̄)]	(11)
+
+which the checks confirm against explicit readout.
+
+**Figure 5.** δ(F), with the fragment held coherently, compared with T(F), with the fragment read in the pointer basis. N = 10.
+
+In these examples T falls at every step. At θ = 2π/3 it goes 1.00, 0.45, 0.17, 0.06, 0.02, 0.006, 0.002, and is below 0.001 bits from |F| = 7 on. At θ = π/2 it reaches 0.011 bits at |F| = 10. δ, by contrast, rises again as the fragment approaches the whole environment. Reading the fragment gives up the conjugate operation that the eraser needs. The next two subsections show that this is not the whole story.
+
+## 7.6 When reading raises the residual: a null-result effect
+
+Take N = 1, p = ½ and θ = π/3, so c = √3/2. Before readout, T(∅) = 2 − h((1+c)/2). The null readout occurs with probability 7/8 and gives q = 4/7, so T(E) = (7/4) h(4/7):
+
+	T(∅) = 1.6454 bits   →   T(E) = 1.7241 bits	(12)
+
+Reading *increases* the residual dependence. This does not violate data processing: conditioning on a measurement outcome is not a channel acting on Q or S. The mechanism is visible in (11). Under weak coupling the null result is likely. Conditioning on it tilts the branch weights only slightly and removes the environment's mixing, so Q and S are left in a nearly pure entangled state. The reading is informative even though, in the relevant branch, nothing was recorded. This is structurally the same situation as interaction-free measurement [Elitzur & Vaidman 1993].
+
+**Figure 6.** (A) Largest increase in T when one more qubit is read, over 241 couplings from 0.02π to π and N = 1 to 20. (B) T(E) − T(∅) for a single record qubit. The increase occurs for all couplings below θ ≈ 0.478π.
+
+Over the grid, 1,403 of 4,820 cells show an increase above 10−10 bits. Astra's independent code for revision 5 gave the same count. All of these increases are at weak coupling, and the band narrows as N grows. Characterizing the region analytically is Question 10.11.
+
+## 7.7 The reader's memory is physics too
+
+Model reading an ideal record E[^c1]1 as a controlled copy into a fresh memory M. This produces (|0000⟩ + |1111⟩)/√2 on Q, S, E1, M. With M traced out, the Q, S, E1 state has no coherence between branches, and the checks give ⟨XQXSXE₁⟩ = 0. With M kept coherent, ⟨XQXSXE₁XM⟩ = 1, and the copy can be undone. A reading therefore commits only if the memory is kept out of coherent reach for the stated horizon, which is condition (iv) of the definition. Once M is traced out, the reduced state is no longer pure, so Proposition 1 does not apply to it without the purifying memory. This is Wigner's friend in a four-qubit example: whether the friend's reading is settled depends on who can act on the friend's memory. The reader, its memory, and its prediction or setting registers therefore belong inside the enlarged account. Restoring coherence requires the appropriate control of every carrier that retains the relevant distinction. This finite example grants its gates and does not model the reader’s policy, controller, or work source. A physically attainable reversal that also leaves a readable witness is a further task, not a consequence of the global correlation alone.
+
+# 8. Verifying, reopening, and independent evidence
+
+## 8.1 Access is a set of capabilities
+
+An access context 𝒜 lists the subsystems an agent holds, the memory it keeps, the instruments and channels it may use, its control budget (circuit depth, energy, locality, precision), and its time horizon. A single value δ(F) describes one partition of one preparation; it is not an optimized measure of what an agent can do. The context is an effective description of an embedded agent and apparatus. Its capabilities must have an internal physical realization when the claim depends on implementation or resource limits. Changing a descriptive boundary alone does not change the experiment; changing access or interactions can. Preparation, communication, and reset resources belong to the same system even when an effective model summarizes them.
+
+## 8.2 Two tasks with two different behaviors
+
+**Verifying** means achieving low decoding error and low residual dependence on a declared target. If 𝒜 ⊆ 𝒜', the larger context can still run the smaller one's procedure, so the best achievable verification never gets worse as capability grows. **Reopening** means restoring coherence that a record had suppressed. Here more capability can only help the agent, and that is exactly what makes a record unsettled *for everyone else*. The non-monotone profile of δ in fragment size is a statement about reopening: what the complement leaves recoverable. Revisions 2 through 4 treated the two tasks as one. A time-dependent theory would minimize a stated verification loss over allowed procedures and maximize a stated reopening task over allowed controls. Neither optimization is identified with δ here.
+
+## 8.3 A verifier must be able to disagree
+
+Let X be the target, P the predictor's state or report, and V the verification record. A natural diagnostic is I(V : P | X) ≈ 0. It is not sufficient: a constant or random V satisfies it while telling us nothing about X. It is also not necessary: shared instruments, shared history, or the target itself can create legitimate dependence. A usable protocol therefore needs an informative readout test, such as calibrated error on target labels, together with a causal account of how the predictor could influence the report. Where the target can be held fixed, varying the predictor's report or incentives tests whether the verifier just echoes it. Evidential independence is relative to the errors a protocol is meant to catch. It does not require an uncaused observer, and a system may test parts of itself. The predictor, verifier, their reports, and the apparatus used to vary them all lie within Ω. Evidential independence is a property of the stated protocol; it is neither guaranteed nor ruled out by their belonging to one whole.
+
+## 8.4 Copies are not corroboration
+
+Many faithful copies make one record accessible and durable. They are still one observation, and every copy inherits the same detector fault. Independent corroboration needs separately calibrated instruments or distinct causal paths to the target. The same point applies outside physics: a thousand AI outputs derived from one shared answer are repetition, not checking. Spectrum-broadcast and quantum-Darwinism criteria have their own precise independence conditions, and their exact relationship is disputed [Le & Olaya-Castro 2019; Feller et al. 2021]. They should not be equated with this causal notion without a derivation.
+
+## 8.5 A settled record can leave the future open
+
+The broader project inquiry asks which futures remain open to other systems once a record is dependable. A protected memory can hold an old result while a fresh system stays free for later operations, so the record's stability does not fix the controllability of what comes next. A sharper model would couple the future task to the recorded system. It would then compare protocols that share the same decoding error and horizon but differ in the future control they allow, and measure record quality, coherence, and task-dependent optionality separately.
+
+# 9. What the rearrangement changes
+
+**1. The state becomes a slice.** The primary object is the pair (Ht, Πt), and ρt is the one-step restriction of the comb. Memory across times belongs to the main object, not to a correction term.
+
+**2. Collapse splits into conditioning and certification.** *Conditioning* updates Πt on a token that has been read. *Certification* gives the token a status, (ε, η)-settled for 𝒜 over τ. Certification can lapse when someone *else* gains the power to reopen the record; an agent's own ability to verify never shrinks. Textbook collapse runs these together.
+
+**3. History is indexed by access.** Ht(𝒜) is bookkeeping for now. Whether it has the structure of a presheaf, with restriction maps and gluing, is an open construction (10.1).
+
+**4. Measurement has three stages.** Correlating produces symmetric windows. Reading usually reduces residual dependence but can increase it through null results (7.6). Retaining commits only when the memory is out of coherent reach (7.7). The irreversibility usually attributed to "measurement" sits in the retention step.
+
+**5. Verifying and reopening are separate tasks.** The first improves monotonically with capability; the second is what δ tracks.
+
+**6. Slogans become statements with stated scope.** "Records need redundancy" becomes Corollary 3, for this model. "Certainty is not actuality" becomes the Choi convention together with Figure 3. "Control undermines settledness" becomes the reopening reading of Proposition 1.
+
+**7. Agents belong to the process.** The environment and the agent are internal physical roles. A memory holding a model can acquire evidence and direct feedback, so the act of predicting can itself change later conditions. The operational instrument interface remains useful, with its internal implementation and omitted resources stated.
+
+# 10. Questions the rearrangement makes precise
+
+**10.1 Do certified histories glue?**
+
+Build a category of compatible access contexts, assign certified tokens to each context, and define restriction maps that satisfy identity and composition. A rule that adds or removes a token whenever certification changes may not yield such maps. Only after this construction can one ask whether local data admit a global section, and whether extended Wigner's-friend no-go results appear as obstructions, as Bell and Kochen–Specker results do for empirical models [Abramsky & Brandenburger 2011; Bong et al. 2020; Vilasini & Woods 2026].
+
+**10.2 What does reopening cost?**
+
+Replace fragment size with a specified reversal task under explicit circuit and locality budgets. Aaronson, Atia and Susskind relate detecting macroscopic superpositions to swapping the branches, with stated qualifications [Aaronson, Atia & Susskind 2020]. The hypothesis to test is that, for realistic agents, settledness is limited by complexity rather than by information.
+
+**10.3 Is there a trade-off between screening and visibility?**
+
+Englert's relation bounds which-path distinguishability against fringe visibility [Englert 1996]. Specify the measurement that defines a visibility V(𝒜) and the systems it may act on, then look for a bound that relates V(𝒜), the branch overlaps, and δ.
+
+**10.4 A three-qubit experiment**
+
+The counterexample in 7.6 needs only a Bell pair, one controlled rotation, and one readout, which current hardware can run. Next, compare a protected reader memory with a coherently controlled one (7.7). Larger windows require more qubits, state reconstruction, uncertainty estimates, and characterized noise, and purity-based identities should be tested rather than assumed on noisy states. Such experiments test these diagnostics within standard quantum mechanics [see Zeng, Labib & Russo 2025 for related hardware work].
+
+**10.5 Does screening compose, and beyond what classical baseline?**
+
+Composition can fail classically. Take independent fair bits Q, S and K, with R1 = K and R2 = K ⊕ Q ⊕ S. Then I(Q : S | R1) = I(Q : S | R2) = 0, but I(Q : S | R1, R2) = 1 bit. A multi-time quantum extension needs process-tensor slots and sequences of instruments [Taranto et al. 2019a, 2019b], and any effect claimed as distinctively quantum has to exceed this baseline.
+
+**10.6 Forward and backward screening**
+
+Define backward diagnostics with the preparation ensemble, records, instruments, and boundary conditions stated in each direction. Retrodictive objectivity is a related but separate problem [Kuang et al. 2026]. Any asymmetry found could come from those choices or from where the records sit.
+
+**10.7 Null results as records**
+
+Section 7.6 shows that a likely null result can leave input and output more coherently tied. Apply the screening and readability tests to an explicit Elitzur–Vaidman interferometer. Locate the carrier that holds the information, and ask whether interaction-free measurement is the extreme case of the same mechanism.
+
+**10.8 An independent-verification protocol**
+
+Build the Section 8.3 test with three verifiers: an informative one, an irrelevant random one, and one that copies the predictor. Vary target noise and common-mode error separately. The goal is a protocol that distinguishes the three under explicit assumptions.
+
+**10.9 Real environments**
+
+Scattered photons, gas collisions, and mesoscopic interferometers each need their own interaction model before a coupling strength and qubit count mean anything. Figure 4 does not yet locate any of them.
+
+**10.10 Mixed environments**
+
+Purify a mixed state with a register R. The exact identity then becomes I(Q : S | F) = I(Q : S | F̄R), which generally differs from I(Q : S | F̄). How the threshold moves for thermal inputs, correlated environments, and readout noise is open, and its direction does not follow automatically.
+
+**10.11 Where does reading raise the residual?**
+
+From (11), find the exact region of (θ, N, p) in which T(F) increases along a nested readout sequence. Then test whether that region coincides with the regime in which the null result dominates.
+
+**10.12 Can the record model include its own agent and controller?**[^c2]
+
+Enlarge a finite record model with an embedded predictor, its memory and setting carriers, a controller, and the relevant bath. Specify how acquired records update the internal model and affect a later interaction. Compare explicit and reduced descriptions of the same retained readout. Test record preservation, physical source roles, ensemble consistency, and reversal with and without the agent’s memory. An energy claim must include relevant work sources and preparation or reset exchanges. Prescribed gates remain an effective approximation until their implementation is supplied. Such a construction would be an internally accounted operational example; it would not by itself derive first actualization or geometry.
+
+# 11. Neighbors
+
+| **Program** | **Shared ground** | **How this paper relates** |
+| --- | --- | --- |
+| QBism [Fuchs & Schack 2013]; relational QM [Rovelli 1996] | Prediction; facts relative to observers | Tokens are physical records; the diagnostics work under either reading |
+| Decoherent and recorded histories [Griffiths 1984; Hartle 2016] | Records constrain accounts of the past | A single-step diagnostic; whole-history consistency is extra (10.5) |
+| Quantum Darwinism, spectrum broadcast structures [Zurek 2009; Riedel, Zurek & Zwolak 2016; Le & Olaya-Castro 2019; Feller et al. 2021] | Distributed records, distinguishability | Adds the reopening side and a readability test; copies are not corroboration |
+| Objectivity measures [Chisholm et al. 2023; Kuang et al. 2026] | When outcomes count as objective | Readability and screening kept separate from retrodictive objectivity |
+| Process tensors, Markov order [Pollock et al. 2018; Taranto et al. 2019a] | Statistics under sequences of instruments | Πt is the process tensor; the static QFS state is not a multi-time construction |
+| ETH approach [Fröhlich 2021]; indivisible stochastic processes [Barandes 2023, 2025] | Potentialities versus actualities; division events | No new dynamics; settling is graded and relative to access |
+| Potentiality realism [Del Santo & Gisin 2023] | An open future and a possibly open past | The openness of the past is framed as reopening capability |
+| Sheaf contextuality; extended Wigner's friend [Abramsky & Brandenburger 2011; Brukner 2018; Bong et al. 2020; Vilasini & Woods 2026] | Dependence on context; outcomes that need not be absolute | The gluing question (10.1) and the reader-memory example (7.7) |
+
+# 12. Claim status
+
+| **Claim** | **Status** |
+| --- | --- |
+| Pure-state duality (Prop. 1) | Standard identity; proof included; checked on random pure states |
+| Closed-form defect, exact integer threshold (Prop. 2, Cor. 3) | Derived for the pure controlled-rotation model; checked against brute force |
+| Readout residual (11) and the null-result counterexample | Derived and checked in the model; monotonicity in general is false |
+| Replacement channel, reader memory, classical parity | Explicit examples with checks |
+| Verifying and reopening as distinct tasks | Conceptual distinction with a monotonicity argument; no optimized measures yet |
+| Verifier independence, future control | Proposed protocols |
+| Gluing, reopening cost, composition, real and mixed environments | Open questions |
+| Internal environments and embedded agents | Adopted premises and conceptual distinctions; no new dynamical law |
+| Internal implementation of prediction and feedback | Open construction with record, controller, resource, and equivalent-description checks |
+
+No dynamics are added, and the Born rule is unchanged. Which token is actual is an input taken from interpretation. Revision 7 additionally adopts the one-system environment and embedded-agent premises. The controller, policy, resource account, and agreement across equivalent descriptions are construction obligations. No new numerical result, collapse mechanism, or geometry is established by this integration.
+
+# 13. Conclusion
+
+Within the operational regime, start with actual records produced by interactions among parts of one system. State how they were produced and read, and use them to condition predictions about interventions. The screening defect then asks one precise question about a record-forming process: how much input–output dependence survives conditioning on a given fragment. The readability test asks whether the fragment can actually report the outcome, and the memory condition asks whether the reading will stay put. In the controlled-rotation model, all three questions have exact answers.
+
+The most useful result from six revisions is a distinction the original intuition was reaching for without stating: verifying and reopening are different tasks. More control never makes an agent a worse verifier. It does make every record more provisional for everyone else. The fiction said that too much control destroys the instrument. The corrected version is narrower and more interesting: control leaves evidence intact, and removes everyone else's guarantee that the evidence will stay put.
+
+The same requirement applies to the agent making the prediction. Its evidence, model, and intervention belong to the physical account. The system contains parts that model and test other parts, and sometimes themselves; those activities can alter its subsequent conditions without placing a predictor beyond the whole. A first-actualization theory must explain its boundary from within this account, while the present record diagnostics retain their declared operational scope.
+
+# References
+
+Aaronson, S., Atia, Y., & Susskind, L. (2020). On the hardness of detecting macroscopic superpositions. arXiv:2009.07450.
+
+Abramsky, S., & Brandenburger, A. (2011). The sheaf-theoretic structure of non-locality and contextuality. *New Journal of Physics* 13, 113036.
+
+Barandes, J. A. (2023). The stochastic-quantum correspondence. arXiv:2302.10778; *Philosophy of Physics* (2025).
+
+Barandes, J. A. (2025). Quantum systems as indivisible stochastic processes. arXiv:2507.21192.
+
+Bong, K.-W., et al. (2020). A strong no-go theorem on the Wigner's friend paradox. *Nature Physics* 16, 1199–1205.
+
+Brukner, Č. (2018). A no-go theorem for observer-independent facts. *Entropy* 20, 350.
+
+Chiribella, G., D'Ariano, G. M., & Perinotti, P. (2009). Theoretical framework for quantum networks. *Physical Review A* 80, 022339.
+
+Chisholm, D. A., Innocenti, L., & Palma, G. M. (2023). The meaning of redundancy and consensus in quantum objectivity. *Quantum* 7, 1074.
+
+Del Santo, F., & Gisin, N. (2023). The open past in an indeterministic physics. *Foundations of Physics* 53, 4.
+
+Elitzur, A. C., & Vaidman, L. (1993). Quantum mechanical interaction-free measurements. *Foundations of Physics* 23, 987–997.
+
+Englert, B.-G. (1996). Fringe visibility and which-way information: an inequality. *Physical Review Letters* 77, 2154–2157.
+
+Fawzi, O., & Renner, R. (2015). Quantum conditional mutual information and approximate Markov chains. *Communications in Mathematical Physics* 340, 575–611.
+
+Feller, A., Roussel, B., Frérot, I., & Degiovanni, P. (2021). Comment on "Strong quantum Darwinism and strong independence are equivalent to spectrum broadcast structure." arXiv:2101.09186.
+
+Fröhlich, J. (2021). The time-evolution of states in quantum mechanics according to the ETH-approach. arXiv:2101.01044.
+
+Fuchs, C. A., & Schack, R. (2013). Quantum-Bayesian coherence. *Reviews of Modern Physics* 85, 1693–1715.
+
+Griffiths, R. B. (1984). Consistent histories and the interpretation of quantum mechanics. *Journal of Statistical Physics* 36, 219–272.
+
+Harrigan, N., & Spekkens, R. W. (2010). Einstein, incompleteness, and the epistemic view of quantum states. *Foundations of Physics* 40, 125–157.
+
+Hartle, J. B. (2016). Decoherent histories quantum mechanics starting with records of what happens. arXiv:1608.04145.
+
+Jarrett, J. P. (1984). On the physical significance of the locality conditions in the Bell arguments. *Noûs* 18, 569–589.
+
+Kuang, J., Nagasawa, T., Torii, K., & Buscemi, F. (2026). Quantifying measurement objectivity: a retrodictive approach. arXiv:2608.17410.
+
+Le, T. P., & Olaya-Castro, A. (2019). Strong quantum Darwinism and strong independence are equivalent to spectrum broadcast structure. *Physical Review Letters* 122, 010403.
+
+Pollock, F. A., Rodríguez-Rosario, C., Frauenheim, T., Paternostro, M., & Modi, K. (2018). Non-Markovian quantum processes: complete framework and efficient characterization. *Physical Review A* 97, 012127.
+
+Pusey, M. F., Barrett, J., & Rudolph, T. (2012). On the reality of the quantum state. *Nature Physics* 8, 475–478.
+
+Riedel, C. J., Zurek, W. H., & Zwolak, M. (2016). Objective past of a quantum universe: redundant records of consistent histories. *Physical Review A* 93, 032126.
+
+Rovelli, C. (1996). Relational quantum mechanics. *International Journal of Theoretical Physics* 35, 1637–1678.
+
+Taranto, P., Pollock, F. A., Milz, S., Tomamichel, M., & Modi, K. (2019a). Quantum Markov order. *Physical Review Letters* 122, 140401.
+
+Taranto, P., Milz, S., Pollock, F. A., & Modi, K. (2019b). Structure of quantum stochastic processes with finite Markov order. *Physical Review A* 99, 042108.
+
+Vilasini, V., & Woods, M. P. (2026). General quantum circuit framework for extended Wigner's friend scenarios. *Physical Review X* 16, 031062.
+
+Werner, R. F. (1989). Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model. *Physical Review A* 40, 4277–4281.
+
+Wood, C. J., & Spekkens, R. W. (2015). The lesson of causal discovery algorithms for quantum correlations. *New Journal of Physics* 17, 033002.
+
+Zeng, W. J., Labib, F., & Russo, V. (2025). Towards violations of Local Friendliness with quantum computers. *Quantum* 9, 1851.
+
+Zurek, W. H. (2009). Quantum Darwinism. *Nature Physics* 5, 181–188.
+
+Zwolak, M., & Zurek, W. H. (2013). Complementarity of quantum discord and classically accessible information. *Scientific Reports* 3, 1729.
+
+# Conceptual background
+
+These unpublished project notes are where the questions about access, independent evidence, and future control came from. They motivated the physics; they are not evidence for it.
+
+[Predictive Sovereignty (2026)](https://docs.google.com/document/d/10d8vaczD1htsfqRsiDcBiZmmqFCFLIJPiC94ii4MpkI/edit?usp=drivesdk)
+
+[The Outside (2026)](https://docs.google.com/document/d/1lq1eVqM7bwpDLN8WV9YykZ2BxNmc5f7ERbLrM4kscXg/edit?usp=drivesdk)
+
+[Independent Exploration — The Division of Labor (2026)](https://docs.google.com/document/d/1AFBsO3ne9SZviI9-BZZrRSyrTbNoDaN9ynowmUGG2IM/edit?usp=drivesdk)
+
+[Conceptual Primer — Mutual Futurity and the Prediction Structure (2026)](https://docs.google.com/document/d/1ckziWdUZRxPuIHvgYIVgwkAfLq4cscT73Ewmw0jTU6U/edit?usp=drivesdk)
+
+[The Interval (2026)](https://docs.google.com/document/d/1RoUy4Q9NdEvLeJUT9wPq1keOXytfYSD-wjwPBT6g46k/edit?usp=drivesdk)
+
+# Appendix: Reproducibility
+
+Revision 7 retains the numerical model, numbered equations, figures, and saved-check claims from revision 6. The companion archive remains pfqm_simulations_v6.zip. Its calculations were not rerun for this conceptual integration. The added premises and construction obligations are also recorded in foundations/SPECIFICATION.md, foundations/INTERNAL_ENVIRONMENT.md, and PF-029–PF-034 in foundations/CLAIMS.md.
+
+The archive contains the following files. model.py builds the states and computes entropies and conditional mutual information. formulas.py implements the closed forms (5), (6), (9) and (11). tokencheck_lib.py computes readout residuals directly from state vectors. checks.py runs the audits and writes checks.json. run.py writes results.json, and figs.py writes Figures 1–6 and figs_values.json.
+
+checks.py tests the closed forms on 30 random heterogeneous environments, with a largest error of 2×10−15 bits. It tests duality on 20 random pure states and the integer threshold against brute force for N = 1–21. It also verifies the replacement channel (δ = 0 and I(Q : F) = 0), the reader-memory witness (0 on the reduced state, 1 on the global state), the parity control (0, 0, 1 bit), the counterexample (1.6454 → 1.7241 bits), and the endpoint cases.
+
+Parameters: Figures 1 and 5 use N = 10, Figure 2 uses N = 6, and Figure 3 uses N = 8. Figure 4 uses N = 1–60 with 240 couplings; Figure 6 uses N = 1–20 with 241 couplings. The seed is 20260916 for the checks and 7 for the heterogeneous profile. Run with python3 checks.py && python3 run.py && python3 figs.py; the only dependencies are numpy, scipy and matplotlib.
+
+Prediction-First Quantum Mechanics  ·  
+
+## Comments
+
+[^c0] Codex: Revision 7 integrates Andrew’s direction that the system be its own environment and that agents belong within the model. Sections 3.4–3.5 state the premise and its scope.
+[^c1] Codex: Revision 7 extends the existing reader-memory discussion to embedded agents and the physical implementation required for a complete reversal claim. The original calculation is retained.
+[^c2] Codex: New construction question for revision 7. These tests remain open; no new numerical result is asserted.

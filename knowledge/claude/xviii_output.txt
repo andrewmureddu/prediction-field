@@ -1,0 +1,150 @@
+# Part XVIII output. Everything printed by xviii.py (K, F, DP), indep_xviii.py and xviii_diag.py.
+# Predictions: claude/predictions_xviii.md, SHA-256 f3fb490abff12df8d5725b9d75c351b6f140232dfafa75c212eb7e3fdeefaa75, frozen 2026-11-21 08:47:22 UTC.
+
+######## python3 xviii.py K   (about 4 s)
+
+======================================================================================
+K0. Reproduction of Part XIV E1 (EXP) and world B with back-action switched off
+======================================================================================
+  a=0.0 n=2: R_soc=0.500000 (0.5)  R_nash=1.000000 (1.0)  Theta=2.000000
+  a=0.0 n=3: R_soc=0.500000 (0.5)  R_nash=1.500000 (1.5)  Theta=3.000000
+  a=0.9 n=2: R_soc=0.500000 (0.5)  R_nash=1.000000 (1.0)  Theta=2.000000
+  a=0.9 n=3: R_soc=0.500000 (0.5)  R_nash=1.500000 (1.5)  Theta=3.000000
+  worst Theta relative error 1.62e-08   K0 Theta PASS
+  max |hB - hA| with f = 1: 0.00e+00   K0 B=A PASS
+
+======================================================================================
+K1. Floors in crowds: phi_c(n) = K/(1+K), K = (k/n) e^{-(1+n/k)}
+======================================================================================
+  EXP n=1: phi_c=0.1192029 (registered 0.119203)  max eps at phi_c=1.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  EXP n=2: phi_c=0.0242889 (registered 0.024289)  max eps at phi_c=2.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  EXP n=3: phi_c=0.0060682 (registered 0.006068)  max eps at phi_c=3.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  EXP n=5: phi_c=0.0004955 (registered 0.0004955)  max eps at phi_c=5.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  GAU n=1: phi_c=0.3085615 (registered 0.308562)  max eps at phi_c=1.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  GAU n=2: phi_c=0.1192029 (registered 0.119203)  max eps at phi_c=2.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  GAU n=3: phi_c=0.0518841 (registered 0.051884)  max eps at phi_c=3.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  GAU n=5: phi_c=0.0119348 (registered 0.011935)  max eps at phi_c=5.0000000000  Kalman sign test (a=0: 0.97,1.03; a=0.9: 0.97,1.03) [True, True, True, True]
+  K1(i) PASS   K1(ii) PASS
+
+======================================================================================
+K2. Crowd-steepness duality: phi_c(n; k) = phi_c(1; k/n), g = exp(-R^k), numeric root in phi
+======================================================================================
+  k=1 n=1: phi_c(n;k)=1.192029220221e-01  phi_c(1;k/n)=1.192029220221e-01  rel diff 0.0e+00
+  k=1 n=2: phi_c(n;k)=2.428889767926e-02  phi_c(1;k/n)=2.428889767926e-02  rel diff 0.0e+00
+  k=1 n=4: phi_c(n;k)=1.681654025847e-03  phi_c(1;k/n)=1.681654025847e-03  rel diff 0.0e+00
+  k=2 n=1: phi_c(n;k)=3.085615459638e-01  phi_c(1;k/n)=3.085615459638e-01  rel diff 0.0e+00
+  k=2 n=2: phi_c(n;k)=1.192029220221e-01  phi_c(1;k/n)=1.192029220221e-01  rel diff 0.0e+00
+  k=2 n=4: phi_c(n;k)=2.428889767926e-02  phi_c(1;k/n)=2.428889767926e-02  rel diff 0.0e+00
+  k=4 n=1: phi_c(n;k)=5.340209417267e-01  phi_c(1;k/n)=5.340209417267e-01  rel diff 0.0e+00
+  k=4 n=2: phi_c(n;k)=3.085615459638e-01  phi_c(1;k/n)=3.085615459638e-01  rel diff 0.0e+00
+  k=4 n=4: phi_c(n;k)=1.192029220221e-01  phi_c(1;k/n)=1.192029220221e-01  rel diff 0.0e+00
+  k=8 n=1: phi_c(n;k)=7.220075300946e-01  phi_c(1;k/n)=7.220075300946e-01  rel diff 0.0e+00
+  k=8 n=2: phi_c(n;k)=5.340209417267e-01  phi_c(1;k/n)=5.340209417267e-01  rel diff 0.0e+00
+  k=8 n=4: phi_c(n;k)=3.085615459638e-01  phi_c(1;k/n)=3.085615459638e-01  rel diff 0.0e+00
+  K2 worst relative difference 0.0e+00   PASS
+
+######## python3 xviii.py F   (about 6 s)
+
+======================================================================================
+F1. Single watcher, world B vs world A (EXP)
+======================================================================================
+  A: R* = 0.500000 (0.5)   B: R* = 0.776621, u* = 0.382402   band [0.74, 0.82]: HOLDS
+
+======================================================================================
+F2-F4. The commons in world B (EXP); world A alongside
+======================================================================================
+  n=1: A R_soc=0.50000 R_nash=0.50000 Theta_A=1.0000 | B R_soc=0.77662 R_nash=0.77662 Theta_B=1.0000
+  n=2: A R_soc=0.50000 R_nash=1.00000 Theta_A=2.0000 | B R_soc=0.87551 R_nash=1.33817 Theta_B=1.5285
+  n=3: A R_soc=0.50000 R_nash=1.50000 Theta_A=3.0000 | B R_soc=0.94127 R_nash=1.82351 Theta_B=1.9373
+  n=5: A R_soc=0.50000 R_nash=2.50000 Theta_A=5.0000 | B R_soc=1.03234 R_nash=2.72617 Theta_B=2.6408
+  F2: Theta_B = 1.5285, 1.9373, 2.6408 (below n: [True, True, True])  -> HOLDS
+  F3: Theta_B(2) in [1.35,1.75]: True;  Theta_B(3) in [2.00,2.45]: False  -> SNAPS
+  F4: R_soc,B(3)/R_soc,B(1) = 1.2120  -> HOLDS
+
+======================================================================================
+F5. Exchange ratio kappa = b/alpha in world B at R = R*_B, own share 0.25 vs 1.0
+======================================================================================
+  B: share 0.25: kappa=0.60403 (alpha=0.73957, b=0.44672);  share 1.0: kappa=1.00000 (alpha=0.62481, b=0.62481)
+  A at the same R (separable control): kappa = 1.553242 and 1.553242; eps(R) = 1.553242
+  relative difference 65.6%  -> F5 HOLDS
+
+######## python3 xviii.py DP  (3 min 25 s)
+
+======================================================================================
+K3. Lag with impatience, one watcher: eps(m*) = 1 + rho T  (T = 1, grid step 0.01 in m)
+======================================================================================
+  EXP rhoT=0.5: m_ss=0.7545  predicted 0.7500  |diff|=0.0045 (<= 0.020?)  monotone=True  VI iterations=6889
+  EXP rhoT=2.0: m_ss=1.5049  predicted 1.5000  |diff|=0.0049 (<= 0.020?)  monotone=True  VI iterations=1612
+  GAU rhoT=0.5: m_ss=0.8656  predicted 0.8660  |diff|=0.0005 (<= 0.020?)  monotone=True  VI iterations=7246
+  GAU rhoT=2.0: m_ss=1.2254  predicted 1.2247  |diff|=0.0007 (<= 0.020?)  monotone=True  VI iterations=1749
+  K3 PASS
+
+======================================================================================
+K4. Lag with impatience, two watchers (open-loop Nash): eps(m) = n(1 + rho T); EXP, rho T = 0.5 -> m = 1.5
+======================================================================================
+  bracket: BR(0.5)-0.5 = +0.2548, BR(1.0)-1.0 = -0.2451
+  symmetric steady state: r_i = 0.7525, m = 1.5049  predicted 1.5000  |diff| = 0.0049  K4 PASS
+
+
+######## python3 indep_xviii.py   (about 75 s; independent route, imports nothing from xviii.py)
+================================================================================
+Floors: phi_c(n) by bisection on phi, max of eps over an R scan (EXP and GAU)
+================================================================================
+  EXP n=1: phi_c = 0.1192029
+  EXP n=2: phi_c = 0.0242889
+  EXP n=3: phi_c = 0.0060682
+  EXP n=5: phi_c = 0.0004955
+  GAU n=1: phi_c = 0.3085615
+  GAU n=2: phi_c = 0.1192029
+  GAU n=3: phi_c = 0.0518841
+  GAU n=5: phi_c = 0.0119348
+
+================================================================================
+World A and B (EXP): Riccati bisection, golden section, damped best-response Nash
+================================================================================
+  single watcher: A R* = 0.500000   B R* = 0.776621, u* = 0.382402
+  n=1: A R_soc = 0.50000   B R_soc = 0.77662
+  n=2: A R_soc=0.50000 R_nash=1.00000 Theta_A=2.0000 | B R_soc=0.87551 R_nash=1.33817 Theta_B=1.5285
+  n=3: A R_soc=0.50000 R_nash=1.50000 Theta_A=3.0000 | B R_soc=0.94127 R_nash=1.82351 Theta_B=1.9373
+  n=5: A R_soc=0.50000 R_nash=2.50000 Theta_A=5.0000 | B R_soc=1.03234 R_nash=2.72617 Theta_B=2.6408
+  R_soc,B(3)/R_soc,B(1) = 1.2120
+  kappa_B at share 0.25: 0.60403   (alpha 0.73957, b 0.44672)
+  kappa_B at share 1.0: 1.00000   (alpha 0.62481, b 0.62481)
+
+================================================================================
+Lag with impatience, one watcher, EXP, rho T = 2 (predicted m* = 1.5): different grid and step
+================================================================================
+  policy fixed point r*(m) = m near m = 1.5000..1.5050  (grid step 0.0050)
+
+######## python3 xviii_diag.py   (about 12 s; NOT registered, written after scoring)
+
+======================================================================================
+D1. Is world B's commons scale-free? f = exp(-2 beta R)
+======================================================================================
+  beta = 0.25: R*_B = 2.5211 (A: 2.0000), Theta_B(2) = 1.6919, Theta_B(3) = 2.2605
+  beta = 1.00: R*_B = 0.7766 (A: 0.5000), Theta_B(2) = 1.5285, Theta_B(3) = 1.9373
+  beta = 4.00: R*_B = 0.2479 (A: 0.1250), Theta_B(2) = 1.3951, Theta_B(3) = 1.6867
+
+======================================================================================
+D2. Theta_B(n) for larger crowds (EXP, beta = 1), against sqrt(n) and n
+======================================================================================
+  n =  2: Theta_B = 1.5285   sqrt(n) = 1.4142   n = 2   R_soc = 0.8755
+  n =  3: Theta_B = 1.9373   sqrt(n) = 1.7321   n = 3   R_soc = 0.9413
+  n =  5: Theta_B = 2.6408   sqrt(n) = 2.2361   n = 5   R_soc = 1.0323
+  n =  8: Theta_B = 3.6420   sqrt(n) = 2.8284   n = 8   R_soc = 1.1241
+  n = 12: Theta_B = 4.9793   sqrt(n) = 3.4641   n = 12   R_soc = 1.2091
+
+======================================================================================
+D3. Where the harm goes in world B: harm elasticity split into innovation and persistence parts
+======================================================================================
+  own share 0.25: b = +0.44672 = innovation +1.14873 + persistence -0.70201  (persistence offsets 61.1% of the innovation harm)
+  own share 0.50: b = +0.54722 = innovation +1.05248 + persistence -0.50526  (persistence offsets 48.0% of the innovation harm)
+  own share 1.00: b = +0.62481 = innovation +0.97048 + persistence -0.34567  (persistence offsets 35.6% of the innovation harm)
+
+======================================================================================
+D4. Floors in the world: steepness k needed for a restraint point with a 38% floor, g = exp(-R^k)
+======================================================================================
+  n =   1: restraint point needs k > 2.49
+  n =   2: restraint point needs k > 4.98
+  n =  10: restraint point needs k > 24.90
+  n = 100: restraint point needs k > 248.96

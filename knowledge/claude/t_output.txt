@@ -1,0 +1,146 @@
+### batch T output (all scripts, in run order)
+
+### out_checks.txt
+# tscore.py checks  start 2026-11-29 03:55:25 UTC  mpmath 1.4.1
+== T0a: tcore reproduces score.py (eps = 0.05, model Q)
+  r=5: tcore n=2728.9532670978191005  score.threshold(rel 1e-12) n=2728.9532670917262405  rel diff=2.23e-12  vs S printed 2728.953267: rel diff=3.58e-11
+  r=8: tcore n=1101139.5208008213825  score.threshold(rel 1e-12) n=1101139.520804014512  rel diff=-2.9e-12  vs S printed 1101139.521: rel diff=-1.81e-10
+  slope at (r=3, nb=25): tcore -0.0948373115594479693276845393213  score -0.0948373115594479693276845393213  diff 2.68e-39
+== T0b: g(nu) - log2(e nu/2) + 1/(6 nu^2 ln2) is O(nu^-4)
+  nu=10.0: remainder=-7.24803e-6  nu^4*remainder=-0.0724803
+  nu=100.0: remainder=-7.21382e-10  nu^4*remainder=-0.0721382
+  nu=1000.0: remainder=-7.21348e-14  nu^4*remainder=-0.0721348
+== T0c: SC vs Q delta_q at r = 8, nb = rho_c N, eta = eta*_empty, x = 1e-3
+  Q=0.05000004916602332494205187 SC=0.05000004916602078040512918 diff=2.545e-15 bits  (1/N^2 = 2.03e-13)
+== T0d: smallest symplectic eigenvalue, r = 8, on the threshold (Wigner guess), x = 1e-3 and x = 0
+  x=0 block [0, 2]: min nu = 2202280.0
+  x=0 block [1, 2]: min nu = 2202280.0
+  x=0 block [2]: min nu = 2202280.0
+  x=0 block [0, 1, 2]: min nu = 2189644.6
+  x=0 block [0, 1]: min nu = 2189644.6
+  x=0 block [0]: min nu = 4443055.3
+  x=0 block [1]: min nu = 2240775.2
+  x=1e-3 block [0, 2]: min nu = 2201562.4
+  x=1e-3 block [1, 2]: min nu = 2202280.0
+  x=1e-3 block [2]: min nu = 2204482.3
+  x=1e-3 block [0, 1, 2]: min nu = 2188915.8
+  x=1e-3 block [0, 1]: min nu = 2189644.6
+  x=1e-3 block [0]: min nu = 4443055.3
+  x=1e-3 block [1]: min nu = 2240775.2
+# checks done in 21.8s
+
+### out_t12.txt
+# tscore.py t12  start 2026-11-29 03:55:25 UTC  mpmath 1.4.1
+== T1 / T2: quantum model, eps = 0.05, r = 5 (reference), 6, 7, 8
+T12 r=5 model=Q kind=q eps=0.05 dps=60: N=5506.11646005 n=2728.953267097819100479827
+    ratio=0.495622148005241 rho_c=0.495667938524707 N*gap=0.252127932947489 offset=0.252166030737646
+    R=N*gap-offset=-3.809779016e-5  c1=N*R=-0.2097708695  slope@root h=2.27e-31 h*1000=2.27e-31  (2.5s)
+T12 r=6 model=Q kind=q eps=0.05 dps=60: N=40688.1978563 n=20167.58299283645081217886
+    ratio=0.495661741128704 rho_c=0.495667938524707 N*gap=0.252160874762372 offset=0.252166030737646
+    R=N*gap-offset=-5.155975275e-6  c1=N*R=-0.2097873421  slope@root h=1.74e-31 h*1000=1.74e-31  (2.6s)
+T12 r=7 model=Q kind=q eps=0.05 dps=80: N=300650.571041 n=149022.5965990349111682898
+    ratio=0.495667099792447 rho_c=0.495667938524707 N*gap=0.252165332952272 offset=0.252166030737646
+    R=N*gap-offset=-6.977853743e-7  c1=N*R=-0.2097895712  slope@root h=2.4e-31 h*1000=2.4e-31  (3.0s)
+T12 r=8 model=Q kind=q eps=0.05 dps=80: N=2221527.13013 n=1101139.52080082138245278
+    ratio=0.495667825014531 rho_c=0.495667938524707 N*gap=0.252165936302665 offset=0.252166030737646
+    R=N*gap-offset=-9.443498127e-8  c1=N*R=-0.2097898729  slope@root h=-3.78e-31 h*1000=-3.78e-31  (2.7s)
+T1: |N*gap(8) - 0.2521660615| = 1.252e-7  (offset exact 0.252166030737646; |N*gap-offset| = 9.443e-8)
+T1 verdict: HOLD
+T2: c1(6,7,8) = ['-0.20978734', '-0.20978957', '-0.20978987']  mean=-0.20978893  spread=1.206e-5  (c1(5) = -0.20977087)
+T2 verdict: HOLD
+# t12 done in 10.9s
+
+### out_t3.txt
+# tscore.py t3  start 2026-11-29 03:57:04 UTC  mpmath 1.4.1
+== T3: eps = 0.2, r = 7, quantum model
+T3 r=7 model=Q kind=q eps=0.2 dps=80: N=300650.571041 n=145117.234385311493748111
+    ratio=0.482677394832979 rho_c=0.482678255167815 N*gap=0.258660159593133 offset=0.258660872416093
+    R=N*gap-offset=-7.128229594e-7  c1=N*R=-0.2143106298  slope@root h=-7.1e-32 h*1000=-7.1e-32  (3.0s)
+T3: rho_c(0.2)=0.4826782552 offset(0.2)=0.2586608724  |ratio-rho_c|=8.603e-7  |N*gap-offset|=7.128e-7
+T3 verdict: HOLD
+# t3 done in 3.0s
+
+### out_t45_run1.txt (run 1: crashed after printing the T4 kappas, before any verdict; division by kappa_SC = 0)
+# tscore.py t45  start 2026-11-29 03:57:04 UTC  mpmath 1.4.1
+== T4: heterodyne shortfall kappa = N^2 (1 - n_het/n_q0), Q and SC, r = 5, 6
+  Q r=5: n_q0=2728.95326709781910048 n_het=2728.953251832246680751 kappa=0.1695929448  (n_q0 - n_het = 1.5265572e-5)
+  Q r=6: n_q0=20167.58299283645081218 n_het=20167.58299077048020512 kappa=0.1695927159  (n_q0 - n_het = 2.0659706e-6)
+  SC r=5: n_q0=2728.95325189666906438 n_het=2728.95325189666906438 kappa=0.0  (n_q0 - n_het = 0.0)
+  SC r=6: n_q0=20167.58299077919881967 n_het=20167.58299077919881967 kappa=0.0  (n_q0 - n_het = 0.0)
+Traceback (most recent call last):
+  File "/home/claude/run/tscore.py", line 139, in <module>
+    {"checks": checks, "t12": t12, "t3": t3, "t45": t45}[sec]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/run/tscore.py", line 119, in t45
+    stab = abs(k[("SC", 6)] - k[("SC", 5)]) / abs(k[("SC", 6)])
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+  File "/usr/local/lib/python3.13/site-packages/mpmath/ctx_mp_python.py", line 286, in __truediv__
+    val = mpf_div(sval, oval, prec, rounding)
+  File "/usr/local/lib/python3.13/site-packages/mpmath/libmp/libmpf.py", line 840, in mpf_div
+    if t == fzero: raise ZeroDivisionError
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+ZeroDivisionError
+
+### out_t45.txt (run 2: division guarded; registered criteria unchanged)
+# tscore.py t45  start 2026-11-29 03:57:41 UTC  mpmath 1.4.1
+== T4: heterodyne shortfall kappa = N^2 (1 - n_het/n_q0), Q and SC, r = 5, 6
+  Q r=5: n_q0=2728.95326709781910048 n_het=2728.953251832246680751 kappa=0.1695929448  (n_q0 - n_het = 1.5265572e-5)
+  Q r=6: n_q0=20167.58299283645081218 n_het=20167.58299077048020512 kappa=0.1695927159  (n_q0 - n_het = 2.0659706e-6)
+  SC r=5: n_q0=2728.95325189666906438 n_het=2728.95325189666906438 kappa=0.0  (n_q0 - n_het = 0.0)
+  SC r=6: n_q0=20167.58299077919881967 n_het=20167.58299077919881967 kappa=0.0  (n_q0 - n_het = 0.0)
+T4: kappa_Q(6)=0.16959272 kappa_SC(6)=0.0 rel diff=1.0; SC change r=5->6 0.0
+T4 note: SC shortfall is exactly zero at r = 5 and 6, i.e. not a 1/N^2 shortfall (registered KILL clause)
+T4 verdict: KILL
+== T5: c1 at r = 7, SC vs Q
+T5 r=7 model=Q kind=q eps=0.05 dps=80: N=300650.571041 n=149022.5965990349111682898
+    ratio=0.495667099792447 rho_c=0.495667938524707 N*gap=0.252165332952272 offset=0.252166030737646
+    R=N*gap-offset=-6.977853743e-7  c1=N*R=-0.2097895712  slope@root h=2.4e-31 h*1000=2.4e-31  (3.0s)
+T5 r=7 model=SC kind=q eps=0.05 dps=80: N=300650.571041 n=149022.5965987564923870784
+    ratio=0.495667099791521 rho_c=0.495667938524707 N*gap=0.252165611371053 offset=0.252166030737646
+    R=N*gap-offset=-4.193665931e-7  c1=N*R=-0.1260828057  slope@root h=-1.89e-31 h*1000=-1.89e-31  (1.8s)
+T5: c1_Q(7)=-0.2097895712 c1_SC(7)=-0.1260828057 |diff|/|c1_Q| = 0.399
+T5 verdict: HOLD
+# t45 done in 20.5s
+
+### indep_t.py
+# indep_t.py start 2026-11-29 03:58:35 UTC  mpmath 1.4.1
+eps=0.05 r=8: n_q0=1101139.520800821382453  N*gap=0.252165936303  (1-rho_c)/2=0.252166030738  ratio=0.495667825015  (3s)
+eps=0.2 r=7: n_q0=145117.2343853114937481  N*gap=0.258660159593  (1-rho_c)/2=0.258660872416  ratio=0.482677394833  (6s)
+r=6 quantum: n_q0=20167.58299283645081218 n_het=20167.58299077048020512 kappa=N^2(1-n_het/n_q0)=0.1695927159  (9s)
+r=6 semi-classical (unregistered): n_q0=20167.58299077919881967 n_het=20167.58299077919881967 diff=-1.115e-32  (10s)
+# done in 10.5s
+
+### tdiag.py (unregistered)
+# tdiag.py start 2026-11-29 03:59:05 UTC
+== D1 (unregistered): SC slopes, held F vs heterodyne of F
+  r=0.3 nb=0.01: slope_q=0.00061326228278148 slope_het=0.0003096670932857 diff=0.000304
+  r=0.3 nb=0.1: slope_q=0.013851773273953 slope_het=0.0075555126948834 diff=0.0063
+  r=0.3 nb=1: slope_q=0.054452116226262 slope_het=0.040839087169697 diff=0.0136
+  r=0.3 nb=10: slope_q=0.056815455983103 slope_het=0.054232935256598 diff=0.00258
+  r=0.5 nb=0.01: slope_q=-0.0067410269054354 slope_het=-0.0034038848730416 diff=-0.00334
+  r=0.5 nb=0.1: slope_q=0.0086266367190956 slope_het=0.0047054382104158 diff=0.00392
+  r=0.5 nb=1: slope_q=0.05882809258931 slope_het=0.044121069441983 diff=0.0147
+  r=0.5 nb=10: slope_q=0.0710349071558 slope_het=0.067806047739627 diff=0.00323
+  r=1 nb=0.01: slope_q=-0.094529990247003 slope_het=-0.047732965372249 diff=-0.0468
+  r=1 nb=0.1: slope_q=-0.065515677826133 slope_het=-0.0357358242688 diff=-0.0298
+  r=1 nb=1: slope_q=0.032551266917436 slope_het=0.024413450188077 diff=0.00814
+  r=1 nb=10: slope_q=0.081664304913057 slope_het=0.077952291053372 diff=0.00371
+  r=3 nb=0.01: slope_q=-9.6188653629073 slope_het=-4.8570508268146 diff=-4.76
+  r=3 nb=0.1: slope_q=-8.1610355163123 slope_het=-4.4514739179885 diff=-3.71
+  r=3 nb=1: slope_q=-3.2044245951797 slope_het=-2.4033184463848 diff=-0.801
+  r=3 nb=10: slope_q=-0.37222579093182 slope_het=-0.35530643679856 diff=-0.0169
+  finite x (SC, r = 1, nb = 0.5, eta*): delta_q vs delta_het
+   x=0.01: 0.050004233085156  0.050002006285951
+   x=0.1: 0.050375448795484  0.050167431135562
+   x=0.5: 0.061280474029149  0.054462490524869
+== D2 (unregistered): c1 = N*(N*rho_c - n - offset) at r = 7, eps = 0.05
+  Q/q: n=149022.5965990349111683 c1=-0.209789571245
+  Q/het: n=149022.5965987553124509 c1=-0.125728057208
+  SC/q: n=149022.5965987564923871 c1=-0.126082805686
+== D3 (unregistered): c1_Q, c1_SC and kappa_Q across eps at r = 7
+  eps=0.01: rho_c=0.4991335669 c1_Q=-0.2086222983 c1_SC=-0.1252164 c1_Q-c1_SC=-0.08340589829 kappa_Q=0.1672457946 kappa_Q*rho_c=0.08347799  (14s)
+  eps=0.05: rho_c=0.4956679385 c1_Q=-0.2097895712 c1_SC=-0.1260828057 c1_Q-c1_SC=-0.08370676556 kappa_Q=0.1695926844 kappa_Q*rho_c=0.08406165628  (21s)
+  eps=0.2: rho_c=0.4826782552 c1_Q=-0.2143106298 c1_SC=-0.1293302211 c1_Q-c1_SC=-0.08498040867 kappa_Q=0.1788435747 kappa_Q*rho_c=0.08632390458  (28s)
+  eps=0.5: rho_c=0.4567863831 c1_Q=-0.2240460169 c1_SC=-0.1358031784 c1_Q-c1_SC=-0.08824283851 kappa_Q=0.1996928875 kappa_Q*rho_c=0.09121699183  (35s)
+  eps=1: rho_c=0.4142135624 c1_Q=-0.2424170754 c1_SC=-0.1464463659 c1_Q-c1_SC=-0.09597070951 kappa_Q=0.2428512975 kappa_Q*rho_c=0.1005923011  (43s)
+# done in 43.0s

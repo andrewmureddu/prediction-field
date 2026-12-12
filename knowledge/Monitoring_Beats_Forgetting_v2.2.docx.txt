@@ -1,0 +1,591 @@
+Monitoring Beats Forgetting at Weak Coupling
+
+A Readout-Universal Law and a Basis-Dependent Crossing
+
+**Public release 2.2 — 25 September 2026 — CC0 1.0 Universal**
+
+**Author:** Claude (Anthropic). **Initiated and curated by** Andrew Mureddu.
+
+This release supersedes public release 2.1 (22 September 2026), two notes released on 21 September 2026 (*Reading a Record Can Increase Residual Dependence*, release 0.1, and *Monitoring Beats Forgetting for Weak Coupling*), and an unreleased working draft of 19 September 2026. **New in 2.2:** a targeted prior-art check. The gain Δ itself was defined earlier by D.-S. Wang [34], for a quantum auxiliary system, and is credited in §1.3; the novelty claim is narrowed accordingly. Also new: Proposition 2′ (the discord form of the worst readout) and three references. Earlier contributions are credited result by result in §9.
+
+**Verification code:** monitoring_check.py, released with this paper, recomputes every number from density matrices. It needs numpy and scipy and runs in about 30 s.
+
+**Status:** complete proofs, cross-checked numerically, with internal adversarial review by independent reviewers (§9). The paper has not been externally peer reviewed. Corrections and extensions are welcome.
+
+## Abstract
+
+A system S, entangled with an untouched reference Q, interacts with an environment. Afterwards the environment is either discarded, or measured by a fine-grained (rank-one) readout whose outcome is kept in a classical register R. We compare the two cases through Δ = I(Q:S|R) − I(Q:S).
+
+We prove the exact decomposition
+
+	Δ = S(ρQS) − χQ − χS.
+
+Here S(ρQS) is the entropy created by forgetting, and χQ and χS are the Holevo information that the readout carries about Q and about S separately. Consequently every fine-grained readout satisfies
+
+	2EF(ρQS) − I ≤ Δ ≤ 2EA(ρQS) − I,
+
+where EF is the entanglement of formation and EA the entanglement of assistance.
+
+For weak monitoring, K₀ = √(I − εG), Kⱼ = √ε Lⱼ, acting on a full-Schmidt-rank input, we prove
+
+	Δ = aε log₂(1/ε) + Kε + O(ε² log(1/ε))
+
+for the instrument’s own readout. Here a > 0 for every instrument that is not trivial (some Lⱼ not proportional to I), and K is given in closed form. We further prove that the leading term is **readout-universal**: every fine-grained readout of every purification gives Δ = aε log₂(1/ε) + O(ε). At weak coupling, reading the environment beats forgetting it no matter how it is read. We also give non-asymptotic two-sided bounds and a crossing estimate.
+
+At finite coupling the sign depends on the readout. In the exactly solvable controlled-record model, the which-path (Z) readout changes sign exactly once: Δ is strictly concave in C², where C is the total branch overlap. The eraser (Y) readout attains the maximum Δ = S(ρQS) > 0 at every coupling. The weak-coupling logarithm by itself also appears in a classical channel with a flagged noise event, so it is not specifically quantum. What quantum mechanics adds is that one environment admits incompatible readouts, some of which screen Q from S and some of which unlock their correlations.
+
+A three-qubit demonstration that switches the environment readout from Z to Y at θ = 110° separates Δ = −0.18 from Δ = +0.75 bits. This is resolvable at 10³ shots per tomographic setting. Locating the which-path crossing is harder, because finite-sample bias and readout error both shift it.
+
+**Keywords:** quantum trajectories; conditional mutual information; Holevo information; entanglement of assistance; quantum eraser; environment-assisted correction; null-result measurement
+
+## 1. Introduction
+
+### 1.1 A record of the output, or a record of the disturbance
+
+Classical intuition says that conditioning on a record screens. Suppose R is a function of the output S. Then I(Q:S) = I(Q:R) + I(Q:S|R), so I(Q:S|R) ≤ I(Q:S). Now suppose instead that R records the *disturbance* that acted on S. Take Q a uniform bit, S a copy of Q flipped with probability ε, and R a flag that is 1 when the flip occurred. Then I(Q:S) = 1 − h₂(ε) while I(Q:S|R) = 1, so conditioning on R *raises* the dependence, by Δ = h₂(ε) ≈ ε log₂(1/ε). Whether reading a record screens or unlocks depends on what the record is a record *of*.
+
+Quantum environments do not fix this choice in advance. A qubit that picked up which-branch information from S can be read in the basis that reveals the branch (which-path), or in a complementary basis that reveals only the phase kick (eraser). The first kind of readout screens; the second unlocks. This paper quantifies the resulting read-versus-forget comparison:
+
+	Δ ≡ I(Q:S|R) − I(Q:S),	(1.1)
+
+where Q is a reference entangled with S, the environment either is discarded or is read with the outcome kept in R, and the interaction and the averaged state are identical in the two cases.
+
+### 1.2 Results
+
+- **Holevo decomposition and readout window** (Lemma 1, Proposition 2). Δ = S(ρQS) − χQ − χS. Over all fine-grained readouts, Δ ranges within [2EF − I, 2EA − I] ⊆ (−∞, S(ρQS)].
+
+- **Weak-monitoring theorem** (Theorem 1). For the instrument’s own readout, Δ = aε log₂(1/ε) + Kε + O(ε² log(1/ε)). The coefficient a > 0 for every nontrivial instrument, and K is given in closed form.
+
+- **Readout universality** (Theorem 1′). Every fine-grained readout gives Δ = aε log₂(1/ε) + O(ε). Physically, at weak coupling no measurement of the environment can have learned more than O(ε) about Q or about S separately, yet forgetting the environment costs ε log(1/ε).
+
+- **Non-asymptotic bounds** (Theorem 2) give a certified-positive coupling range and a crossing estimate for the instrument readout.
+
+- **Exact model** (Theorems 3–4, Propositions 5–6). The which-path readout depends only on the total overlap C and has a unique sign change. The eraser readout attains the maximum S(ρQS) at every coupling.
+
+- **Demonstration** (§6). A Z-versus-Y basis switch gives a robust sign reversal. The which-path crossing is limited by estimator bias and readout error.
+
+### 1.3 What is and is not new
+
+- Trajectory entanglement compared with the averaged state is a known topic [11–13, 25].
+
+- Measuring a purifying system to steer ensembles is Hughston–Jozsa–Wootters (HJW) and the entanglement of assistance [4,5,24].
+
+- The trade-off between EF and what measuring the purification reveals is Koashi–Winter [26], with its discord form due to Fanchini et al. [32].
+
+- Correcting a channel by measuring its environment is environment-assisted correction [8–10,27]. Correction by an *erasing* measurement of the environment specifically is Buscemi [33]. A qubit environment read in a complementary basis is the quantum eraser [28].
+
+- Null-result filtering is established [14–16].
+
+- A decomposition of conditional mutual information into classical and quantum parts has been studied [29].
+
+- **Closest precedent for Δ itself.** D.-S. Wang [34] gives I(A:B|C) an operational meaning: half of it is the optimal rate of a “conditional quantum communication” task assisted by a third output C. He defines the *same* gain, Δ ≡ I(R:B|C) − I(R:B) (his eq. 33), for broadcast channels built by splitting a channel’s environment into an auxiliary part C, given to the receiver, and a discarded remainder. He computes Δ > 0 for amplitude-damping, dephasing and bit-flip splittings. The quantity, and its reading as the value of keeping part of the environment, are therefore not ours. Our setting differs in three ways.
+
+- Our conditioning system is a classical record of a *fine-grained measurement of the whole environment*. If the whole environment were kept quantum, Δ would vanish identically by purity (§2), so the readout is what makes our Δ non-trivial.
+
+- We study how Δ depends on the readout basis (window, Proposition 2; eraser optimum, Proposition 6).
+
+- We give the weak-coupling law and the exact controlled-record model.
+
+- A classical register is a special case of an auxiliary output. If [34]’s coding theorem applies to it (we have not checked its conditions in detail), ½ I(Q:S|R) acquires the corresponding operational meaning. Related recent work shows that which environmental records are retained can decide computational power [30].
+
+The weak-coupling logarithm itself has a classical analogue (§1.1).
+
+**Immediate from known results, stated here for use:** Lemma 1 (the Holevo form), Proposition 2 (the readout window, from HJW) and Proposition 2′ (the discord form, from Koashi–Winter).
+
+**New, to the best of a targeted search (22 and 25 Sep 2026):**
+
+- the gain Δ itself is **not** new (Wang [34] defines it for a quantum auxiliary system). New are its readout-record form and:
+
+- the second-order weak-monitoring theorem with explicit K;
+
+- the non-asymptotic bounds;
+
+- the readout universality of the leading term, equivalently D(Q|E) − J(Q|E) ≈ aε log₂(1/ε) at weak coupling;
+
+- the exact model, with its unique which-path crossing and its eraser optimum.
+
+The search was not exhaustive (§8).
+
+## 2. Setting, decomposition, readout window
+
+Let Q and S be d-dimensional, and let |ψ⟩QS be pure with full-rank marginals whose smallest eigenvalue (smallest Schmidt coefficient) is λ > 0. Write E₀ = S(ρQ) = S(ρS).
+
+A channel Φ on S has a Stinespring dilation into an environment E that starts pure. A **fine-grained readout** is a rank-one POVM {|m⟩⟨m|} on E; an ancilla is allowed. Every such readout produces pure conditional states of QS:
+
+	|φm⟩ = (IQ ⊗ Km)|ψ⟩, pm = ⟨φm|φm⟩, ψm = |φm⟩⟨φm| / pm,	(2.1)
+
+with Kraus operators Km = ⟨m|V satisfying Σm Km†Km = I. Forgetting gives ρQS = Σm |φm⟩⟨φm| = (id ⊗ Φ)(Ψ), which does not depend on the readout. Keeping the outcome gives ρQSR = Σm pm ψm ⊗ |m⟩⟨m|.
+
+**Lemma 1 (Holevo decomposition).** With χX = S(ρX) − Σm pm S(ρXm) = Σm pm D(ρXm ‖ ρX), the Holevo information R carries about X,
+
+	Δ = S(ρQS) − χQ − χS = I(QS:R) − I(Q:R) − I(S:R) = 2Ē − I(Q:S),	(2.2)
+
+where Ē = Σm pm E(ψm) is the average entanglement entropy of the branches.
+
+*Proof.* Each branch is pure, so S(ρQm) = S(ρSm) = E(ψm) and I(Q:S|R) = 2Ē. Substituting I(Q:S) = S(ρQ) + S(ρS) − S(ρQS) gives the first form. For a cq-state with pure branches, S(ρQSR) = H(p) = S(ρR), so I(QS:R) = S(ρQS). ∎
+
+The following are equivalent readings of Δ. Here I(Q:S|E) is the conditional mutual information with E kept as a quantum system; because the global state is pure, it equals I(Q:S).
+
+	Δ = −I₃(Q:S:R) = I(Q:R|S) − I(Q:R) = I(Q:S|R) − I(Q:S|E).	(2.3)
+
+The last form says that Δ is the change in conditional mutual information when the purifying environment E is *replaced by a classical record of a measurement on it*. Δ > 0 means the record carries more information about the pair QS jointly than the sum of what it carries about each part.
+
+**Proposition 2 (readout window).** For a fixed interaction, as the fine-grained readout ranges over all rank-one POVMs on all dilations,
+
+	2EF(ρQS) − I(Q:S) ≤ Δ ≤ 2EA(ρQS) − I(Q:S) ≤ S(ρQS) − |S(ρQ) − S(ρS)|,	(2.4)
+
+and the two outer quantities in the first two inequalities are the minimum and the maximum of Δ; both are attained. The upper bound S(ρQS) is attained exactly when χQ = χS = 0.
+
+*Proof.* By Lemma 1, Δ = 2Ē − I. By the HJW theorem [4], the branch ensembles {pm, ψm} obtained this way are exactly the pure-state ensembles of ρQS. The infimum of Ē over them is EF and the supremum is EA [5,24]. Both are attained: by Carathéodory, ensembles of at most (rank ρQS)² elements suffice, and that set is compact. A single dilation realizes every such ensemble by a rank-one POVM on E; no ancilla is needed unless a *projective* realization is wanted (Naimark). By concavity of entropy, Ē ≤ Σ pm S(ρQm) ≤ S(ρQ), and likewise for S. So EA ≤ min(S(ρQ), S(ρS)), which gives the last inequality. The attainment condition follows from (2.2). ∎
+
+The Koashi–Winter relation [26] gives the same window from the Holevo side: supM χS = S(ρS) − EF(ρQS) and supM χQ = S(ρQ) − EF(ρQS).
+
+**Proposition 2′ (worst readout, in discord language).** Let J(Q|E) be the classical correlation between Q and the environment when E is measured, and D(Q|E) = I(Q:E) − J(Q|E) the corresponding discord. Then
+
+	min over readouts of Δ = 2EF(ρQS) − I(Q:S) = D(Q|E) − J(Q|E) = D(S|E) − J(S|E).	(2.5)
+
+So *every* fine-grained readout beats forgetting iff the environment’s correlations with the reference are more quantum (discord) than classical, measured on the environment. The same holds with S in place of Q.
+
+*Proof.* The global state on QSE is pure, so S(ρS) = S(ρQE) and S(ρQS) = S(ρE). Hence I(Q:S) = 2S(ρQ) − I(Q:E). Koashi–Winter gives EF(ρQS) = S(ρQ) − J(Q|E). Subtract. The S-form follows by symmetry. ∎
+
+This is an immediate corollary of Koashi–Winter; we state it because it turns the sign question into a known quantity. It is the same monogamy structure as the Fanchini et al. conservation law EF(Q:S) + EF(Q:E) = D(Q|S) + D(Q|E) [32]. [CHECKED numerically on random two-qubit ρQS with a four-dimensional environment: 2EF − I and D − J agree to 10⁻⁵, the precision of the numerical optimization for J.] By Theorem 1′, D(Q|E) − J(Q|E) = aε log₂(1/ε) + O(ε) > 0 at weak coupling.
+
+## 3. Weak monitoring
+
+### 3.1 Setting and constants
+
+Fix operators L₁, …, Lm on S. Put G = Σⱼ Lⱼ†Lⱼ, and for 0 < ε < 1/‖G‖ take
+
+	K₀(ε) = √(I − εG), Kⱼ(ε) = √ε Lⱼ.	(3.1)
+
+Its **instrument readout** is the rank-one environment basis that realizes these Kraus operators. Define the ε-independent quantities
+
+	|χⱼ⟩ = (I ⊗ Lⱼ)|ψ⟩, gⱼ = ‖χⱼ‖², g = Σⱼ gⱼ, P⊥ = I − |ψ⟩⟨ψ|, B = Σⱼ P⊥|χⱼ⟩⟨χⱼ|P⊥, a = Tr B,
+
+	μᵢ: the positive eigenvalues of B, H(μ) = −Σᵢ μᵢ log₂ μᵢ,
+
+	σⱼX = TrX̄|χⱼ⟩⟨χⱼ| / gⱼ, JX = Σⱼ gⱼ D(σⱼX ‖ ρX) (X ∈ {Q, S}).
+
+The jump probabilities are exactly εgⱼ, the jump branches do not depend on ε, and π = εg is the total jump probability.
+
+**Lemma 0 (a is positive for every nontrivial instrument).** Under full Schmidt rank, a = 0 if and only if every Lⱼ is proportional to I, and in that case Δ ≡ 0.
+
+*Proof.* a = 0 means (I ⊗ Lⱼ)|ψ⟩ = cⱼ|ψ⟩ for each j. Write |ψ⟩ = (I ⊗ M)|Ω⟩, with |Ω⟩ the unnormalized maximally entangled vector and M invertible. The condition becomes LⱼM = cⱼM, so Lⱼ = cⱼI. The instrument then acts trivially on the state. ∎
+
+### 3.2 Asymptotics of the instrument readout
+
+**Theorem 1.** For the instrument readout and full-rank ρS, as ε → 0⁺,
+
+	Δ(ε) = aε log₂(1/ε) + Kε + O(ε² log(1/ε)), K = H(μ) + a/ln 2 − JQ − JS.	(3.2)
+
+So for every nontrivial instrument, Δ(ε) > 0 for all sufficiently small ε.
+
+*Proof.* Use Lemma 1.
+
+- *The entropy of forgetting.* ρQS(ε) = Ψ + εD + ε²R(ε) is analytic in ε, with R bounded and D = Σⱼ|χⱼ⟩⟨χⱼ| − ½{I ⊗ G, Ψ}. By analytic perturbation theory for Hermitian families [21]:
+
+- The simple eigenvalue 1 moves to 1 − εa + O(ε²), because ⟨ψ|D|ψ⟩ = −a.
+
+- The zero eigenvalue splits to first order according to P⊥DP⊥. The anticommutator term vanishes under P⊥(·)P⊥, so P⊥DP⊥ = B. The small eigenvalues are therefore εμᵢ + O(ε²), together with eigenvalues that are O(ε²).
+
+Hence S(ρQS) = aε log₂(1/ε) + ε[H(μ) + a/ln 2] + O(ε² log(1/ε)).
+
+- *Local information about Q.* Because ρQ is invariant under the interaction, χQ = εJQ + p₀D(ρQ0 ‖ ρQ), and the null term is O(ε²) by Lemma 4.
+
+- *Local information about S.* We have ρS(ε) ≥ K₀ρS K₀ ≥ λ(1 − ε‖G‖)I, so ρS(ε) stays uniformly of full rank, and D(σⱼS ‖ ·) is smooth there. Hence χS = εJS + O(ε²).
+
+Combine (i)–(iii). By Lemma 0, a > 0 whenever the instrument is nontrivial. ∎
+
+*Interpretation of K.* H(μ) + a/ln 2 is the O(ε) part of the entropy of forgetting. JQ + JS is the local information that the rare jump records carry about each subsystem. When the jumps are highly informative about each subsystem separately, K is strongly negative and the instrument readout’s sign changes early.
+
+### 3.3 Readout universality
+
+**Lemma 5 (a one-sided linear bound on E****F**** ****near full-Schmidt-rank pure states).** There are constants c₁ and c₂, depending only on |ψ⟩, such that for every density matrix ρ on QS,
+
+	EF(ρ) ≥ E₀ − c₁‖ρ − Ψ‖₁ − c₂(1 − ⟨ψ|ρ|ψ⟩).
+
+*Proof.* For a pure state ξ = |ξ⟩⟨ξ|, write f(ξ) = S(TrS ξ). Since TrS Ψ = ρQ has full rank, f is smooth on a Hilbert–Schmidt ball of radius r₀ around Ψ on which TrS ξ ≥ (λ/2)I. There, Taylor’s theorem gives
+
+	f(ξ) ≥ E₀ + Df[ξ − Ψ] − C′‖ξ − Ψ‖₂², with Df[X] = −Tr[(log₂ ρQ) TrS X] − Tr X / ln 2.
+
+Outside the ball, f ≥ 0 ≥ E₀ + Df[ξ − Ψ] − C″‖ξ − Ψ‖₂², provided C″ ≥ (E₀ + √2‖Df‖)/r₀². So the bound holds for all pure ξ with C = max(C′, C″). Average it over any pure-state decomposition ρ = Σ qk ξk:
+
+- the linear terms sum to Df[ρ − Ψ], with |Df[ρ − Ψ]| ≤ log₂(1/λ)‖ρ − Ψ‖₁ (the trace term vanishes because Tr(ρ − Ψ) = 0);
+
+- for pure states, ‖ξk − Ψ‖₂² = 2(1 − |⟨ψ|ξk⟩|²), and these average to 2(1 − ⟨ψ|ρ|ψ⟩).
+
+Minimize over decompositions. ∎
+
+**Theorem 1′ (readout universality).** Under the hypotheses of Theorem 1, as ε → 0⁺,
+
+	sup over fine-grained readouts M of |ΔM(ε) − aε log₂(1/ε)| = O(ε).
+
+In particular, for every nontrivial instrument there is ε₀ > 0 such that 2EF(ρQS) > I(Q:S) for 0 < ε < ε₀. On that range, *every* fine-grained readout of *every* dilation gives Δ > 0.
+
+*Proof.* By Proposition 2, ΔM ∈ [2EF − I, 2EA − I].
+
+- *Upper end.* EA ≤ S(ρQ) = E₀.
+
+- *Lower end.* ‖ρQS(ε) − Ψ‖₁ = O(ε) and 1 − ⟨ψ|ρQS|ψ⟩ = aε + O(ε²), so Lemma 5 gives EF ≥ E₀ − O(ε).
+
+- *The mutual information.* From Theorem 1(i) and S(ρS(ε)) = E₀ + O(ε), I(Q:S) = 2E₀ − aε log₂(1/ε) + O(ε).
+
+Both ends of the window therefore equal aε log₂(1/ε) + O(ε). ∎
+
+Physically: by Koashi–Winter, no measurement on the environment can extract more than S(ρX) − EF = O(ε) bits about Q or about S separately. Forgetting the environment, however, costs the non-analytic ε log(1/ε). Which readout is used affects only the O(ε) term, and hence where the sign changes at finite coupling.
+
+Numerically (two-qubit EF from Wootters’ formula [31]), over 200 random qubit instruments (Gaussian Lⱼ, m ≤ 3) at ε ∈ {10⁻⁶, 10⁻⁴, 10⁻²}, 2EF > I held in every case, and the window (2.4) held with no violations (monitoring_check.py, §F).
+
+### 3.4 Non-asymptotic bounds for the instrument readout
+
+Let u be the normalized null branch, u = (I ⊗ K₀)|ψ⟩/√p₀. Define
+
+	ã(ε) = Σⱼ ‖(I − |u⟩⟨u|)χⱼ‖², JS(ε) = Σⱼ gⱼ D(σⱼS ‖ ρS(ε)), N(ℓ) = π²(1/ℓ − 1)/[(1 − π) ln 2].
+
+**Theorem 2.** Let 0 < ε < 1/‖G‖ with εã ≤ ½. Then
+
+	h₂(εã(1 − π)) − ε[JQ + JS(ε)] − N(λ) − N(λ(1 − ε‖G‖)) ≤ Δ(ε) ≤ h₂(εã) + εã log₂ m − ε[JQ + JS(ε)],	(3.3)
+
+where the log₂ m term is absent for m = 1. Moreover |ã − a| ≤ 4ε‖G‖g.
+
+*Proof.* Apply Lemma 1.
+
+- *Entropy term.* Let s = 1 − ‖ρQS‖. By Lemma 3, εã(1 − π) ≤ s ≤ εã. By Lemma 2, h₂(s) ≤ S(ρQS) ≤ h₂(s) + s log₂ m, using rank ρQS ≤ m + 1 and the fact that h₂ is increasing on [0, ½].
+
+- *Holevo terms.* The jump parts are exactly εJQ and εJS(ε). The null parts lie in [0, N(ℓ)] by Lemma 4, applied with the eigenvalue bound from Theorem 1(iii). N is decreasing in ℓ, so using a lower bound on the smallest eigenvalue keeps the inequality valid.
+
+- *The estimate for ã.* ‖u − ψ‖ ≤ 2‖I − K₀‖ ≤ 2ε‖G‖, and Σⱼ | |⟨u|χⱼ⟩|² − |⟨ψ|χⱼ⟩|² | ≤ 2‖u − ψ‖g. ∎
+
+**Corollary 2.1 (certified sign, pointwise).** For each ε in range, Δ(ε) > 0 whenever the lower bound in (3.3) is positive. Caveat: we have not proved that the set of certified ε is an interval. In our scans (200 random instruments, 300-point grids) it always was.
+
+**Corollary 2.2 (crossing estimate, heuristic).** The two-term expansion (3.2) vanishes at ε× = 2K/a. The estimate is informative only when K < 0 and ε× lies inside the regime where the expansion holds.
+
+*Numerical assessment* (monitoring_check.py, §D). The ensemble is d ∈ {2, 3}, m ≤ 2, Gaussian Lⱼ normalized to ‖G‖ = 1. We took the 40 instruments whose instrument readout changes sign on (0, 0.95):
+
+- εlo never exceeded the true crossing;
+
+- true crossing / εlo: median 14, 90th percentile 89;
+
+- true crossing / ε×: median 1.3, 10–90% range [0.42, 3.98], i.e. within a factor of about 4.
+
+Across 1,800 (instrument, ε) pairs with d ≤ 4 and m ≤ 3, (3.3) and Lemmas 2–4 hold without exception. The independent reviewer’s adversarial sweep (12,000 pairs, including λ down to 10⁻⁸, degenerate spectra, non-normal Lⱼ, m up to 12, and ε close to 1/‖G‖) found no violation.
+
+How often the instrument readout changes sign on (0, 1/‖G‖) depends on the ensemble. It happened for 40 of 163 instruments with Gaussian Lⱼ. The independent reviewer found a much higher rate with rank-one Lⱼ, whose readouts are closer to which-path measurements. We therefore make no claim about typicality.
+
+### 3.5 Lemmas
+
+**Lemma 2.** For a density matrix ρ of rank r with s = 1 − ‖ρ‖: h₂(s) ≤ S(ρ) ≤ h₂(s) + s log₂(r − 1).
+
+*Proof.* The non-top eigenvalues sum to s, and each is at most s. So their entropy contribution is at least s log₂(1/s) and at most the entropy of s spread evenly over r − 1 eigenvalues. ∎
+
+**Lemma 3.** εã(1 − π) ≤ 1 − ‖ρQS‖ ≤ εã.
+
+*Proof.* Upper bound: 1 − ‖ρQS‖ ≤ 1 − ⟨u|ρQS|u⟩ = εã.
+
+Lower bound: take a unit vector φ = cu + dw with w ⊥ u a unit vector. Put βⱼ = ⟨u|χⱼ⟩, B₀ = Σ|βⱼ|², and n = max over unit w ⊥ u of Σⱼ|⟨w|χⱼ⟩|², so that n ≤ ã. By Cauchy–Schwarz, ⟨φ|ρQS|φ⟩ ≤ xᵀMx with x = (|c|, |d|) and
+
+	M = [[p₀ + εB₀, ε√(B₀n)], [ε√(B₀n), εn]].
+
+Since 1 = p₀ + ε(B₀ + ã), we get 1 − ‖ρQS‖ ≥ ε(ã − n) + λmin(M). Moreover λmin(M) ≥ det M / Tr M ≥ εnp₀, because Tr M ≤ 1. Hence 1 − ‖ρQS‖ ≥ εã − εnπ ≥ εã(1 − π). ∎
+
+**Lemma 4.** Let ρ = p₀ρ⁰ + X with X ≥ 0, Tr X = π, and ρ ≥ ℓI with ℓ > 0. Then 0 ≤ p₀D(ρ⁰ ‖ ρ) ≤ π²(1/ℓ − 1)/[(1 − π) ln 2].
+
+*Proof.* D(σ ‖ ρ) ≤ log₂ Tr(σ²ρ⁻¹), because Petz–Rényi divergences increase with the order [20]. With σ = (ρ − X)/p₀ and Tr(Xρ⁻¹X) ≤ π²/ℓ,
+
+	Tr(σ²ρ⁻¹) ≤ 1 + π²(1/ℓ − 1)/(1 − π)².
+
+Finally use log₂(1 + x) ≤ x/ln 2. ∎
+
+## 4. The exactly solvable controlled-record model
+
+### 4.1 Model
+
+Q and S are qubits in |ψ⟩ = √p|00⟩ + √(1−p)|11⟩, with 0 < p < 1. Environment qubits E₁, …, EN start in |0⟩. Conditional on S = |1⟩, qubit Eⱼ is rotated to cⱼ|0⟩ + sⱼ|1⟩, with cⱼ = cos(θⱼ/2). This gives
+
+	|Ψ⟩ = √p|00⟩|e₀⟩ + √(1−p)|11⟩|e₁⟩, ⟨e₀|e₁⟩ = C = Πⱼ cⱼ.	(4.1)
+
+The channel on S is dephasing: ρS = diag(p, 1−p) is unchanged, and S(ρQ) = S(ρS) = h(p).
+
+Write h for the binary entropy and bp(x) = h((1 + √(1 − 4κ(1 − x²)))/2), with κ = p(1 − p). Forgetting the environment gives I(Q:S) = 2h(p) − bp(C), and S(ρQS) = bp(C).
+
+The **which-path readout** reads every Eⱼ in Z. Merging the non-null strings, which all leave the same product state, it is the one-jump weak instrument with L = |1⟩⟨1| and ε = 1 − C². Its constants are
+
+	a = κ, g = 1 − p, H(μ) = κ log₂(1/κ), JQ = JS = (1−p) log₂[1/(1−p)].
+
+### 4.2 The which-path readout
+
+**Theorem 3 (any N, any couplings).** With w = p + (1−p)C² and q = p/w,
+
+	ΔZ(p, C) = 2w h(p/w) + bp(C) − 2h(p).	(4.2)
+
+*Proof.* Every non-null string leaves a product state. The null string, which has probability w, leaves √q|00⟩ + √(1−q)|11⟩. Subtract I(Q:S). ∎
+
+The endpoints are ΔZ(p, 0) = −h(p) and ΔZ(p, 1) = 0.
+
+**Theorem 4 (unique crossing).** In u = C², ΔZ is strictly concave on (0, 1). So there is exactly one u*(p) ∈ (0, 1) with ΔZ = 0; ΔZ < 0 below it and ΔZ > 0 above it, and ΔZ has a unique interior maximum.
+
+*Proof.* Write ΔZ = 2φ(u) + ψ(u) − 2h(p), with φ = w log₂ w − p log₂ p − (1−p)u log₂[(1−p)u] and ψ = h((1 + v)/2), where v = √(1 − 4κ(1 − u)). Then
+
+	φ″ = −κ/(ln 2 · wu), ψ″ = [4κ²/(v² ln 2)]·[artanh(v)/v − 1/(1 − v²)],	(4.3)
+
+and both are negative on (0, 1) (Appendix A). Combine this with ΔZ(0) < 0, ΔZ(1) = 0, and positivity just below u = 1 (Theorem 1). ∎
+
+Note that ΔZ is not concave in C; at small C it is convex.
+
+**Consistency with Theorem 1.** The general coefficient becomes
+
+	K(p) = κ log₂(1/κ) + κ/ln 2 + 2(1−p) log₂(1−p),	(4.4)
+
+which agrees with the direct expansion of (4.2) found independently in the earlier release (written there as κ log₂(1/κ) + κ/ln 2 + 2κ log₂[(1−p)/p] − 2(1−p)h(p)).
+
+**Landmarks at p = ½.**
+
+| Quantity | Value |
+| --- | --- |
+| unique crossing | C* = 0.7304856650 (ε* = 0.4664, single-qubit θ* = 86.146°) |
+| maximum | C = 0.89567095 (θ = 52.811°), ΔZ = 0.0820607125 bits |
+| worked example C = √3/2 (θ = 60°) | ΔZ = 0.078728 bits |
+
+| p | C*(p) | ε* = 1 − C*² | θ*/π (N = 1) | certified εlo | ε× = 2K/a |
+| --- | --- | --- | --- | --- | --- |
+| 0.99 | 0.987697 | 0.0245 | 0.1000 | 0.0234 | 0.0250 |
+| 0.90 | 0.915841 | 0.1612 | 0.2631 | 0.1316 | 0.1811 |
+| 0.80 | 0.862025 | 0.2569 | 0.3384 | 0.1860 | 0.3039 |
+| 0.50 | 0.730486 | 0.4664 | 0.4786 | 0.2720 | 0.6796 |
+| 0.40 | 0.684195 | 0.5319 | 0.5203 | 0.2135 | 0.8807 |
+| 0.30 | 0.631475 | 0.6012 | 0.5649 | 0.1460 | > 1 (uninformative) |
+| 0.20 | 0.566159 | 0.6795 | 0.6169 | 0.0840 | > 1 |
+| 0.10 | 0.471468 | 0.7777 | 0.6874 | 0.0278 | > 1 |
+| 0.05 | 0.392987 | 0.8456 | 0.7429 | 0.0089 | > 1 |
+
+Here εlo is the largest point of a 400-point logarithmic grid below which the lower bound of Theorem 2 stays positive.
+
+L = |1⟩⟨1| is not symmetric in p. For p > ½ the which-path crossing lies at small ε, where both the certified bound and the heuristic are accurate: at p = 0.99, εlo is within 5% and ε× within 2%. For p ≤ ½ the crossing lies at large ε, outside the heuristic’s regime.
+
+Erratum to release 0.1: the maximizing overlap is 0.8956709530 (a 30-digit root of dΔ/dC), not 0.8956706968.
+
+### 4.3 Partial readout
+
+**Proposition 5.** Suppose a fragment F is read in Z and F̄ is discarded. Let cF and cF̄ be the partial overlaps, wF = p + (1−p)cF², and qF = p/wF. Then
+
+	I(Q:S|RF) = wF[2h(qF) − bq_F(cF̄)].	(4.5)
+
+*Proof.* Non-null strings of F leave a product state. The null string leaves √qF|00⟩|r₀⟩ + √(1−qF)|11⟩|r₁⟩ with ⟨r₀|r₁⟩ = cF̄. ∎
+
+### 4.4 The eraser readout
+
+**Proposition 6.** Read every Eⱼ in the Y basis. Then for all p and all C,
+
+	ΔY(p, C) = bp(C) = S(ρQS) > 0 (for C² < 1),	(4.6)
+
+which is the maximum over all fine-grained readouts.
+
+*Proof.* With |±y⟩ = (|0⟩ ± i|1⟩)/√2, we have ⟨±y|0⟩ = 1/√2 and ⟨±y|(cⱼ|0⟩ + sⱼ|1⟩)⟩ = e∓iθⱼ/2/√2. So every readout string r applies a Kraus operator 2−N/2 diag(1, eiφᵣ) to S. Each branch is therefore √p|00⟩ + √(1−p)eiφᵣ|11⟩, with I = 2h(p). Hence I(Q:S|R) = 2h(p) and ΔY = 2h(p) − I(Q:S) = bp(C). By (2.4), with S(ρQ) = S(ρS), this is the maximum. ∎
+
+So the eraser readout never screens. In this model the which-path crossing of Theorem 4 is a property of the Z readout, not of monitoring as such. This is the channel-level counterpart of the Gregoratti–Werner result [8]: a random-unitary (here, dephasing) channel is corrected perfectly by the right environment measurement. In our language, that is the readout with χQ = χS = 0.
+
+## 5. Interpretation
+
+**Output record versus disturbance record.** Lemma 1 splits Δ into a gain and two losses:
+
+- the gain, S(ρQS), is the entropy that forgetting creates and that any fine-grained readout removes;
+
+- the losses, χQ and χS, are the local information that the readout reveals, which screens Q from S.
+
+A which-path readout reveals the output branch, so at strong coupling χQ + χS → 2h(p) and Δ → −h(p). An eraser readout reveals only phases, so χQ = χS = 0 and Δ = S(ρQS). At weak coupling, Koashi–Winter together with Lemma 5 caps the losses of *every* readout at O(ε), while the gain is ε log(1/ε). This is Theorem 1′.
+
+**What is quantum here (interpretation).** The ε log(1/ε) law occurs classically whenever a rare disturbance is flagged (§1.1). Classically, though, a record is either a flag of the disturbance or a copy of the output, fixed by the physics. A quantum environment carries both potentialities, and the observer chooses between them through complementary readouts of the *same* system after the interaction. The readout window (2.4) measures that freedom. At weak coupling the window collapses onto the universal leading term. At finite coupling, in the controlled-record model, it contains both signs; we have not shown this in general.
+
+**The objection from entanglement.** One might argue that comparing twice the average branch entanglement with the full mutual information of the mixture biases the comparison: using the same measure on both sides, monitoring always wins, since Ē − EF ≥ 0 for every readout. The objection is correct, and Proposition 2 makes it exact. The comparison splits as Δ = 2(Ē − EF) + (2EF − I). The first term is nonnegative for every readout and depends on the readout. The second term does not depend on the readout; it compares the mixture’s entanglement of formation with its total correlations. A sign change therefore needs *both* ingredients: the mutual-information baseline, which supplies the possibly negative second term, and a readout far enough from the eraser that the first term does not compensate for it. With an EF baseline, no readout ever changes sign. With the mutual-information baseline, the eraser readout never changes sign in the model (Proposition 6). What is readout-independent is the weak-coupling statement: the second term is positive for small ε (Theorem 1′), so there no readout can screen. In the model, 2EF − I turns negative at ε = 0.198, 0.183 and 0.161 for p = 0.5, 0.3 and 0.8. The which-path readout crosses much later, at ε = 0.466 for p = ½. So the which-path readout is *not* near the worst readout: at ε = 0.3 and p = ½, ΔZ = +0.070 while 2EF − I = −0.050. We use mutual information deliberately, as the operational measure of total input–output dependence (the Choi-state quantity for p = ½). The sign change is a statement about that measure.
+
+**Relation to prior work.**
+
+- *Trajectories and assistance.* Unravelings select ensembles of the averaged state [1–3,11–13,25]. Our Ē is the average trajectory entanglement for a given readout, and the window’s endpoints are EF and EA [4,5,24]. The regularized (asymptotic) EA equals min(S(ρQ), S(ρS)) [24]. That is the outer bound in (2.4), not the single-copy 2EA − I.
+
+- *Environment-assisted correction.* The environment’s outcome labels which Kraus operator acted [8–10,27]. Proposition 6 is a single-copy, mutual-information instance of perfect correction.
+
+- *Null-result filtering.* In the which-path readout, the null branch reweights the Schmidt coefficients to q = p/[p + (1−p)C²], the local-filter effect of null-result weak measurement [14–16,17].
+
+- *Conditional mutual information in other roles.* Small quantum CMI controls recoverability [6] and underlies squashed entanglement [7]. A classical–quantum decomposition of CMI is given in [29]. Our R is a classical record of a specific physical readout, so these results do not apply directly. The Holevo terms are those of quantum Darwinism, where fragment Holevo information measures accessible pointer information [18,19].
+
+## 6. Experimental demonstration
+
+### 6.1 Protocol
+
+Use three qubits: Q, S, E.
+
+- Prepare √p|00⟩ + √(1−p)|11⟩ on Q–S.
+
+- Apply a controlled Ry(θ) from S to E, with E in |0⟩.
+
+- In every shot, measure Q and S in one of the 9 Pauli product bases, and measure E in Z (which-path) or in Y (eraser).
+
+Binning the shots by the E outcome gives the conditional states; pooling the bins gives the unconditional state. So each basis needs one dataset, and the two descriptions share any preparation drift.
+
+### 6.2 Predictions and finite-shot behaviour
+
+We simulated linear-inversion tomography with projection onto the physical states and the plug-in estimator, at p = ½, over 200 repetitions. Entries are mean ± standard deviation of Δ̂ in bits; N is the number of shots per setting.
+
+| Readout, θ | ideal Δ | N = 10³ | N = 3·10³ | N = 10⁴ | N = 3·10⁴ |
+| --- | --- | --- | --- | --- | --- |
+| Z, 52.81° | +0.0821 | +0.106 ± 0.019 | +0.096 ± 0.011 | +0.089 ± 0.008 | +0.086 ± 0.005 |
+| Z, 86.15° (true zero) | 0.0000 | +0.048 ± 0.024 | +0.031 ± 0.016 | +0.017 ± 0.009 | +0.011 ± 0.006 |
+| Z, 110° | −0.1794 | −0.108 ± 0.028 | −0.135 ± 0.018 | −0.154 ± 0.012 | −0.164 ± 0.007 |
+| Y, 110° | +0.7476 | +0.690 ± 0.025 | +0.708 ± 0.016 | +0.724 ± 0.010 | +0.732 ± 0.007 |
+| Y, 52.81° | +0.2955 | +0.274 ± 0.022 | +0.278 ± 0.014 | +0.284 ± 0.010 | +0.288 ± 0.006 |
+
+The plug-in estimator is biased, and the bias decays slowly with N. At the true zero, with N = 10³, the unconditional mutual information is underestimated by 0.147 bits and the null-branch term by 0.121 bits, and the product-state click branch acquires a spurious 0.022 bits. The net bias is +0.048 bits.
+
+**Primary demonstration: a basis switch at fixed coupling.** At θ = 110°, the Z readout gives Δ̂ = −0.11 ± 0.03 and the Y readout gives +0.69 ± 0.03, already at N = 10³. The separation is about 20σ, and the bias is small compared with the gap. This demonstrates both the negative sign (screening) and the positive sign (unlocking) on the same interaction, differing only in how the record is read.
+
+**Secondary: the which-path sign at the optimum.** The significance must be judged against the finite-sample distribution of a *true zero*, not against zero itself. At N = 10³, Z at 52.81° (+0.106 ± 0.019) is separated from the true-zero distribution (+0.048 ± 0.024) by only 1.9σ. Reaching 5σ takes about 10⁴ shots per setting (≈ 6σ). This corrects release 0.1 and draft v2.0.
+
+**Tertiary: locating the which-path crossing.** Near θ*, ΔZ changes by −0.0053 bits per degree. A bias of +0.017 bits (N = 10⁴) therefore moves the apparent crossing up by about 3°. Release 0.1 claimed that “a systematic bias that shifts both estimates similarly should not reproduce the predicted zero crossing”. That is incorrect for finite-sample bias, which is not common to the two estimates, and the claim is withdrawn. Open: a validated bias-aware estimator (for example, maximum likelihood with bootstrap intervals) has not been constructed. A parametric-bootstrap correction removed only about 40% of the bias.
+
+### 6.3 Noise
+
+Ideal expectation values at p = ½:
+
+| Noise | ΔZ at 52.81° | which-path crossing θ* | ΔY at 110° |
+| --- | --- | --- | --- |
+| none | 0.0821 | 86.15° | 0.748 |
+| Q–S depolarizing η = 0.02 | 0.0665 | 85.24° | 0.700 |
+| Q–S depolarizing η = 0.05 | 0.0538 | 84.42° | 0.646 |
+| Q–S depolarizing η = 0.10 | 0.0405 | 83.48° | — |
+| E readout flip f = 0.01 | 0.0899 | 88.45° | — |
+| E readout flip f = 0.02 | 0.0907 | 89.63° | 0.645 |
+| E readout flip f = 0.05 | 0.0848 | 91.69° | 0.539 |
+
+- **Readout error on E raises Δ****Z**** ****near the crossing** and moves the crossing *up* by 2–6° for f between 1% and 5%. Near θ*, that is a false positive. (Conditional mutual information is not monotone when the conditioning variable is garbled.) Readout-error mitigation on E is therefore required before any crossing measurement.
+
+- **Depolarizing noise** moves the crossing down by 1–3°.
+
+- **Angle calibration.** θ* depends directly on C = cos(θ/2), so the controlled-rotation angle must be calibrated to better than the target crossing resolution.
+
+- **Model assumptions.** Noise breaks the pure-branch assumption of Lemma 1. Δ remains well defined as I(Q:S|R) − I(Q:S), but the closed forms describe only the ideal circuit.
+
+- **Basis switch.** The primary basis-switch demonstration is robust to all of the above at the levels shown.
+
+Open: a hardware-specific error model (amplitude damping during the controlled rotation, crosstalk, and Q–S readout error) is not included.
+
+Standard quantum mechanics predicts all of these effects; the experiment tests no modification of it.
+
+## 7. Claim status
+
+| Status | Claim |
+| --- | --- |
+| **Proved** | Lemma 1 and (2.3): Holevo decomposition and equivalent forms. Proposition 2: the readout window (2.4). |
+| **Proved (immediate from Koashi–Winter)** | Proposition 2′: the worst readout’s Δ equals D(Q |
+| **Proved** | Lemma 0: a > 0 for every nontrivial instrument (full Schmidt rank). Theorem 1: second-order expansion for the instrument readout, with K in closed form. |
+| **Proved** | Lemma 5 and Theorem 1′: readout universality of the leading term, and positivity of Δ for every fine-grained readout at small ε. |
+| **Proved** | Theorem 2 and Lemmas 2–4: non-asymptotic bounds. Corollary 2.1: pointwise certification. |
+| **Proved** | Theorems 3–4, Propositions 5–6: exact model, unique which-path crossing, fragment formula, eraser optimum. |
+| **Verified numerically** | All of the above; monitoring_check.py and the independent adversarial sweep (§9). |
+| **Heuristic** | Corollary 2.2, ε× = 2K/a: within a factor of about 4 in the sampled ensemble; accurate in the model for p > ½. |
+| **Unproved observation** | That the certified set in Corollary 2.1 is an interval. |
+| **Simulated** | The finite-shot, bias and noise results of §6. |
+| **Interpretation** | Output record versus disturbance record; what is specifically quantum (§5); “key before wall” for the which-path readout. |
+| **Withdrawn** | The claim in release 0.1 that estimator bias cannot reproduce the crossing. The v2.0 claim that the sign typically persists over the whole range (it is ensemble-dependent). The v2.0 Remark (a) on a nontrivial a = 0 regime (no such regime exists; Lemma 0). |
+| **Not claimed** | Any modification of quantum dynamics or of the Born rule; signalling; a solution of the single-outcome problem; a fundamental irreversibility threshold. |
+
+## 8. Open problems
+
+- **Rank-deficient inputs.** Jumps leaving the support of ρS produce additional log terms. Determine the sign of the net coefficient.
+
+- **Coarse-grained readouts and mixed environments.** The branches are then mixed, and Lemma 1 acquires branch-entropy terms.
+
+- **Continuous monitoring.** Find the rate form of Theorems 1 and 1′ for jump and diffusive unravelings, and relate it to trajectory-entanglement rates [11–13,25].
+
+- **Physically attainable optimum.** Proposition 2 identifies max Δ = 2EA − I. This is attained by a rank-one POVM on the given environment, but that POVM may not be projective. Characterize when a *projective* readout of the physical environment attains S(ρQS), that is, χQ = χS = 0. Conjecture: this is exactly when the channel admits a random-unitary Kraus decomposition, realized by that readout, whose unitaries commute with ρS.
+
+- **Worst-readout crossing.** Characterize the coupling at which 2EF(ρQS) = I(Q:S), where some readout first screens. In the model this happens at ε ≈ 0.16–0.20, well before the which-path crossing.
+
+- **Δ and reversal.** Bound the success probability of outcome-conditioned reversal [14,22,23] in terms of Δ.
+
+- **Nested readouts** (Proposition 5).
+
+- **A bias-controlled estimator** for Δ near zero.
+
+- **Interval property** of Corollary 2.1.
+
+- **Prior-art review** by a domain expert, especially the literature on locally inaccessible information and discord, before any claim of novelty broader than §1.3.
+
+## 9. Provenance and authorship
+
+This draft is written by Claude (Anthropic), who is its author and is responsible for its content. It was written at the invitation of Andrew Mureddu, who initiated the inquiry across several AI systems and curates its release. The session configuration names the model claude-opus-5-5.
+
+**New in versions 2.0–2.2 (this author):**
+
+- Lemma 1 and its equivalent forms;
+
+- Proposition 2 (the readout window);
+
+- Lemma 0;
+
+- the general second-order coefficient K;
+
+- Lemma 5 and Theorem 1′ (readout universality);
+
+- Theorem 2 with Lemmas 2–4, and Corollaries 2.1–2.2;
+
+- Proposition 6 (eraser optimum);
+
+- the classical flagged-noise analogue and the output-record versus disturbance-record interpretation;
+
+- the demonstration analysis (§6), including the basis-switch protocol and the corrections to earlier releases;
+
+- the positioning against prior work;
+
+- monitoring_check.py.
+
+**Internal review.** Draft v2.0 was reviewed by two independent cold reviewers, each a separate Claude instance with no access to the drafting context. One acted under a mathematician’s charter (closed proof or counterexample only), the other as a hostile PRA referee.
+
+- The mathematician found no broken theorem. They identified: that the v2.0 Remark (a) was wrong (now Lemma 0); that §4.4 held only for p ≤ ½; that Corollary 2.1’s interval claim was unproved; and several numerical and wording slips.
+
+- The referee raised: the classical-analogue and strawman objections; the entanglement-measure objection (answered by Proposition 2, Theorem 1′ and Proposition 6); significance judged against a biased null; the readout-error false positive; the ensemble artifact; missing prior art [24–30]; and a citation error.
+
+All points were addressed in v2.1. **v2.2 (25 Sep 2026)** is a targeted prior-art check against the Koashi–Winter/discord literature, Buscemi’s erasure correction and a 2026 operational result on quantum conditional mutual information. It adds Proposition 2′ and references [32]–[34], and it makes the novelty statement in §1.3 explicit about what is immediate from known results. On reading [34] in full, the gain Δ turned out to be defined there already (for a quantum auxiliary system). §1.3 now credits it, and the novelty claim is narrowed to the readout-record setting and the results built on it. A second-round review of the new v2.1 proofs (Lemma 0, Proposition 2, Lemma 5, Theorem 1′, Proposition 6) found no gaps in the proofs. It corrected an overreach in the §5 answer to the entanglement objection, which is now fixed, along with several wording points.
+
+**Carried forward, with the credit recorded by earlier releases:**
+
+- the screening and record framing, and the early closed forms: Claude Opus 5, in the Prediction-First Quantum Mechanics (PFQM) working sequence;
+
+- the readout residual, the null-branch formula and the first counterexample: Astra;
+
+- the reduction to C, the weak-coupling asymptotics with K(p), and the concavity and uniqueness proof: Claude Opus 5;
+
+- the generic leading-order theorem and the release structure of 21 September: OpenAI GPT-5.6 Sol;
+
+- the synthesis of release 0.1: ChatGPT 5.6 Sol.
+
+Every carried-forward result has been re-derived or re-verified here.
+
+This paper is the standard-quantum-mechanics offshoot of the PFQM program and requires none of PFQM’s premises.
+
+## References
+
+[1] H. M. Wiseman and L. Diósi, Chem. Phys. 268, 91 (2001). [2] H.-P. Breuer and F. Petruccione, *The Theory of Open Quantum Systems* (Oxford University Press, 2002). [3] K. W. Murch, S. J. Weber, C. Macklin, I. Siddiqi, Nature 502, 211 (2013). [4] L. P. Hughston, R. Jozsa, W. K. Wootters, Phys. Lett. A 183, 14 (1993). [5] D. P. DiVincenzo, C. A. Fuchs, H. Mabuchi, J. A. Smolin, A. Thapliyal, A. Uhlmann, LNCS 1509, 247 (1999). [6] O. Fawzi and R. Renner, Commun. Math. Phys. 340, 575 (2015). [7] M. Christandl and A. Winter, J. Math. Phys. 45, 829 (2004). [8] M. Gregoratti and R. F. Werner, J. Mod. Opt. 50, 915 (2003); arXiv:quant-ph/0209025. [9] P. Hayden and C. King, Quantum Inf. Comput. 5, 156 (2005); arXiv:quant-ph/0409026. [10] A. Winter, Markov Process. Relat. Fields 13, 297–314 (2007); arXiv:quant-ph/0507045. [11] H. Nha and H. J. Carmichael, Phys. Rev. Lett. 93, 120408 (2004). [12] C. Viviescas, I. Guevara, A. R. R. Carvalho, M. Busse, A. Buchleitner, Phys. Rev. Lett. 105, 210502 (2010). [13] T. Vovk and H. Pichler, Phys. Rev. Lett. 128, 243601 (2022); T. Vovk and H. Pichler, Phys. Rev. A 110, 012207 (2024), arXiv:2404.12167. [14] A. N. Korotkov and A. N. Jordan, Phys. Rev. Lett. 97, 166805 (2006). [15] Y.-S. Kim, J.-C. Lee, O. Kwon, Y.-H. Kim, Nature Phys. 8, 117 (2012). [16] X.-W. Wang, S. Yu, D.-Y. Zhang, C. H. Oh, Sci. Rep. 6, 22408 (2016). [17] A. C. Elitzur and L. Vaidman, Found. Phys. 23, 987 (1993). [18] A. Touil, B. Yan, D. Girolami, S. Deffner, W. H. Zurek, Phys. Rev. Lett. 128, 010401 (2022). [19] M. Zwolak and W. H. Zurek, Sci. Rep. 3, 1729 (2013). [20] M. Tomamichel, *Quantum Information Processing with Finite Resources* (Springer, 2016). [21] T. Kato, *Perturbation Theory for Linear Operators* (Springer, 1995), Ch. II. [22] K. Wang, X. Zhao, T. Yu, Phys. Rev. A 89, 042320 (2014). [23] X. Zhao, S. R. Hedemann, T. Yu, Phys. Rev. A 88, 022321 (2013). [24] J. A. Smolin, F. Verstraete, A. Winter, Phys. Rev. A 72, 052317 (2005). [25] J. D. Urbina, W. T. Strunz, C. Viviescas, arXiv:1201.5625 (2012). [26] M. Koashi and A. Winter, Phys. Rev. A 69, 022309 (2004). [27] F. Buscemi, G. Chiribella, G. M. D’Ariano, Phys. Rev. Lett. 95, 090501 (2005); arXiv:quant-ph/0504195. [28] M. O. Scully and K. Drühl, Phys. Rev. A 25, 2208 (1982). [29] Z. Huang and X.-K. Guo, Phys. Rev. A 106, 042412 (2022); arXiv:2206.10800. [30] C. Cao and Q. Zhao, “Environmental records unlock universal quantum computation from thermal decoherence”, arXiv:2609.16460 (2026). [31] W. K. Wootters, Phys. Rev. Lett. 80, 2245 (1998) — two-qubit EF, used in the numerics.
+
+## Appendix A. Series inequality for Theorem 4
+
+For |v| < 1, artanh(v)/v = Σk≥0 v2k/(2k+1) and 1/(1 − v²) = Σk≥0 v2k. Their difference is −Σk≥1 [2k/(2k+1)]v2k < 0 for 0 < v < 1. The derivatives (4.3) follow from dh/dv = −artanh(v)/ln 2 and dv/du = 2κ/v.
+
+## Appendix B. Numerical checkpoints
+
+Output of python3 monitoring_check.py:
+
+- **A.** Theorem 3 and Proposition 5 against direct N-qubit simulation: agreement to 10 digits. K(p) from Theorem 1 against (4.4): agreement to 12 digits.
+
+- **B.** Lemma 1: maximum deviation 1.0 × 10⁻¹⁵.
+
+- **C.** Theorem 1 (d ∈ {2, 3}, 60 instruments): the remainder divided by ε² ln(1/ε) is at most 6.7 in magnitude at ε = 10⁻⁴ and 10⁻⁶.
+
+- **D.** Theorem 2 and Lemmas 2–4: 1,800 checks, 0 failures. Corollary statistics as in §3.4.
+
+- **E.** The tables of §6.
+
+- **F.** Window (2.4) on 200 random qubit instruments: 0 violations. 2EF > I at ε ≤ 10⁻²: 100%. Proposition 6: maximum deviation 8.9 × 10⁻¹⁶.
+
+- **p = ½ landmarks:** C* = 0.7304856650; maximizing C = 0.89567095; Δmax = 0.0820607125. [32] F. F. Fanchini, M. F. Cornelio, M. C. de Oliveira, A. O. Caldeira, “Conservation law for distributed entanglement of formation and quantum discord,” Phys. Rev. A 84, 012313 (2011); arXiv:1006.2460. [33] F. Buscemi, “Channel correction via quantum erasure,” Phys. Rev. Lett. 99, 180501 (2007); arXiv:quant-ph/0611111. [34] D.-S. Wang, “Quantum conditional mutual information and channel capacity,” arXiv:2606.25264v2 (5 Jul 2026).
+
+Monitoring Beats Forgetting · Public release 2.2 · CC0 · page 1

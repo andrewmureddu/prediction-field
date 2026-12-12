@@ -1,0 +1,134 @@
+### copy_worth.py
+
+==============================================================================
+H0a closed form vs gauss_core (200 random points)
+==============================================================================
+  worst |closed form - gauss_core| = 2.08e-13 bits   H0a PASS
+
+==============================================================================
+H0b reproduce G §12.3 'S' only' column (r = 0.5)
+==============================================================================
+  nbar    0.0: eta*_empty 0.01597  eta*_any 0.03004  ratio 1.8814 (G: 1.881)  share 0.500 (G: 0.5)  ok
+  nbar  0.003: eta*_empty 0.01882  eta*_any 0.03078  ratio 1.6352 (G: 1.635)  share 0.484 (G: 0.48)  ok
+  nbar   0.01: eta*_empty 0.02167  eta*_any 0.03194  ratio 1.4744 (G: 1.474)  share 0.463 (G: 0.46)  ok
+  nbar   0.03: eta*_empty 0.02609  eta*_any 0.03447  ratio 1.3209 (G: 1.321)  share 0.427 (G: 0.43)  ok
+  nbar    0.1: eta*_empty 0.03486  eta*_any 0.04112  ratio 1.1793 (G: 1.179)  share 0.361 (G: 0.36)  ok
+  nbar    0.2: eta*_empty 0.04375  eta*_any 0.04897  ratio 1.1192 (G: 1.119)  share 0.312 (G: 0.31)  ok
+  nbar    0.5: eta*_empty 0.06505  eta*_any 0.06934  ratio 1.0659 (G: 1.066)  share 0.246 (G: 0.25)  ok
+  nbar    1.0: eta*_empty 0.09543  eta*_any 0.09947  ratio 1.0423 (G: 1.042)  share 0.206 (G: 0.21)  ok
+  nbar    2.0: eta*_empty 0.14862  eta*_any 0.15284  ratio 1.0284 (G: 1.028)  share 0.182 (G: 0.18)  ok
+  screened set is an interval from 0 at nbar 0.0: True
+  screened set is an interval from 0 at nbar 0.1: True
+  screened set is an interval from 0 at nbar 2.0: True
+  H0b PASS
+
+==============================================================================
+H1 small-nbar onset: fit G(0) - G(nbar) = A nbar^p
+==============================================================================
+  nbar 1e-04: G = 0.85490  drop 0.02652  share 0.499
+  nbar 3e-04: G = 0.82106  drop 0.06036  share 0.497
+  nbar 1e-03: G = 0.74698  drop 0.13443  share 0.493
+  nbar 3e-03: G = 0.63523  drop 0.24618  share 0.484
+  nbar 1e-02: G = 0.47435  drop 0.40706  share 0.463
+  G(0) = 0.88141;  fitted p = 0.596, A = 7.251;  local slopes [0.749 0.665 0.551 0.418]
+  H1: HOLDS
+
+==============================================================================
+H2 large-nbar tail
+==============================================================================
+  nbar    2: eta*_empty 0.14862  G = 2.841e-02  share 0.182
+  nbar    5: eta*_empty 0.27446  G = 1.801e-02  share 0.180
+  nbar   10: eta*_empty 0.41734  G = 1.275e-02  share 0.209
+  nbar   20: eta*_empty 0.58186  G = 8.523e-03  share 0.280
+  nbar   50: eta*_empty 0.77360  G = 4.405e-03  share 0.505
+  nbar  100: eta*_empty 0.87167  G = 2.456e-03  share 0.884
+  all G > 1e-5: True;  log-slope q(10..100) = 0.715   H2: HOLDS
+
+==============================================================================
+H3 best share against nbar
+==============================================================================
+  0.0:0.500  0.0001:0.499  0.0003:0.497  0.001:0.493  0.003:0.484  0.01:0.463  0.03:0.427  0.1:0.361  0.2:0.312  0.5:0.246  1:0.206  2:0.182  5:0.180  10:0.209  20:0.280  50:0.505  100:0.884
+  largest rise +0.3790;  share at nbar 100 = 0.884   H3: KILLED
+
+==============================================================================
+H4 collapse in kappa* = 2 nbar (1 - eta*_empty) / (eta*_empty (c - 1))
+==============================================================================
+   kappa*   r=0.25    r=0.5     r=1.0   
+   0.1      0.3146    0.7996    2.6081     spread 729.0%
+   0.3      0.2684    0.7123    2.3859     spread 789.0%
+   1        0.1893    0.5549    1.9847     spread 948.5%
+   3        0.1040    0.3741    1.4996     spread 1342.1%
+   10       0.0298    0.1819    0.9502     spread 3088.7%
+  worst spread 3088.7%   H4: KILLED
+  G(0) by r: r=0.25: 0.3431, r=0.5: 0.8549, r=1.0: 2.7560
+
+==============================================================================
+H5 explaining-away without the shared vacuum (eta = 0.03, x = 0.5, r = 0.5)
+==============================================================================
+  min eigenvalue of V + i Omega (independent vacua, nbar 0): -1.1746e-01  -> NOT a quantum state
+  J_S'only: nbar 0 -0.03669 (G: -0.0367), nbar 0.5 -0.00055 (G: -0.0005);  ratio 0.0149
+  J_indep (classical fallback): nbar 0 -0.02868, nbar 0.5 -0.01462;  ratio 0.5098
+  ratio of ratios 34.275   H5: KILLED
+  (reading) classical analogue of the beam-splitter model: J nbar 0 -0.00166, nbar 0.5 -0.00087
+
+### copy_worth_diag.py
+
+==============================================================================
+E1 G/G(0) against kappa*
+==============================================================================
+  G(0): r=0.25: 0.3590, r=0.5: 0.8814, r=1.0: 2.8152
+   kappa*   r=0.25    r=0.5     r=1.0   
+   0.01     0.9558    0.9699    0.9790     spread 2.4%
+   0.03     0.9490    0.9618    0.9701     spread 2.2%
+   0.1      0.8764    0.9072    0.9265     spread 5.7%
+   0.3      0.7476    0.8081    0.8475     spread 13.4%
+   1        0.5273    0.6296    0.7050     spread 33.7%
+   3        0.2897    0.4245    0.5327     spread 83.9%
+   10       0.0830    0.2064    0.3375     spread 306.6%
+
+==============================================================================
+E2 best share as absolute weight w* = x* (1 - eta*_any), r = 0.5
+==============================================================================
+  nbar    0.0: eta*_any 0.0300  x* 0.500  w* 0.4850  x*·(1-eta*)/(1-eta*)… lost light 0.9700
+  nbar   0.01: eta*_any 0.0319  x* 0.463  w* 0.4487  x*·(1-eta*)/(1-eta*)… lost light 0.9681
+  nbar    0.1: eta*_any 0.0411  x* 0.361  w* 0.3462  x*·(1-eta*)/(1-eta*)… lost light 0.9589
+  nbar    0.5: eta*_any 0.0693  x* 0.246  w* 0.2291  x*·(1-eta*)/(1-eta*)… lost light 0.9307
+  nbar      2: eta*_any 0.1528  x* 0.182  w* 0.1540  x*·(1-eta*)/(1-eta*)… lost light 0.8472
+  nbar      5: eta*_any 0.2794  x* 0.180  w* 0.1298  x*·(1-eta*)/(1-eta*)… lost light 0.7206
+  nbar     10: eta*_any 0.4227  x* 0.209  w* 0.1205  x*·(1-eta*)/(1-eta*)… lost light 0.5773
+  nbar     20: eta*_any 0.5868  x* 0.280  w* 0.1156  x*·(1-eta*)/(1-eta*)… lost light 0.4132
+  nbar     50: eta*_any 0.7770  x* 0.505  w* 0.1126  x*·(1-eta*)/(1-eta*)… lost light 0.2230
+  nbar    100: eta*_any 0.8738  x* 0.884  w* 0.1115  x*·(1-eta*)/(1-eta*)… lost light 0.1262
+
+==============================================================================
+E3 J(0.5) at eta = 0.03, r = 0.5: quantum vs classical Gaussian with the same covariance
+==============================================================================
+   nbar      J_quantum    J_classical   quantum excess   excess / excess(0)
+   0.0       -0.03669    -0.00166     -0.03503        1.0000
+   0.0001    -0.03599    -0.00166     -0.03433        0.9800
+   0.001     -0.03265    -0.00165     -0.03100        0.8850
+   0.003     -0.02851    -0.00165     -0.02686        0.7668
+   0.01      -0.02142    -0.00163     -0.01980        0.5651
+   0.03      -0.01370    -0.00157     -0.01213        0.3462
+   0.1       -0.00613    -0.00140     -0.00473        0.1350
+   0.5       -0.00055    -0.00087     +0.00032        -0.0092
+   2.0       +0.00035    -0.00036     +0.00071        -0.0202
+
+real	0m16.798s
+user	0m16.675s
+sys	0m0.048s
+
+### indep_h.py
+independent recomputation (r = 0.5 unless stated)
+  nbar    0.0: eta*_empty 0.01597  eta*_any 0.03004  ratio 1.8814  best share 0.500
+  nbar   0.01: eta*_empty 0.02167  eta*_any 0.03194  ratio 1.4744  best share 0.463
+  nbar    0.5: eta*_empty 0.06505  eta*_any 0.06934  ratio 1.0659  best share 0.246
+  nbar    2.0: eta*_empty 0.14862  eta*_any 0.15284  ratio 1.0284  best share 0.182
+  nbar  100.0: eta*_empty 0.87167  eta*_any 0.87381  ratio 1.0025  best share 0.884
+  r 0.25, nbar 0: ratio 1.3590
+  r 1.0, nbar 0: ratio 3.8152
+  J(0.5) at eta 0.03: nbar 0 -0.03669,  nbar 0.5 -0.00055
+
+real	0m5.883s
+user	0m5.809s
+sys	0m0.012s

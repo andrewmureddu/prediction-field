@@ -1,0 +1,213 @@
+# addendum K output: everything kscore.py (parts checks, K1, K3, K4, K5, K6, K7), kdiag.py (E1-E3) and indep_k.py printed. Run 2026-11-21 ~07:55-08:10 UTC. K3-K7 and E1-E3 ran as parallel processes.
+
+######## out_checks.txt
+
+==============================================================================
+K0a conditional-covariance code vs gauss_core.condition(..., 'het') (100 random points)
+==============================================================================
+  worst |kcore - gauss_core| = 2.04e-14 bits   K0a PASS
+  (registered second identity I(Q:S'|rec) = I(Q:S' rec) - I(Q:rec) not run: a continuous classical record has
+   no finite entropy; replaced by the beam-splitter-plus-two-homodynes route in indep_k.py.)
+
+==============================================================================
+K0b nbar = 0: conditional QS' (heterodyne) has one unit symplectic eigenvalue (100 random points)
+==============================================================================
+  max |lambda_min - 1| = 8.87e-30;  min (lambda_max - 1) = 0.000401   K0b PASS
+  lift at nu = 1e-10: alpha_het = (lambda - 1)/(2 nu) = 0.50322394
+  lift at nu = 1e-20: alpha_het = (lambda - 1)/(2 nu) = 0.50322394
+
+==============================================================================
+K0c hand value J_het(eta 0.03, x 0.5, nbar 0) = -0.00171 +- 0.00005
+==============================================================================
+  J_het = -0.0017573876;  J_quantum = -0.0366863 (H: -0.0367)   K0c PASS
+
+==============================================================================
+K0d I model: heterodyne of R (y = 1) leaves E's conditional covariance vacuum
+==============================================================================
+  nbar 0.1: conditional var(x_E) = 1.0
+  nbar 0.5: conditional var(x_E) = 1.0
+  nbar 1: conditional var(x_E) = 1.0
+  nbar 2: conditional var(x_E) = 1.0
+  nbar 7: conditional var(x_E) = 1.0
+  K0d PASS
+
+==============================================================================
+bring-up: quantum code reproduces H's G(0) = 0.881414528 (J, 9 dp)
+==============================================================================
+  G(0) = 0.8814145283  x* = 0.5  eta*_empty = 0.015967642  eta*_any = 0.030041755
+
+[checks done in 6.4s]
+
+######## out_K1.txt
+
+==============================================================================
+K1 / K2 vacuum: heterodyne-record gain and its best share
+==============================================================================
+  eta*_empty 0.0159676425;  quantum eta*_any 0.0300417545 G(0) 0.88141453 x* 0.5
+  heterodyne eta*_het 0.0165002336  G_het(0) 0.0333544  x*_het 0.461441
+  R_het = G_het(0)/G(0) = 0.0378419
+  K1: HOLDS    K2: KILLED
+  heterodyne screened set is an interval from 0 at nbar 0: True
+  delta_het - I0 against x at eta = eta*_empty:
+    x  0.1: -0.000504456
+    x 0.25: -0.00108133
+    x  0.5: -0.00142146
+    x 0.75: -0.000296899
+    x  0.9: 0.00265461
+    x    1: 0.0159428
+
+[K1 done in 13.3s]
+
+######## out_K3.txt
+
+==============================================================================
+K3: quantum and heterodyne gains against nbar
+==============================================================================
+  nbar     0: eta*_empty 0.01596764  G 0.881415 (x* 0.5)   G_het 0.0333544 (x* 0.4614)   G_het/G 0.037842   [15s]
+  nbar  0.01: eta*_empty 0.02166629  G 0.474351 (x* 0.4635)   G_het 0.0182535 (x* 0.3503)   G_het/G 0.038481   [31s]
+  G_het(0.01)/G_het(0) = 0.547258   (quantum 0.538171)
+  K3: SNAPS
+
+[K3 done in 31.0s]
+
+######## out_K4.txt
+
+==============================================================================
+K4 heterodyne onset: D_het = G_het(0) - G_het(nbar), nbar = 1e-12 .. 1e-8
+==============================================================================
+  G_het(0) = 0.0333543999844544926617702  x* 0.46144083
+  nbar 1.0e-12: G_het 0.033354399972033931182  D 1.242056148e-11  D/(nbar ln 1/nbar) 0.44951511  x* 0.46144083   [41s]
+  nbar 1.0e-11: G_het 0.033354399869952911966  D 1.145015807e-10  D/(nbar ln 1/nbar) 0.45206732  x* 0.46144083   [54s]
+  nbar 1.0e-10: G_het 0.033354398936479053454  D 1.047975439e-9  D/(nbar ln 1/nbar) 0.45512995  x* 0.46144082   [67s]
+  nbar 1.0e-9: G_het 0.033354390475105980998  D 9.509348512e-9  D/(nbar ln 1/nbar) 0.45887307  x* 0.46144077   [79s]
+  nbar 1.0e-8: G_het 0.033354314595205924757  D 8.538924857e-8  D/(nbar ln 1/nbar) 0.46355099  x* 0.46144033   [92s]
+  local slope s (1e-12..1e-11) = 0.96467025;  fit D/nbar = A ln(1/nbar) + B: A = 0.42144, B = 0.7757, rel RMS 6.06e-07 (constant fit 1.37e-01)
+  K4: HOLDS
+
+[K4 done in 92.1s]
+
+######## out_K5.txt
+
+==============================================================================
+K5: quantum and heterodyne gains against nbar
+==============================================================================
+  nbar   0.1: eta*_empty 0.03486363  G 0.179329 (x* 0.3611)   G_het 0.00161088 (x* 0.1088)   G_het/G 0.0089828   [17s]
+  nbar   0.3: eta*_empty 0.05137051  G 0.0921408 (x* 0.2822)   G_het -7.84927e-14 (x* 0.0)   G_het/G -8.5188e-13   [31s]
+  nbar     1: eta*_empty 0.09543251  G 0.0423161 (x* 0.206)   G_het -3.84592e-14 (x* 0.0)   G_het/G -9.0886e-13   [39s]
+  nbar     3: eta*_empty 0.1953018  G 0.0230688 (x* 0.1764)   G_het -1.72922e-14 (x* 0.0)   G_het/G -7.4959e-13   [47s]
+  nbar    10: eta*_empty 0.4173418  G 0.012752 (x* 0.2087)   G_het -3.42354e-15 (x* 0.0)   G_het/G -2.6847e-13   [55s]
+  nbar    30: eta*_empty 0.6739172  G 0.00647991 (x* 0.3541)   G_het -8.6895e-16 (x* 0.0)   G_het/G -1.341e-13   [63s]
+  nbar   100: eta*_empty 0.8716661  G 0.00245572 (x* 0.8838)   G_het -3.86265e-15 (x* 0.0)   G_het/G -1.5729e-12   [69s]
+  nbar with G_het > G: []
+  K5: KILLED
+
+[K5 done in 69.3s]
+
+######## out_K6.txt
+
+==============================================================================
+K6 heterodyne key: m_het(y) = min_x I(Q:S'|het(F R_F^y)) at eta*_empty, nbar 0.5, 1, 2
+==============================================================================
+  nbar 0.5: eta*_empty 0.065050615  I0 0.05
+    m_het - eps at y = 0, 0.1, ..., 1: -8.802e-22 -8.802e-22 -8.802e-22 -1.227e-5 -9.337e-5 -0.0002075 -0.0003278 -0.000442 -0.0005449 -0.0006352 -0.0007135
+    best x at y = 0, 0.1, ..., 1:      0.0 0.0 0.0 0.00425 0.0109 0.0151 0.0174 0.0185 0.0187 0.0185 0.0179
+    m_het(1) - m_het(0) = -0.000713522;  decreases > 1e-15: 15, largest 6.039e-5 (0.0846 of span);  some y with m_het(y) < m_het(0) - 1e-9: True   [10s]
+  nbar 1: eta*_empty 0.095432509  I0 0.05
+    m_het - eps at y = 0, 0.1, ..., 1: 5.525e-22 5.525e-22 -3.997e-5 -0.0004526 -0.001065 -0.001727 -0.002372 -0.002969 -0.003502 -0.003969 -0.004373
+    best x at y = 0, 0.1, ..., 1:      0.0 0.0 0.00843 0.027 0.0394 0.0477 0.0528 0.0556 0.0565 0.056 0.0545
+    m_het(1) - m_het(0) = -0.00437294;  decreases > 1e-15: 17, largest 0.0003321 (0.076 of span);  some y with m_het(y) < m_het(0) - 1e-9: True   [18s]
+  nbar 2: eta*_empty 0.14861775  I0 0.05
+    m_het - eps at y = 0, 0.1, ..., 1: -7.061e-23 -7.061e-23 -0.0001957 -0.001262 -0.00266 -0.004102 -0.005475 -0.006732 -0.00786 -0.008858 -0.009734
+    best x at y = 0, 0.1, ..., 1:      0.0 0.0 0.0203 0.0489 0.0677 0.0803 0.0887 0.094 0.0968 0.0978 0.0972
+    m_het(1) - m_het(0) = -0.00973403;  decreases > 1e-15: 18, largest 0.000725 (0.0745 of span);  some y with m_het(y) < m_het(0) - 1e-9: True   [27s]
+  per nbar ['KILLED', 'KILLED', 'KILLED']   K6: KILLED
+
+[K6 done in 26.6s]
+
+######## out_K7.txt
+
+==============================================================================
+K7 best general-dyne record of F at nbar = 0 (double precision; theta irrelevant, checked below)
+==============================================================================
+  numpy general-dyne vs kcore: worst 6.4e-15
+  spread over theta in {0, 0.4, 1.1, pi/2, 2.5} at 10 random points: 1.8e-14
+  eta*_empty 0.01596764  eta*_gd 0.01650023  G_gd(0) 0.033354  best x 0.4614  best z 1
+  at the gd threshold: heterodyne (z = 1) at its best x gives 0.050000; x-homodyne-like (z = 1e-3) 0.050374; p-homodyne-like (z = 1e3) 0.050374
+  R_gd = G_gd(0)/G(0) = 0.03784
+  K7: HOLDS
+
+[K7 done in 1.2s]
+
+######## diag_E1.txt
+
+==============================================================================
+E1 H model: slope a_het = d(delta_het - I0)/dw at w -> 0, eta = eta*_empty(nbar)
+==============================================================================
+  nbar     0: eta*_empty 0.015967642  a_het -0.0055763143
+  nbar  0.01: eta*_empty 0.021666287  a_het -0.0046776845
+  nbar  0.05: eta*_empty 0.029119434  a_het -0.0027296287
+  nbar   0.1: eta*_empty 0.034863627  a_het -0.0015014068
+  nbar  0.15: eta*_empty 0.039554221  a_het -0.00069478574
+  nbar   0.2: eta*_empty 0.043753527  a_het -9.5339481e-5
+  nbar   0.3: eta*_empty 0.05137051  a_het 0.00076696565
+  nbar     1: eta*_empty 0.095432509  a_het 0.0031258288
+  a_het = 0 at nbar_c = 0.209228201
+  G_het near nbar_c (direct thresholds):
+    nbar = 0.8 nbar_c: G_het 0.000151146  x* 0.033731   [8s]
+    nbar = 0.9 nbar_c: G_het 3.37322e-5  x* 0.015984   [11s]
+    nbar = 0.95 nbar_c: G_het 7.99319e-6  x* 0.0077922   [14s]
+    nbar = 0.99 nbar_c: G_het 3.06733e-7  x* 0.0015282   [17s]
+    nbar = 1.01 nbar_c: G_het 4.169e-17  x* 0.0   [19s]
+    nbar = 1.05 nbar_c: G_het -5.19966e-16  x* 0.0   [22s]
+
+[E1 done in 21.6s]
+
+######## diag_E2.txt
+
+==============================================================================
+E2 I model: heterodyne-key slope b(y) = d(delta_het - I0)/dw at w -> 0, eta = eta*_empty; y0 where b = 0
+==============================================================================
+  nbar 0.5: b(0) = 0.0351087  b(1) = -0.1033018  y0 = 0.2536563
+     y0 + 0.01: gain eps - m_het = 6.361e-7  x* 0.00099181
+     y0 + 0.02: gain eps - m_het = 2.46863e-6  x* 0.001941
+     y0 + 0.04: gain eps - m_het = 9.30852e-6  x* 0.0037189
+     y0 + 0.08: gain eps - m_het = 3.32553e-5  x* 0.0068382
+     y0 - 0.01: gain -1.583e-23  x* 0.0   [3s]
+  nbar 1: b(0) = 0.0532779  b(1) = -0.2679515  y0 = 0.16585626
+     y0 + 0.01: gain eps - m_het = 3.74018e-6  x* 0.0026103
+     y0 + 0.02: gain eps - m_het = 1.44205e-5  x* 0.0050996
+     y0 + 0.04: gain eps - m_het = 5.37613e-5  x* 0.0097483
+     y0 + 0.08: gain eps - m_het = 0.000188774  x* 0.017911
+     y0 - 0.01: gain -9.841e-24  x* 0.0   [5s]
+  nbar 2: b(0) = 0.07255251  b(1) = -0.4112235  y0 = 0.14997128
+     y0 + 0.01: gain eps - m_het = 9.15885e-6  x* 0.004513
+     y0 + 0.02: gain eps - m_het = 3.51496e-5  x* 0.0087833
+     y0 + 0.04: gain eps - m_het = 0.000129917  x* 0.016675
+     y0 + 0.08: gain eps - m_het = 0.000449302  x* 0.03029
+     y0 - 0.01: gain 5.685e-25  x* 0.0   [8s]
+
+[E2 done in 7.8s]
+
+######## diag_E3.txt
+
+==============================================================================
+E3 I model, nbar = 1: threshold ratio eta*_any/eta*_empty with a heterodyne key vs the quantum key
+==============================================================================
+  y 0.03: het 1.0 (x* 0.0)   quantum 1.01281 (x* 0.02116)   [20s]
+  y 0.3: het 1.00831 (x* 0.02676)   quantum 1.39424 (x* 0.1349)   [40s]
+  y 1: het 1.08304 (x* 0.05605)   quantum 3.15592 (x* 0.3131)   [61s]
+  (I, I0a: quantum y = 1 at nbar 1 gave eta*_any 0.3012, ratio 3.156)
+
+[E3 done in 60.6s]
+
+######## out_indep.txt
+== H model (heterodyne via BS + two homodynes)
+  J_het(0.03, 0.5, nbar 0) = -0.0017574   (kscore: -0.0017574)
+  nbar 0.0: G_het 0.0333544  x* 0.4614   (kscore: 0.0333544 x* 0.4614)   [3s]
+  nbar 0.01: G_het 0.0182535  x* 0.3503   (kscore: 0.0182535 x* 0.3503)   [6s]
+  nbar 0.3: G_het 0.0000000  x* 0.0000   (kscore: 0 (x* 0))   [8s]
+  slope zero (finite difference h = 1e-7 in x) at nbar_c = 0.209225   (kdiag E1: 0.2092282)
+== I model (heterodyne of F and R_F^y)
+  nbar 1: eta*_empty 0.09543251; m_het(y = 1) - eps = -0.004373 at x* 0.0545   (kscore K6: -0.004373, x* 0.0545)
+  heterodyne-key threshold y0 (finite difference) = 0.165857   (kdiag E2: 0.1658563)
+  heterodyne key y = 1: eta*_any/eta*_empty = 1.08304   (kdiag E3: 1.08304)   [10s]

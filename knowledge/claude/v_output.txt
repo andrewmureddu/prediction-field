@@ -1,0 +1,294 @@
+# batch V output: everything the scripts printed (checks, v1-v5, indep, diagnostics). Run order as logged.
+
+######## out_checks.txt
+vscore.py checks  start 2026-11-30 07:58:58 UTC
+== V0a: J with b = 1/a equals ocore d_pair (tol 1e-12)
+   eta=0.03 x=1.0 y=1.0 nb=0.003 c=1.0 nu=1.0 s=0.0: dJ=0.060067564932633 dpair=0.060067564932633 diff=0.00e+00
+   eta=0.03 x=1.0 y=1.0 nb=0.003 c=1.0 nu=3.0 s=2.0: dJ=0.060067564932633 dpair=0.060067564932633 diff=0.00e+00
+   eta=0.031 x=0.7 y=0.01 nb=0.03 c=0.6 nu=1.0 s=0.0: dJ=0.055885603901649 dpair=0.055885603901649 diff=0.00e+00
+   eta=0.031 x=0.7 y=0.01 nb=0.03 c=0.6 nu=3.0 s=2.0: dJ=0.055885603901649 dpair=0.055885603901649 diff=0.00e+00
+   eta=0.2 x=0.4 y=0.3 nb=1.0 c=1.7 nu=1.0 s=0.0: dJ=0.060650515854640 dpair=0.060650515854640 diff=0.00e+00
+   eta=0.2 x=0.4 y=0.3 nb=1.0 c=1.7 nu=3.0 s=2.0: dJ=0.060650515854640 dpair=0.060650515854640 diff=0.00e+00
+== V0b: J (a = b = k, nu = 1, s = 0) equals ucore Mix.d_mix_S, TMS mode (tol 1e-10)
+   k=1.454 phi=+0.843689: dJ=0.051254465253229 dmix=0.066802164610093 diff=1.55e-02
+   k=1.454 phi=-0.843689: dJ=0.051254465253229 dmix=0.051254465253228 diff=5.00e-16
+   k=2.518 phi=+0.420249: dJ=0.050223525376668 dmix=0.053789083757083 diff=3.57e-03
+   k=2.518 phi=-0.420249: dJ=0.050223525376668 dmix=0.050223525376668 diff=2.78e-16
+== V0c: J at s = cap reproduces qcore d_hom_th (tol 1e-6); a = b = 0 equals heterodyne of F
+   eta*_hom=0.099192905103 th=1.416557 b=6.4319: dJ=0.050000000075 dhom=0.050000000111 diff=3.56e-11
+   eta*_hom=0.099192905103 th=1.416557 b=0.0000: dJ=0.050000011467 dhom=0.050000000111 diff=1.14e-08
+   eta*_hom=0.099192905103 th=1.416557 b=1.0000: dJ=0.050000001570 dhom=0.050000000111 diff=1.46e-09
+   hetF eta=0.03 x=1.0 y=1.0 nb=0.003: dJ=0.104398630939702 dhetF=0.104398630939702 diff=0.00e+00
+   hetF eta=0.2 x=0.5 y=0.3 nb=1.0: dJ=0.190772463804236 dhetF=0.190772463804236 diff=0.00e+00
+== V0d: at nb = 0, y = 1, x = 1, eta = eta*_empty(0): J(a=b=k<=1, nu=1, s=0) independent of k (tol 1e-12)
+   eta*_empty(0) = 0.01596764247403; delta = 0.065942842871015, 0.065942842871015, 0.065942842871015, 0.065942842871015; spread = 0.00e+00
+   (for contrast k = 1.5: 0.048569349983422)
+done in 1.2 s
+
+######## out_v1.txt
+vscore.py v1  start 2026-11-30 07:59:13 UTC
+== V1: n_x^J(y = 1.0)   [prior record set: 0.00343]
+    scan n = 0.0025: margin = +4.966861e-03  Gq = 6.824787e-01  x = 0.824366 a = 0.994971 b = 0.994971 s = -0.0000 nu = 1.000039 (sx = 1.0033e-02, sp = 1.0033e-02)
+    scan n = 0.003: margin = +2.159749e-03  Gq = 6.650742e-01  x = 0.843488 a = 0.995355 b = 0.995356 s = -0.0000 nu = 1.972391 (sx = 1.8279e-02, sp = 1.8279e-02)
+    scan n = 0.0033: margin = +6.041124e-04  Gq = 6.558056e-01  x = 0.847510 a = 0.992232 b = 0.992233 s = +0.0000 nu = 1.000239 (sx = 1.5479e-02, sp = 1.5479e-02)
+    scan n = 0.00343: margin = -4.406097e-05  Gq = 6.520226e-01  x = 0.853620 a = 0.993511 b = 0.993511 s = +0.0000 nu = 1.524998 (sx = 1.9726e-02, sp = 1.9726e-02)
+      bisect n = 0.00336437: margin = +2.812961e-04
+      bisect n = 0.00339703: margin = +1.189354e-04
+      bisect n = 0.00341347: margin = +3.751682e-05
+      bisect n = 0.00342173: margin = -3.252125e-06
+      bisect n = 0.00341760: margin = +1.713745e-05
+      bisect n = 0.00341966: margin = +6.943939e-06
+      bisect n = 0.00342069: margin = +1.846226e-06
+      bisect n = 0.00342121: margin = -7.030275e-07
+      bisect n = 0.00342095: margin = +5.717771e-07
+   n_x^J(1.0) = 0.003421   (margin at root -6.578e-08, Gq = 6.522779e-01, eta*_q = 0.0314883198)
+   optimum at root: x = 0.892283 a = 1.015102 b = 1.015102 s = -0.0000 nu = 2.171060 (sx = 6.6069e-02, sp = 6.6069e-02)
+   ratio to prior: 0.99740
+   V1: HOLD   (59 s)
+done in 59.5 s
+
+######## out_v2.txt
+vscore.py v2  start 2026-11-30 07:59:13 UTC
+== V2: n_x^J(y = 0.01)   [prior record set: 0.0347]
+    scan n = 0.032: margin = +6.197876e-04  Gq = 1.323612e-01  x = 1.000000 a = 1.457824 b = 1.457823 s = -0.0000 nu = 1.000000 (sx = 1.1252e+00, sp = 1.1252e+00)
+    scan n = 0.033: margin = +3.211678e-04  Gq = 1.265295e-01  x = 1.000000 a = 1.459629 b = 1.459629 s = +0.0000 nu = 1.000000 (sx = 1.1305e+00, sp = 1.1305e+00)
+    scan n = 0.0335: margin = +1.762629e-04  Gq = 1.237004e-01  x = 1.000000 a = 1.460541 b = 1.460541 s = +0.0000 nu = 1.000000 (sx = 1.1332e+00, sp = 1.1332e+00)
+    scan n = 0.034: margin = +3.419804e-05  Gq = 1.209272e-01  x = 1.000000 a = 1.461460 b = 1.461460 s = +0.0000 nu = 1.000000 (sx = 1.1359e+00, sp = 1.1359e+00)
+    scan n = 0.0347: margin = -1.600512e-04  Gq = 1.171360e-01  x = 1.000000 a = 1.462758 b = 1.462758 s = +0.0000 nu = 1.000000 (sx = 1.1397e+00, sp = 1.1397e+00)
+      bisect n = 0.03434822: margin = -6.309937e-05
+      bisect n = 0.03417366: margin = -1.449337e-05
+      bisect n = 0.03408672: margin = +9.841567e-06
+      bisect n = 0.03413017: margin = -2.328562e-06
+      bisect n = 0.03410844: margin = +3.755838e-06
+      bisect n = 0.03411930: margin = +7.136064e-07
+      bisect n = 0.03412473: margin = -8.075194e-07
+      bisect n = 0.03412202: margin = -4.696688e-08
+   n_x^J(0.01) = 0.034121   (margin at root +3.333e-07, Gq = 1.202662e-01, eta*_q = 0.0300038483)
+   optimum at root: x = 1.000000 a = 1.461683 b = 1.461683 s = -0.0000 nu = 1.000000 (sx = 1.1365e+00, sp = 1.1365e+00)
+   ratio to prior: 0.98330
+   V2: HOLD   (51 s)
+done in 51.3 s
+
+######## out_v3.txt
+vscore.py v3  start 2026-11-30 08:00:53 UTC
+== V3: n_x^J(y = 0.001)   [prior record set: 0.0649]
+    scan n = 0.06: margin = +2.235253e-04  Gq = 2.539774e-02  x = 1.000000 a = 2.517523 b = 2.517523 s = +0.0000 nu = 1.000000 (sx = 5.3379e+00, sp = 5.3379e+00)
+    scan n = 0.061: margin = +1.361110e-04  Gq = 2.347208e-02  x = 1.000000 a = 2.538557 b = 2.538556 s = +0.0000 nu = 1.000000 (sx = 5.4443e+00, sp = 5.4443e+00)
+    scan n = 0.062: margin = +5.288207e-05  Gq = 2.163550e-02  x = 1.000000 a = 2.559702 b = 2.559702 s = +0.0000 nu = 1.000000 (sx = 5.5521e+00, sp = 5.5521e+00)
+    scan n = 0.0625: margin = +1.281137e-05  Gq = 2.075002e-02  x = 1.000000 a = 2.570316 b = 2.570316 s = -0.0000 nu = 1.000000 (sx = 5.6065e+00, sp = 5.6065e+00)
+    scan n = 0.0632: margin = -4.158248e-05  Gq = 1.954658e-02  x = 1.000000 a = 2.585222 b = 2.585222 s = +0.0000 nu = 1.000000 (sx = 5.6834e+00, sp = 5.6834e+00)
+      bisect n = 0.06284903: margin = -1.455730e-05
+      bisect n = 0.06267427: margin = -9.156679e-07
+      bisect n = 0.06258707: margin = +5.937167e-06
+      bisect n = 0.06263066: margin = +2.508262e-06
+      bisect n = 0.06265246: margin = +7.956756e-07
+      bisect n = 0.06266336: margin = -6.002985e-08
+      bisect n = 0.06265791: margin = +3.678144e-07
+   n_x^J(0.001) = 0.062661   (margin at root +1.539e-07, Gq = 2.047014e-02, eta*_q = 0.0313728117)
+   optimum at root: x = 1.000000 a = 2.573732 b = 2.573732 s = -0.0000 nu = 1.000000 (sx = 5.6241e+00, sp = 5.6241e+00)
+   ratio to prior: 0.96550
+   V3: HOLD   (46 s)
+done in 46.4 s
+
+######## out_v4.txt
+vscore.py v4  start 2026-11-30 08:00:53 UTC
+== V4: n_x^J(y = 0.0001)   [prior record set: 0.0863]
+    scan n = 0.074: margin = +1.541109e-04  Gq = 5.264512e-03  x = 1.000000 a = 7.080511 b = 7.080520 s = -0.0000 nu = 1.000000 (sx = 4.9134e+01, sp = 4.9134e+01)
+    scan n = 0.076: margin = +7.906128e-05  Gq = 3.712416e-03  x = 1.000000 a = 7.292579 b = 7.292579 s = -0.0000 nu = 1.000000 (sx = 5.2182e+01, sp = 5.2182e+01)
+    scan n = 0.078: margin = +1.780776e-05  Gq = 2.441215e-03  x = 1.000000 a = 7.502506 b = 7.502518 s = -0.0000 nu = 1.000000 (sx = 5.5288e+01, sp = 5.5288e+01)
+    scan n = 0.0795: margin = -1.925711e-05  Gq = 1.668151e-03  x = 1.000000 a = 7.658599 b = 7.658598 s = -0.0000 nu = 1.000000 (sx = 5.7654e+01, sp = 5.7654e+01)
+      bisect n = 0.07874643: margin = -1.578375e-06
+      bisect n = 0.07837233: margin = +7.903698e-06
+      bisect n = 0.07855915: margin = +3.109657e-06
+      bisect n = 0.07865274: margin = +7.525741e-07
+      bisect n = 0.07869957: margin = -4.162810e-07
+      bisect n = 0.07867615: margin = +1.674163e-07
+      bisect n = 0.07868786: margin = -1.246724e-07
+      bisect n = 0.07868200: margin = +2.136943e-08
+   n_x^J(0.0001) = 0.078685   (margin at root -5.165e-08, Gq = 2.069242e-03, eta*_q = 0.0326750341)
+   optimum at root: x = 1.000000 a = 7.573926 b = 7.573924 s = +0.0000 nu = 1.000000 (sx = 5.6364e+01, sp = 5.6365e+01)
+   ratio to prior: 0.91176
+   V4: HOLD   (43 s)
+done in 43.0 s
+
+######## out_v5.txt
+vscore.py v5  start 2026-11-30 08:03:20 UTC
+== V5: G_J / G_bell at (nb, y) = (10, 1)
+   G_bell = 1.21969281 (eta*_bell = 0.926370656382, x* = 0.991817); also G_q = 1.004937
+      eta = 0.930052035558  min delta = 0.065642053359
+      eta = 0.926370563745  min delta = 0.045011331169
+      eta = 0.928211299651  min delta = 0.054822703571
+      eta = 0.927290931698  min delta = 0.049792353415
+      eta = 0.927751115675  min delta = 0.052276203019
+      eta = 0.927521023686  min delta = 0.051026467239
+      eta = 0.927405977692  min delta = 0.050407460091
+      eta = 0.927348454695  min delta = 0.050099419505
+      eta = 0.927319693197  min delta = 0.049945764687
+      eta = 0.927334073946  min delta = 0.050022561648
+      eta = 0.927326883571  min delta = 0.049984155556
+      eta = 0.927330478758  min delta = 0.050003356699
+      eta = 0.927328681165  min delta = 0.049993755652
+      eta = 0.927329579962  min delta = 0.049998556056
+      eta = 0.927330029360  min delta = 0.050000956348
+      eta = 0.927329804661  min delta = 0.049999756195
+      eta = 0.927329917010  min delta = 0.050000356270
+      eta = 0.927329860836  min delta = 0.050000056232
+      eta = 0.927329832748  min delta = 0.049999906213
+   G_J = 1.22199114 (eta*_J = 0.927329846792); delta just below = 0.049999485924
+   optimum: x = 0.991496 a = 0.999531 b = 0.999531 s = -0.0000 nu = 1.000005 (sx = 9.3722e-04, sp = 9.3722e-04)
+   check above: eta*(1+1e-06): min delta = 0.050004934342 (> eps)
+   check above: eta*(1+0.0001): min delta = 0.050496546982 (> eps)
+   check above: eta*(1+0.001): min delta = 0.055080018058 (> eps)
+   check above: eta*(1+0.01): min delta = 0.112699606060 (> eps)
+   check above: eta*(1+0.05): min delta = 0.720715999610 (> eps)
+   G_J/G_bell = 1.001884
+   V5: HOLD   (57 s)
+done in 57.1 s
+
+######## out_indep_v5.txt
+indep_v.py v5  start 2026-11-30 08:06:04 UTC
+  J at eta*_J(1-1e-06): delta(batch params) = 0.049995029011, Powell min = 0.049995028356 (<= eps)
+  J at eta*_J(1+1e-06): delta(batch params) = 0.050004934795, Powell min = 0.050004934342 (> eps)
+  eta*_empty(10) = 0.417341828638; Bell eta* = 0.926370656030, G_bell = 1.21969281; G_J = 1.22199114; ratio = 1.001884
+done in 1.8 s
+
+######## out_indep_1to4_run1.txt (run 1: margin = Powell result alone; bounded Powell sometimes ended above its start, see run 2)
+indep_v.py v1  start 2026-11-30 08:06:17 UTC
+  v1 nb = 0.0033868 (0.99 n_x): eta*_empty = 0.019038800435 eta*_q = 0.031476188213 Gq = 6.532653e-01
+     delta_J at batch params = 0.050169806752; Powell min = 0.050169735781; margin = +1.6974e-04  -> quantum key wins
+     Powell optimum: x=0.891164 a=1.015061 b=1.015061 s=-0.0000 nu=2.160652
+  v1 nb = 0.0034210 (1.00 n_x): eta*_empty = 0.019057475547 eta*_q = 0.031488291083 Gq = 6.522803e-01
+     delta_J at batch params = 0.050000336884; Powell min = 0.050000336884; margin = +3.3688e-07  -> quantum key wins
+     Powell optimum: x=0.892280 a=1.015102 b=1.015102 s=+0.0000 nu=2.171026
+  v1 nb = 0.0034552 (1.01 n_x): eta*_empty = 0.019076056646 eta*_q = 0.031500373342 Gq = 6.513042e-01
+     delta_J at batch params = 0.049832014221; Powell min = 0.049831945086; margin = -1.6805e-04  -> record wins
+     Powell optimum: x=0.893384 a=1.015142 b=1.015143 s=+0.0000 nu=2.181189
+done in 4.1 s
+indep_v.py v2  start 2026-11-30 08:06:22 UTC
+  v2 nb = 0.0337798 (0.99 n_x): eta*_empty = 0.026727420146 eta*_q = 0.029991955009 Gq = 1.221418e-01
+     delta_J at batch params = 0.050096423476; Powell min = 0.056537790361; margin = +6.5378e-03  -> quantum key wins
+     Powell optimum: x=0.973301 a=35.048317 b=-20.000000 s=-0.9947 nu=1.076749
+  v2 nb = 0.0341210 (1.00 n_x): eta*_empty = 0.026782839896 eta*_q = 0.030003860300 Gq = 1.202643e-01
+     delta_J at batch params = 0.050000237343; Powell min = 0.050000237343; margin = +2.3734e-07  -> quantum key wins
+     Powell optimum: x=1.000000 a=1.461684 b=1.461683 s=-0.0000 nu=1.000000
+  v2 nb = 0.0344622 (1.01 n_x): eta*_empty = 0.026837987631 eta*_q = 0.030015930485 Gq = 1.184121e-01
+     delta_J at batch params = 0.049905340261; Powell min = 0.049905337319; margin = -9.4663e-05  -> record wins
+     Powell optimum: x=1.000000 a=1.462316 b=1.462315 s=+0.0000 nu=1.000000
+done in 2.9 s
+indep_v.py v3  start 2026-11-30 08:06:26 UTC
+  v3 nb = 0.0620344 (0.99 n_x): eta*_empty = 0.030666770239 eta*_q = 0.031328371937 Gq = 2.157390e-02
+     delta_J at batch params = 0.050050134544; Powell min = 0.050217336320; margin = +2.1734e-04  -> quantum key wins
+     Powell optimum: x=1.000000 a=26.513171 b=3.084178 s=-4.1973 nu=2.789630
+  v3 nb = 0.0626610 (1.00 n_x): eta*_empty = 0.030743532534 eta*_q = 0.031372837481 Gq = 2.046951e-02
+     delta_J at batch params = 0.050000125334; Powell min = 0.050000125334; margin = +1.2533e-07  -> quantum key wins
+     Powell optimum: x=1.000000 a=2.573740 b=2.573742 s=-0.0000 nu=1.000000
+  v3 nb = 0.0632876 (1.01 n_x): eta*_empty = 0.030819964168 eta*_q = 0.031417837598 Gq = 1.939890e-02
+     delta_J at batch params = 0.049951789551; Powell min = 0.050125835238; margin = +1.2584e-04  -> quantum key wins
+     Powell optimum: x=1.000000 a=28.316813 b=3.297905 s=-4.0460 nu=2.865487
+done in 3.5 s
+indep_v.py v4  start 2026-11-30 08:06:30 UTC
+  v4 nb = 0.0778981 (0.99 n_x): eta*_empty = 0.032519945214 eta*_q = 0.032601221172 Gq = 2.499265e-03
+     delta_J at batch params = 0.050020611285; Powell min = 0.050020598207; margin = +2.0598e-05  -> quantum key wins
+     Powell optimum: x=1.000000 a=7.491908 b=7.491884 s=+0.0000 nu=1.000000
+  v4 nb = 0.0786850 (1.00 n_x): eta*_empty = 0.032607568969 eta*_q = 0.032675040696 Gq = 2.069204e-03
+     delta_J at batch params = 0.049999946557; Powell min = 0.049999946557; margin = -5.3443e-08  -> record wins
+     Powell optimum: x=1.000000 a=7.573934 b=7.573914 s=-0.0000 nu=1.000000
+  v4 nb = 0.0794719 (1.01 n_x): eta*_empty = 0.032694839030 eta*_q = 0.032749807330 Gq = 1.681253e-03
+     delta_J at batch params = 0.049981381941; Powell min = 0.049981369183; margin = -1.8631e-05  -> record wins
+     Powell optimum: x=1.000000 a=7.655651 b=7.655678 s=-0.0000 nu=1.000000
+done in 3.8 s
+
+######## out_indep_1to4_run2.txt (run 2: margin = min(start value, Powell))
+indep_v.py v1  start 2026-11-30 08:08:13 UTC
+  v1 nb = 0.0033868 (0.99 n_x): eta*_empty = 0.019038800435 eta*_q = 0.031476188213 Gq = 6.532653e-01
+     delta_J at batch params = 0.050169806752; Powell = 0.050169735781; min = 0.050169735781; margin = +1.6974e-04  -> quantum key wins
+     Powell optimum: x=0.891164 a=1.015061 b=1.015061 s=-0.0000 nu=2.160652
+  v1 nb = 0.0034210 (1.00 n_x): eta*_empty = 0.019057475547 eta*_q = 0.031488291083 Gq = 6.522803e-01
+     delta_J at batch params = 0.050000336884; Powell = 0.050000336884; min = 0.050000336884; margin = +3.3688e-07  -> quantum key wins
+     Powell optimum: x=0.892280 a=1.015102 b=1.015102 s=+0.0000 nu=2.171026
+  v1 nb = 0.0034552 (1.01 n_x): eta*_empty = 0.019076056646 eta*_q = 0.031500373342 Gq = 6.513042e-01
+     delta_J at batch params = 0.049832014221; Powell = 0.049831945086; min = 0.049831945086; margin = -1.6805e-04  -> record wins
+     Powell optimum: x=0.893384 a=1.015142 b=1.015143 s=+0.0000 nu=2.181189
+done in 2.0 s
+indep_v.py v2  start 2026-11-30 08:08:16 UTC
+  v2 nb = 0.0337798 (0.99 n_x): eta*_empty = 0.026727420146 eta*_q = 0.029991955009 Gq = 1.221418e-01
+     delta_J at batch params = 0.050096423476; Powell = 0.056537790361; min = 0.050096423476; margin = +9.6423e-05  -> quantum key wins
+     Powell optimum: x=0.973301 a=35.048317 b=-20.000000 s=-0.9947 nu=1.076749
+  v2 nb = 0.0341210 (1.00 n_x): eta*_empty = 0.026782839896 eta*_q = 0.030003860300 Gq = 1.202643e-01
+     delta_J at batch params = 0.050000237343; Powell = 0.050000237343; min = 0.050000237343; margin = +2.3734e-07  -> quantum key wins
+     Powell optimum: x=1.000000 a=1.461684 b=1.461683 s=-0.0000 nu=1.000000
+  v2 nb = 0.0344622 (1.01 n_x): eta*_empty = 0.026837987631 eta*_q = 0.030015930485 Gq = 1.184121e-01
+     delta_J at batch params = 0.049905340261; Powell = 0.049905337319; min = 0.049905337319; margin = -9.4663e-05  -> record wins
+     Powell optimum: x=1.000000 a=1.462316 b=1.462315 s=+0.0000 nu=1.000000
+done in 1.8 s
+indep_v.py v3  start 2026-11-30 08:08:18 UTC
+  v3 nb = 0.0620344 (0.99 n_x): eta*_empty = 0.030666770239 eta*_q = 0.031328371937 Gq = 2.157390e-02
+     delta_J at batch params = 0.050050134544; Powell = 0.050217336320; min = 0.050050134544; margin = +5.0135e-05  -> quantum key wins
+     Powell optimum: x=1.000000 a=26.513171 b=3.084178 s=-4.1973 nu=2.789630
+  v3 nb = 0.0626610 (1.00 n_x): eta*_empty = 0.030743532534 eta*_q = 0.031372837481 Gq = 2.046951e-02
+     delta_J at batch params = 0.050000125334; Powell = 0.050000125334; min = 0.050000125334; margin = +1.2533e-07  -> quantum key wins
+     Powell optimum: x=1.000000 a=2.573740 b=2.573742 s=-0.0000 nu=1.000000
+  v3 nb = 0.0632876 (1.01 n_x): eta*_empty = 0.030819964168 eta*_q = 0.031417837598 Gq = 1.939890e-02
+     delta_J at batch params = 0.049951789551; Powell = 0.050125835238; min = 0.049951789551; margin = -4.8210e-05  -> record wins
+     Powell optimum: x=1.000000 a=28.316813 b=3.297905 s=-4.0460 nu=2.865487
+done in 2.1 s
+indep_v.py v4  start 2026-11-30 08:08:20 UTC
+  v4 nb = 0.0778981 (0.99 n_x): eta*_empty = 0.032519945214 eta*_q = 0.032601221172 Gq = 2.499265e-03
+     delta_J at batch params = 0.050020611285; Powell = 0.050020598207; min = 0.050020598207; margin = +2.0598e-05  -> quantum key wins
+     Powell optimum: x=1.000000 a=7.491908 b=7.491884 s=+0.0000 nu=1.000000
+  v4 nb = 0.0786850 (1.00 n_x): eta*_empty = 0.032607568969 eta*_q = 0.032675040696 Gq = 2.069204e-03
+     delta_J at batch params = 0.049999946557; Powell = 0.049999946557; min = 0.049999946557; margin = -5.3443e-08  -> record wins
+     Powell optimum: x=1.000000 a=7.573934 b=7.573914 s=-0.0000 nu=1.000000
+  v4 nb = 0.0794719 (1.01 n_x): eta*_empty = 0.032694839030 eta*_q = 0.032749807330 Gq = 1.681253e-03
+     delta_J at batch params = 0.049981381941; Powell = 0.049981369183; min = 0.049981369183; margin = -1.8631e-05  -> record wins
+     Powell optimum: x=1.000000 a=7.655651 b=7.655678 s=-0.0000 nu=1.000000
+done in 1.5 s
+
+######## out_diag_a.txt (UNREGISTERED diagnostics)
+vdiag.py d2  start 2026-11-30 08:03:20 UTC
+   nb = 0.078: Fdiff(pair/het/hom) = -4.097244e-04
+   nb = 0.08: Fdiff(pair/het/hom) = +5.501559e-04
+   nb = 0.082: Fdiff(pair/het/hom) = +1.244806e-03
+   nb = 0.084: Fdiff(pair/het/hom) = +1.681540e-03
+D2 n_x(1e-4) with pair, het, hom = 0.078784
+done in 57.7 s
+vdiag.py d3 0.1 0.009 0.011 0.012 0.013  start 2026-11-30 08:04:18 UTC
+D3 n_x^J(0.1) = 0.011733306923952904   optimum x = 1.000000 a = 1.187916 b = 1.187916 s = +0.0000 nu = 1.000000 (sx = 4.1114e-01, sp = 4.1114e-01)
+done in 66.7 s
+vdiag.py d3 0.002 0.050 0.053 0.055 0.057  start 2026-11-30 08:05:25 UTC
+D3 n_x^J(0.002) = 0.05474394960846438   optimum x = 1.000000 a = 2.047741 b = 2.047742 s = +0.0000 nu = 1.000000 (sx = 3.1932e+00, sp = 3.1932e+00)
+done in 50.6 s
+vdiag.py d3 1e-5 0.080 0.082 0.083 0.084 0.085 0.0862  start 2026-11-30 08:06:16 UTC
+D3 n_x^J(1e-05) = 0.08400388327117332   optimum x = 1.000000 a = 25.017136 b = 25.017100 s = -0.0000 nu = 1.000000 (sx = 6.2488e+02, sp = 6.2483e+02)
+done in 42.8 s
+
+######## out_diag_b.txt (UNREGISTERED diagnostics)
+vdiag.py d1 0.003421  start 2026-11-30 08:05:21 UTC
+D1 nb = 0.003421: G_bell = 0.65091004  G_J = 0.65227177  ratio = 1.002092  sup-check ok
+   optimum: x = 0.850463 a = 0.991886 b = 0.991886 s = +0.0000 nu = 1.000196 (sx = 1.6166e-02, sp = 1.6166e-02)
+done in 159.7 s
+vdiag.py d1 0.01  start 2026-11-30 08:08:01 UTC
+D1 nb = 0.01: G_bell = 1.13102711  G_J = 1.13968158  ratio = 1.007652  sup-check ok
+   optimum: x = 0.942721 a = 1.006216 b = 1.006216 s = -0.0000 nu = 5.961986 (sx = 7.4351e-02, sp = 7.4351e-02)
+done in 156.0 s
+vdiag.py d1 0.1  start 2026-11-30 08:10:38 UTC
+D1 nb = 0.1: G_bell = 3.61175328  G_J = 3.66587839  ratio = 1.014986  sup-check ok
+   optimum: x = 0.966097 a = 0.988604 b = 0.988604 s = +0.0000 nu = 1.000110 (sx = 2.2664e-02, sp = 2.2664e-02)
+done in 143.0 s
+vdiag.py d1 1  start 2026-11-30 08:13:01 UTC
+D1 nb = 1.0: G_bell = 5.02489705  G_J = 5.06311726  ratio = 1.007606  sup-check ok
+   optimum: x = 0.987315 a = 0.996637 b = 0.996637 s = +0.0000 nu = 1.000050 (sx = 6.7147e-03, sp = 6.7147e-03)
+done in 109.0 s
+vdiag.py d1 100  start 2026-11-30 08:14:50 UTC
+D1 nb = 100.0: G_bell = 0.13810241  G_J = 0.13822837  ratio = 1.000912  sup-check ok
+   optimum: x = 0.991996 a = 0.999951 b = 0.999951 s = +0.0000 nu = 1.000029 (sx = 9.8141e-05, sp = 9.8141e-05)
+done in 32.2 s
+
+######## out_diag2.txt (UNREGISTERED diagnostics)
+vdiag2.py start 2026-11-30 08:08:40 UTC
+D4 n_q0(r = 0.5) = [0.08626844687934289]  (signs ['-6.81e-05', '-3.34e-06', '+5.00e-08', '+5.00e-08'])
+   y = 1e-5, nb = 0.0835: Fdiff(pair/het/hom) = -8.909614e-05
+   y = 1e-5, nb = 0.084: Fdiff(pair/het/hom) = -1.256959e-06
+   y = 1e-5, nb = 0.0845: Fdiff(pair/het/hom) = +7.025324e-05
+D5 n_x(1e-5) with pair, het, hom = 0.084010
+done in 20.7 s
