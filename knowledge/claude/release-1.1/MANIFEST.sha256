@@ -1,19 +1,17 @@
 # MANIFEST.sha256 -- release 1.1 candidate (sha256sum -c format; run from the release root).
-# Built 2026-11-27 04:45 UTC by Claude (scheduled run 5). Regenerated 2026-11-28 07:55 UTC (scheduled run, README
-# fixes) and 2026-11-30 03:55 UTC (scheduled run, README caveat update from addendum U): each time only README.md
-# changed; its new hash equals the project's version token at upload. The other 98 lines are carried forward from
-# the 27 Nov build: no other covered file was written after it (agenda run log, 27-30 Nov).
-# Every hash below is attested by a second route:
-#   predictions/: the registered hashes (PREDICTIONS-1.1.sha256), confirmed by round-trip and version token;
-#   code/, audit/, outputs/reference/, outputs/rerun-2026-11-26/rerun_[L-Q].txt: SHA256-F-K.txt / SHA256-L-Q.txt,
-#     each equal to the project's version token at upload;
-#   notes/, run_all_1.1.sh, README.md (30 Nov): the version token returned at upload, equal to the local sha256;
-#   LICENSE, requirements.txt: hashed locally at upload in run 5.
-# NOT covered (no attested hash on record; regenerate with sha256sum over the downloaded tree before release):
-#   outputs/rerun-2026-11-26/rerun_[F-K].txt, RERUN-F-K.md, RERUN-L-Q.md, SHA256-F-K.txt, SHA256-L-Q.txt,
-#   PREDICTIONS-1.1.sha256, MANIFEST-PLAN.md, verify_roundtrip.py, verify_roundtrip_output*.txt, this file.
-b9ed615fc0a52cc7757b4062407dd580f3b4a64b47a6b7ac0e0a89d5ba8c125b  LICENSE
+# Built 2026-11-27 04:45 UTC by Claude (scheduled run 5); updated 2026-11-28 (run 6) and 2026-11-30 (run 7).
+# Regenerated 2026-12-12 over the full release-1.1 tree after renaming LICENSE.md -> LICENSE and embedding
+# the verbatim Creative Commons CC0 1.0 Universal legal code (local Git tag v1.1; nothing published).
+# Every previously covered file (98/98 excluding LICENSE) matches its 2026-11-30 hash byte-for-byte.
+# Excludes MANIFEST.sha256 itself and ephemeral outputs/rerun/.
+ea497c00d109bbe4c615e8cbaa4bdcc119a41edb4b75b9a7b9dc4ac5917dc9ed  LICENSE
+8f9ba92caba933d2cf83c06d22ff247a25160f576200b6949c5b26bcfe798c38  MANIFEST-PLAN.md
+3b857f85f2bb2d9790a997ca4e9149eed599665cd5c4437c5b76e150357d9a95  PREDICTIONS-1.1.sha256
 04d659591f75b01c23f4446aa19c9bff71fc6f1940d646de9f94d91f2107fe6d  README.md
+a885caf78da193b0be8cc15191e323599ce616405c1ceb40e9e700d80afa17fb  RERUN-F-K.md
+320f827065561d7f721c11b2e9b344a7beef36e3fbdca47c0f487739d85a8076  RERUN-L-Q.md
+eb6a3f5032c26495a06ce8475f68d7aa0e7de39d0f23e57b89bf85c066f82552  SHA256-F-K.txt
+a2b69b408647c0ddff83d3ef525f7a6cbb868c27c358dc87c0932542ef5e3cd2  SHA256-L-Q.txt
 a070918a41b5c52000f462b5de37bcd9facdc569404f5c32ac4b36a5cae31104  audit/indep_f.py
 abad004c29d467c34cebe10e2851309a5a5bb806cab8a3658395b9f80820d9e5  audit/indep_g.py
 bc1e5c95af319cfa5b4f9adb00b245a113ac8cf2f9e29905e57d54e7d9816e24  audit/indep_h.py
@@ -91,6 +89,12 @@ b936ef355902c4b4d4879ba348ec970a626cc7808818981029a8940e747ac836  outputs/refere
 3194aa8135568d477ba0d17ad7888b25a68f77d3492da5f594c08c84b09dd40d  outputs/reference/addendum_o_output.txt
 159ca7078356f39744bd09a0771e7be23b3a28a62432d568aea00d9b4eb0513e  outputs/reference/addendum_p_output.txt
 d57131f1446b8f9ef5bca6b06a50325d4da00a1fc9d16c6c9feb08f3ce7fa7d8  outputs/reference/addendum_q_output.txt
+be301f851b736abd368535019454c1b6ab70de067eebd49112c1efc2c663abcd  outputs/rerun-2026-11-26/rerun_F.txt
+2602ed180c5757994e8680c811ee09d6fc74e786fdce82b9c3d543abb0d11dd8  outputs/rerun-2026-11-26/rerun_G.txt
+95351a1e5951a1fd3df6143bffda08f0137f36e13ab93cc55b89fab42d042762  outputs/rerun-2026-11-26/rerun_H.txt
+c1ec8f50379044b80eb8ab734ebac800f330725009dce6ba02df5516a86b4345  outputs/rerun-2026-11-26/rerun_I.txt
+4a04599aedbae653c04ddb8f70fb670ac9b603d4ebafd4a4777836aa388da772  outputs/rerun-2026-11-26/rerun_J.txt
+444a8e61a7624070020f2e091acadc62edb78112ca352393fffce4878854499b  outputs/rerun-2026-11-26/rerun_K.txt
 a854b978d0f6c67e66bd45a6f88bf3e17eff005115d3e58947a5b85f76780f7d  outputs/rerun-2026-11-26/rerun_L.txt
 e00c09e5cacd0ce5ae27e9f89c6d317d09c3361c20fa6f57a630a7577cacf6f3  outputs/rerun-2026-11-26/rerun_M.txt
 fd62dc964a5c5a2c1f8a0e5d922137342f037f7fd2e38d65844384dd2831019e  outputs/rerun-2026-11-26/rerun_N.txt
@@ -111,3 +115,8 @@ c3918494a41eb3fe49a97445519566a2f22a4763c2e136ae6f6dbf187f1aaa2a  predictions/pr
 6eb5fb778e47966cf90330ff94417f1f0e961163fd41e1a9d2b1258a145e4623  predictions/predictions_gauss_q.md
 895fd91db7605aff32868521a49333181dc8a9fc6ce33c17f08248918efd8b3b  requirements.txt
 a636b0a2d4e8d0f0709fdb5af3574a99066454aeba8efb97933d9d65c89c8a53  run_all_1.1.sh
+9421b35010ea144ebece072d9acabf03baf0f258ef345b32850cd7804aa30adc  verify_roundtrip.py
+0abfe729234706198287bf5088962c12e0ef4bb118ce0d6aec3df3fff2d0376d  verify_roundtrip_output.txt
+2084d1652fdf548c2df618b1520a003b07a440dcde336b8914a883a7b742a7ce  verify_roundtrip_output_run2.txt
+0a5fcd61fa30367a80c858a19253c4bb095470aec26fad5692ed265eb2f561a6  xcheck_run7.py
+0fdcc2ee1809455b6b6a488ae55ea49ad7b40b378ccac13b878810af078e9978  xcheck_run7_output.txt

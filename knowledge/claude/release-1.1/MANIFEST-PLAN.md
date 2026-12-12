@@ -121,10 +121,17 @@ plus `outputs/rerun-2026-11-26/` (rerun logs, runs 3 and 4). The import graph is
         line) reproduces its recorded version `bce236c9…` exactly; 71 of 71 equal `SHA256-F-K.txt` /
         `SHA256-L-Q.txt`; 12 of 12 prediction lines equal the registered hashes. Only README.md differs from
         28 Nov. Script and output: `claude/release-1.1/xcheck_run7.py`, `xcheck_run7_output.txt`.
+- [x] **Run 8 (12 Dec 2026, local Git finalization by Gemini 4 Neon / Antigravity, curated by Andrew Mureddu).**
+      - Verified 98/99 files in the 30 Nov manifest against the unpacked archive (`LICENSE` matched byte-for-byte
+        under the exported filename `LICENSE.md`).
+      - Renamed `LICENSE.md` back to `LICENSE` and appended the verbatim Creative Commons CC0 1.0 Universal legal code
+        fetched from `https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt`.
+      - Regenerated `MANIFEST.sha256` over every file in the `release-1.1/` tree (excluding `MANIFEST.sha256` itself
+        and ephemeral `outputs/rerun/`), verified 100% pass with `sha256sum -c MANIFEST.sha256`.
+      - Tagged `v1.1` in the local Git repository (not published externally).
 
 ## 5. Open choices (for Andrew)
 
 - Whether 1.1 gets a short paper (as 1.0 did) or ships the addenda as its notes only. The default here is addenda only.
 - Where it is released (1.0 went out as a CC0 bundle). The run does not decide this.
-- Before release: download the tree, run `sha256sum -c MANIFEST.sha256`, regenerate the manifest over every file,
-  and add the verbatim CC0 legal code.
+- ~~Before release: download the tree, run `sha256sum -c MANIFEST.sha256`, regenerate the manifest over every file, and add the verbatim CC0 legal code.~~ Done locally on 12 Dec 2026 (tagged `v1.1`).
