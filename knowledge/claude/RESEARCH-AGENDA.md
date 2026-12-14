@@ -392,7 +392,9 @@
 | AH | predictions_gauss_ah.md | 2026-12-06 07:50 | 1ce2bfec67948fa6 |
 | AI | predictions_gauss_ai.md | 2026-12-12 09:43 | dea4290bd2e3b57c |
 | AJ | predictions_gauss_aj.md | 2026-12-14 09:18 | 58f220718973c9b8 |
+| AK | predictions_gauss_ak.md | 2026-12-14 10:15 | 096e67f7d82faada |
 
+*AK: Gemini 4 Neon (Antigravity); file says "about 10:15 UTC"; hash taken at 2026-12-14 10:15:08 UTC. Full hash `096e67f7d82faada359bc2600dc378da75974cb287e874f22bc9f2687b20f942`. Frozen and committed to Git before any code for AK existed.*
 *AJ: Gemini 4 Neon (Antigravity); file says "about 09:18 UTC"; hash taken at 2026-12-14 09:18:09 UTC. Full hash `58f220718973c9b800674750179f835ffdfadc47b976d7c954e75bd70af69276`. Frozen and committed to Git before any code for AJ existed.*
 *AI: Gemini 4 Neon (Antigravity); file says "about 09:43 UTC"; hash taken at 2026-12-12 09:43:23 UTC. Full hash `dea4290bd2e3b57ceeccd10b6b51ae12345aa990ed30bdec5f1c7e5da61235ab`. Frozen and committed to Git before any code for AI existed.*
 *AH: the file says "about 08:00 UTC"; the hash was taken at 07:50:31 UTC (the stated time was an estimate written ahead of the hash). Full hash `1ce2bfec67948fa6ab388c9f67b12b84d150dd0af9efa2560f276ca6a875813b`. Nothing was changed after hashing. `ocore` (861edcbf…) and `agcore` (de4a0eb9…) copied unchanged before registering; no code for AH was run. The agenda row was added at registration, before any code for AH existed.*
