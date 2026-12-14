@@ -1,0 +1,262 @@
+Python 3.14.0 | numpy 2.5.3
+
+==============================================================================
+AJ0a check: static QND (omega=0) vs Addendum F closed form & p-eraser survival
+==============================================================================
+  static QND worst |ODE - CF| = 8.239e-12 bits | t_x(0) = 0.273749 (ref 0.27375)
+  p-eraser (omega=2, nbar=0.5) worst |I_c - 2f(c)| = 2.356e-07 bits
+  AJ0a: FAIL  [0.29s]
+
+==============================================================================
+AJ0b check: purity conservation at eta_d=1, nbar=0 across (lam, omega, alpha)
+==============================================================================
+  worst ||V Omega V - Omega||_inf = 9.407e-13 | worst |I_c - 2 S(Q)| = 1.989e-07 bits
+  AJ0b: FAIL  [0.63s]
+
+==============================================================================
+AJ0c check: steady-state Riccati fixed point V_SS*(40) vs closed form
+==============================================================================
+  (om=0.5, nb=0.0, eta_d=1.0): err_V=1.42e-14, nu_S=1.0000000 vs 1.0000000, gamma_I=0.78615
+  (om=1.0, nb=0.0, eta_d=1.0): err_V=1.11e-16, nu_S=1.0000000 vs 1.0000000, gamma_I=0.91018
+  (om=1.0, nb=0.0, eta_d=0.5): err_V=1.47e-12, nu_S=1.4142136 vs 1.4142136, gamma_I=0.67044
+  (om=1.0, nb=0.5, eta_d=1.0): err_V=1.11e-16, nu_S=2.0000000 vs 2.0000000, gamma_I=0.91018
+  (om=1.0, nb=0.5, eta_d=0.5): err_V=9.02e-14, nu_S=2.4494897 vs 2.4494897, gamma_I=0.76288
+  AJ0c: PASS  [1.29s]
+
+==============================================================================
+AJ0d check: pure-loss (lam=1, omega=0) Riccati vs closed forms
+==============================================================================
+  worst |ODE - CF| across t in (0.5, 2, 5) = 2.951e-13
+  AJ0d: PASS  [1.35s]
+
+==============================================================================
+AJ1: short-time MBF rate form and universal +(c*omega^2/16) t^3 log2(1/t) shift
+==============================================================================
+  Derived leading coefficient c*omega^2/16 = 0.38577016 (omega=2.0, r0=0.5)
+  x (alpha=0)     t=0.01  : d(w)-d(0) = +1.4261e-06 (rel 9.13e-05) | R(t) = 0.214649
+  x (alpha=0)     t=0.001 : d(w)-d(0) = +1.7710e-09 (rel 6.24e-07) | R(t) = 0.177704
+  p (alpha=pi/2)  t=0.01  : d(w)-d(0) = +1.3311e-06 (rel 4.32e-05) | R(t) = 0.200345
+  p (alpha=pi/2)  t=0.001 : d(w)-d(0) = +9.0989e-08 (rel 2.08e-05) | R(t) = 9.130115
+  univ=True, pos=True, shrink=False -> AJ1: KILL  [1.36s]
+
+==============================================================================
+AJ2: oscillator-accelerated exponential screening & RWA saturation
+==============================================================================
+  Closed-form RWA limit t_screen(inf) = 4.460323
+  omega =   0.0: t_screen = 89.55431  (speedup   1.00x)  a*(om) = 0.00000
+  omega =   0.2: t_screen =  8.15386  (speedup  10.98x)  a*(om) = 0.57264
+  omega =   0.5: t_screen =  5.92567  (speedup  15.11x)  a*(om) = 0.78615
+  omega =   1.0: t_screen =  5.02462  (speedup  17.82x)  a*(om) = 0.91018
+  omega =   2.0: t_screen =  4.63101  (speedup  19.34x)  a*(om) = 0.97174
+  omega =   5.0: t_screen =  4.48973  (speedup  19.95x)  a*(om) = 0.99509
+  omega =  20.0: t_screen =  4.46220  (speedup  20.07x)  a*(om) = 0.99969
+  decay [14,18] omega=0.5: I(14)=1.670e-04, I(18)=8.781e-06, gamma_eff=0.73637 vs a*=0.78615 (ratio 0.9367)
+  decay [14,18] omega=1.0: I(14)=3.059e-05, I(18)=9.950e-07, gamma_eff=0.85642 vs a*=0.91018 (ratio 0.9409)
+  t_screen(1)=5.02462, rel20=0.0420%, g_ratios={0.5: np.float64(0.9366789308119478), 1.0: np.float64(0.9409308693754623)} -> AJ2: HOLD  [4.11s]
+
+==============================================================================
+AJ3: Monitoring-Beats-Forgetting crossing t_x(omega) rises with omega
+==============================================================================
+  omega =   0.0: crossings = [0.273749]  min_Delta = -0.72008 at t=10.00  Delta(10)=-0.72008
+  omega =   0.5: crossings = [0.277044]  min_Delta = -0.38929 at t=3.27  Delta(10)=-0.25595
+  omega =   1.0: crossings = [0.284807]  min_Delta = -0.40222 at t=4.22  Delta(10)=-0.25180
+  omega =   2.0: crossings = [0.311954]  min_Delta = -0.42515 at t=3.68  Delta(10)=-0.25206
+  omega =   5.0: crossings = [0.411141]  min_Delta = -0.43468 at t=3.41  Delta(10)=-0.25179
+  omega =  20.0: crossings = [0.412981]  min_Delta = -0.43636 at t=3.36  Delta(10)=-0.25181
+  single=True, tx(0)=0.273749, tx(20)=0.412981 -> AJ3: HOLD  [7.84s]
+
+==============================================================================
+AJ4: pure photon-loss (lam=1, omega=0) critical squeezing r_crit = arsinh(1)
+==============================================================================
+  Derived r_crit = arsinh(1) = 0.8813736
+  r0 = 0.50: HET roots=[] min=+1.692e-05 | HOM roots=[] min=+1.936e-05 (at t=12.00)
+  r0 = 0.85: HET roots=[] min=+4.156e-06 | HOM roots=[] min=+3.580e-05 (at t=12.00)
+  r0 = 1.00: HET roots=[1.2876] min=-4.156e-02 | HOM roots=[] min=+4.167e-05 (at t=12.00)
+  r0 = 1.50: HET roots=[0.2492] min=-6.580e-01 | HOM roots=[] min=+6.429e-05 (at t=12.00)
+  r0 = 2.00: HET roots=[0.0791] min=-1.722e+00 | HOM roots=[] min=+1.154e-04 (at t=12.00)
+
+
+######## RUN 2 (after Cholesky eigvalsh fix in symp_eigs_2mode) ########
+
+Python 3.14.0 | numpy 2.5.3
+
+==============================================================================
+AJ0a check: static QND (omega=0) vs Addendum F closed form & p-eraser survival
+==============================================================================
+  static QND worst |ODE - CF| = 8.015e-12 bits | t_x(0) = 0.273749 (ref 0.27375)
+  p-eraser (omega=2, nbar=0.5) worst |I_c - 2f(c)| = 1.836e-10 bits
+  AJ0a: FAIL  [0.30s]
+
+==============================================================================
+AJ0b check: purity conservation at eta_d=1, nbar=0 across (lam, omega, alpha)
+==============================================================================
+  worst ||V Omega V - Omega||_inf = 9.407e-13 | worst |I_c - 2 S(Q)| = 1.262e-11 bits
+  AJ0b: PASS  [0.61s]
+
+==============================================================================
+AJ0c check: steady-state Riccati fixed point V_SS*(40) vs closed form
+==============================================================================
+  (om=0.5, nb=0.0, eta_d=1.0): err_V=1.42e-14, nu_S=1.0000000 vs 1.0000000, gamma_I=0.78615
+  (om=1.0, nb=0.0, eta_d=1.0): err_V=1.11e-16, nu_S=1.0000000 vs 1.0000000, gamma_I=0.91018
+  (om=1.0, nb=0.0, eta_d=0.5): err_V=1.47e-12, nu_S=1.4142136 vs 1.4142136, gamma_I=0.67044
+  (om=1.0, nb=0.5, eta_d=1.0): err_V=1.11e-16, nu_S=2.0000000 vs 2.0000000, gamma_I=0.91018
+  (om=1.0, nb=0.5, eta_d=0.5): err_V=9.02e-14, nu_S=2.4494897 vs 2.4494897, gamma_I=0.76288
+  AJ0c: PASS  [1.28s]
+
+==============================================================================
+AJ0d check: pure-loss (lam=1, omega=0) Riccati vs closed forms
+==============================================================================
+  worst |ODE - CF| across t in (0.5, 2, 5) = 2.951e-13
+  AJ0d: PASS  [1.34s]
+
+==============================================================================
+AJ1: short-time MBF rate form and universal +(c*omega^2/16) t^3 log2(1/t) shift
+==============================================================================
+  Derived leading coefficient c*omega^2/16 = 0.38577016 (omega=2.0, r0=0.5)
+  x (alpha=0)     t=0.01  : d(w)-d(0) = +1.2736e-06 (rel 8.16e-05) | R(t) = 0.191698
+  x (alpha=0)     t=0.001 : d(w)-d(0) = +1.7713e-09 (rel 6.24e-07) | R(t) = 0.177740
+  p (alpha=pi/2)  t=0.01  : d(w)-d(0) = +1.2846e-06 (rel 4.17e-05) | R(t) = 0.193359
+  p (alpha=pi/2)  t=0.001 : d(w)-d(0) = +1.7724e-09 (rel 4.05e-07) | R(t) = 0.177851
+  univ=True, pos=True, shrink=False -> AJ1: SNAP  [1.35s]
+
+==============================================================================
+AJ2: oscillator-accelerated exponential screening & RWA saturation
+==============================================================================
+  Closed-form RWA limit t_screen(inf) = 4.460323
+  omega =   0.0: t_screen = 89.55449  (speedup   1.00x)  a*(om) = 0.00000
+  omega =   0.2: t_screen =  8.15386  (speedup  10.98x)  a*(om) = 0.57264
+  omega =   0.5: t_screen =  5.92567  (speedup  15.11x)  a*(om) = 0.78615
+  omega =   1.0: t_screen =  5.02463  (speedup  17.82x)  a*(om) = 0.91018
+  omega =   2.0: t_screen =  4.63101  (speedup  19.34x)  a*(om) = 0.97174
+  omega =   5.0: t_screen =  4.48973  (speedup  19.95x)  a*(om) = 0.99509
+  omega =  20.0: t_screen =  4.46220  (speedup  20.07x)  a*(om) = 0.99969
+  decay [14,18] omega=0.5: I(14)=1.670e-04, I(18)=8.890e-06, gamma_eff=0.73327 vs a*=0.78615 (ratio 0.9327)
+  decay [14,18] omega=1.0: I(14)=3.059e-05, I(18)=9.950e-07, gamma_eff=0.85642 vs a*=0.91018 (ratio 0.9409)
+  t_screen(1)=5.02463, rel20=0.0420%, g_ratios={0.5: np.float64(0.932731281899143), 1.0: np.float64(0.9409308604047164)} -> AJ2: HOLD  [4.13s]
+
+==============================================================================
+AJ3: Monitoring-Beats-Forgetting crossing t_x(omega) rises with omega
+==============================================================================
+  omega =   0.0: crossings = [0.273749]  min_Delta = -0.72008 at t=10.00  Delta(10)=-0.72008
+  omega =   0.5: crossings = [0.277044]  min_Delta = -0.38929 at t=3.27  Delta(10)=-0.25595
+  omega =   1.0: crossings = [0.284807]  min_Delta = -0.40222 at t=4.22  Delta(10)=-0.25180
+  omega =   2.0: crossings = [0.311954]  min_Delta = -0.42515 at t=3.68  Delta(10)=-0.25206
+  omega =   5.0: crossings = [0.411142]  min_Delta = -0.43468 at t=3.41  Delta(10)=-0.25179
+  omega =  20.0: crossings = [0.412981]  min_Delta = -0.43636 at t=3.36  Delta(10)=-0.25181
+  single=True, tx(0)=0.273749, tx(20)=0.412981 -> AJ3: HOLD  [8.23s]
+
+==============================================================================
+AJ4: pure photon-loss (lam=1, omega=0) critical squeezing r_crit = arsinh(1)
+==============================================================================
+  Derived r_crit = arsinh(1) = 0.8813736
+  r0 = 0.50: HET roots=[] min=+1.692e-05 | HOM roots=[] min=+1.936e-05 (at t=12.00)
+  r0 = 0.85: HET roots=[] min=+4.266e-06 | HOM roots=[] min=+3.580e-05 (at t=12.00)
+  r0 = 1.00: HET roots=[1.2876] min=-4.156e-02 | HOM roots=[] min=+4.167e-05 (at t=12.00)
+  r0 = 1.50: HET roots=[0.2492] min=-6.580e-01 | HOM roots=[] min=+6.429e-05 (at t=12.00)
+  r0 = 2.00: HET roots=[0.0791] min=-1.722e+00 | HOM roots=[] min=+1.154e-04 (at t=12.00)
+  Measured heterodyne r_crit on t<=12: 0.881376 (CF arsinh(1) = 0.881374)
+  het_signs=True, r_crit=0.881376, hom_all_pos=True -> AJ4: HOLD  [11.25s]
+
+==============================================================================
+AJ5: continuous-time Cotton non-monotonicity (eta_d) & thermal speedup (nbar) at omega=1
+==============================================================================
+  (a) Varying detector efficiency eta_d (nbar=0, omega=1):
+    eta_d = 0.05: t_screen = 13.21989  (ratio vs 1.0: 1.0000)  nu_S*=4.4721  gamma_I=0.2222
+    eta_d = 0.10: t_screen = 10.13880  (ratio vs 1.0: 1.0000)  nu_S*=3.1623  gamma_I=0.3124
+    eta_d = 0.20: t_screen =  7.74261  (ratio vs 1.0: 1.0000)  nu_S*=2.2361  gamma_I=0.4369
+    eta_d = 0.35: t_screen =  6.23984  (ratio vs 1.0: 1.0000)  nu_S*=1.6903  gamma_I=0.5690
+    eta_d = 0.50: t_screen =  5.48932  (ratio vs 1.0: 1.0000)  nu_S*=1.4142  gamma_I=0.6704
+    eta_d = 0.65: t_screen =  5.04591  (ratio vs 1.0: 1.0000)  nu_S*=1.2403  gamma_I=0.7544
+    eta_d = 0.80: t_screen =  4.78574  (ratio vs 1.0: 1.0000)  nu_S*=1.1180  gamma_I=0.8266
+    eta_d = 0.90: t_screen =  4.71564  (ratio vs 1.0: 1.0000)  nu_S*=1.0541  gamma_I=0.8699
+    eta_d = 1.00: t_screen =  5.02463  (ratio vs 1.0: 1.0000)  nu_S*=1.0000  gamma_I=0.9102
+    Best imperfect detector: eta_d* = 0.9083, t_screen = 4.71558 vs ideal 5.02463 (ratio 0.9385)
+    Low efficiency check: t_screen(0.05) = 13.21989 > ideal 5.02463: True
+  (b) Varying thermal occupation nbar (eta_d=1, omega=1):
+    nbar =  0.0: t_screen =  5.02463  (ratio vs 0: 1.0000)  nu_S*=1.0000  gamma_I=0.9102
+    nbar =  0.1: t_screen =  4.25619  (ratio vs 0: 0.8471)  nu_S*=1.2000  gamma_I=0.9102
+    nbar =  0.5: t_screen =  3.88997  (ratio vs 0: 0.7742)  nu_S*=2.0000  gamma_I=0.9102
+    nbar =  1.0: t_screen =  3.66038  (ratio vs 0: 0.7285)  nu_S*=3.0000  gamma_I=0.9102
+    nbar =  2.0: t_screen =  3.31684  (ratio vs 0: 0.6601)  nu_S*=5.0000  gamma_I=0.9102
+  part_a_hold=False (eta*=0.9083, rat=0.9385), part_b_hold=True (dec=True, rat2=0.6601) -> AJ5: SNAP  [16.34s]
+
+==============================================================================
+Summary scorecard
+==============================================================================
+  Checks: AJ0a=FAIL  AJ0b=PASS  AJ0c=PASS  AJ0d=PASS
+  AJ1: SNAP | AJ2: HOLD | AJ3: HOLD | AJ4: HOLD | AJ5: SNAP
+  Total elapsed: 16.34s
+==============================================================================
+Independent audit (indep_aj.py): explicit discrete-slice expm + Schur stepper
+==============================================================================
+  1. AJ1 (x, t=1e-2, dt=1e-04): d(w)-d(0)=+1.2735e-06, R(1e-2)=0.191680
+  1. AJ1 (x, t=1e-2, dt=5e-05): d(w)-d(0)=+1.2736e-06, R(1e-2)=0.191694
+  1. AJ1 (p, t=1e-2, dt=1e-04): d(w)-d(0)=+1.2845e-06, R(1e-2)=0.193341
+  1. AJ1 (p, t=1e-2, dt=5e-05): d(w)-d(0)=+1.2846e-06, R(1e-2)=0.193354
+  2. AJ2/AJ3 (om=1, dt=0.01): t_screen=5.02463, t_x=0.00000, V_SS(15)=[0.910186,0.414226,1.287193], pur_err=1.78e-15
+  2. AJ2/AJ3 (om=1, dt=0.005): t_screen=5.02463, t_x=0.00000, V_SS(15)=[0.910181,0.414217,1.287190], pur_err=3.61e-14
+  3. AJ3 (om=5, dt=0.002): t_x(5.0) = 0.00000
+  4. AJ4 (lam=1, het, r0=0.5): crossing=None, min_Delta=+1.0306e-04
+  4. AJ4 (lam=1, het, r0=1.0): crossing=1.2854529461842985, min_Delta=-4.1559e-02
+  4. AJ4 (lam=1, hom, r0=1.5): crossing=None, min_Delta=+4.0942e-04
+  5. AJ5 (ideal    , om=1, dt=0.005): t_screen=5.02463, nu_S(8)=1.00033
+  5. AJ5 (eta_d=0.5, om=1, dt=0.005): t_screen=5.48932, nu_S(8)=1.41483
+  5. AJ5 (nbar=2.0 , om=1, dt=0.005): t_screen=3.31684, nu_S(8)=4.99589
+  Done in 3.05s
+
+######## INDEP RUN 2 (ts[1:] fix + eta_d=0.9) ########
+==============================================================================
+Independent audit (indep_aj.py): explicit discrete-slice expm + Schur stepper
+==============================================================================
+  1. AJ1 (x, t=1e-2, dt=1e-04): d(w)-d(0)=+1.2735e-06, R(1e-2)=0.191680
+  1. AJ1 (x, t=1e-2, dt=5e-05): d(w)-d(0)=+1.2736e-06, R(1e-2)=0.191694
+  1. AJ1 (p, t=1e-2, dt=1e-04): d(w)-d(0)=+1.2845e-06, R(1e-2)=0.193341
+  1. AJ1 (p, t=1e-2, dt=5e-05): d(w)-d(0)=+1.2846e-06, R(1e-2)=0.193354
+  2. AJ2/AJ3 (om=1, dt=0.01): t_screen=5.02463, t_x=0.28479, V_SS(15)=[0.910186,0.414226,1.287193], pur_err=1.78e-15
+  2. AJ2/AJ3 (om=1, dt=0.005): t_screen=5.02463, t_x=0.28480, V_SS(15)=[0.910181,0.414217,1.287190], pur_err=3.61e-14
+  3. AJ3 (om=5, dt=0.002): t_x(5.0) = 0.41114
+  4. AJ4 (lam=1, het, r0=0.5): crossing=None, min_Delta=+1.0306e-04
+  4. AJ4 (lam=1, het, r0=1.0): crossing=1.2854529461842985, min_Delta=-4.1559e-02
+  4. AJ4 (lam=1, hom, r0=1.5): crossing=None, min_Delta=+4.0942e-04
+  5. AJ5 (ideal    , om=1, dt=0.005): t_screen=5.02463, nu_S(8)=1.00033
+  5. AJ5 (eta_d=0.9, om=1, dt=0.005): t_screen=4.71564, nu_S(8)=1.05451
+  5. AJ5 (eta_d=0.5, om=1, dt=0.005): t_screen=5.48932, nu_S(8)=1.41483
+  5. AJ5 (nbar=2.0 , om=1, dt=0.005): t_screen=3.31684, nu_S(8)=4.99589
+  Done in 3.36s
+
+==============================================================================
+UNREGISTERED DIAGNOSTICS (ajdiag.py, D1-D3)
+==============================================================================
+
+[D1] Corrected AJ1 coefficient (s^2 * omega^2)/(24 * c) via 50-digit mpmath (alpha=pi/2, om=2):
+  r0 = 0.25: derived (s^2*om^2)/(24*c) = 0.04013451
+    t = 1e-02  : R(t) = 0.05673683  (R - CF) = +0.016602  (R - CF)*log2(1/t) = +0.110303
+    t = 1e-03  : R(t) = 0.05079628  (R - CF) = +0.010662  (R - CF)*log2(1/t) = +0.106253
+    t = 1e-04  : R(t) = 0.04807905  (R - CF) = +0.007945  (R - CF)*log2(1/t) = +0.105565
+    t = 1e-06  : R(t) = 0.04542537  (R - CF) = +0.005291  (R - CF)*log2(1/t) = +0.105455
+    t = 1e-10  : R(t) = 0.04330898  (R - CF) = +0.003174  (R - CF)*log2(1/t) = +0.105453
+  r0 = 0.5: derived (s^2*om^2)/(24*c) = 0.14917106
+    t = 1e-02  : R(t) = 0.19335876  (R - CF) = +0.044188  (R - CF)*log2(1/t) = +0.293577
+    t = 1e-03  : R(t) = 0.17785140  (R - CF) = +0.028680  (R - CF)*log2(1/t) = +0.285822
+    t = 1e-04  : R(t) = 0.17059053  (R - CF) = +0.021419  (R - CF)*log2(1/t) = +0.284616
+    t = 1e-06  : R(t) = 0.16344151  (R - CF) = +0.014270  (R - CF)*log2(1/t) = +0.284432
+    t = 1e-10  : R(t) = 0.15773324  (R - CF) = +0.008562  (R - CF)*log2(1/t) = +0.284430
+  r0 = 1.0: derived (s^2*om^2)/(24*c) = 0.58273224
+    t = 1e-02  : R(t) = 0.72518548  (R - CF) = +0.142453  (R - CF)*log2(1/t) = +0.946439
+    t = 1e-03  : R(t) = 0.67489568  (R - CF) = +0.092163  (R - CF)*log2(1/t) = +0.918481
+    t = 1e-04  : R(t) = 0.65149652  (R - CF) = +0.068764  (R - CF)*log2(1/t) = +0.913720
+    t = 1e-06  : R(t) = 0.62853738  (R - CF) = +0.045805  (R - CF)*log2(1/t) = +0.912968
+    t = 1e-10  : R(t) = 0.61021497  (R - CF) = +0.027483  (R - CF)*log2(1/t) = +0.912956
+
+[D2] Cotton imperfect-detector speedup across epsilon (omega=1, nbar=0):
+  eps = 0.2  : t(1.0) = 3.20706 | best eta_d = 0.867, t* = 3.01092 (speedup +6.12%)
+  eps = 0.05 : t(1.0) = 5.02463 | best eta_d = 0.908, t* = 4.71558 (speedup +6.15%)
+  eps = 0.01 : t(1.0) = 7.04670 | best eta_d = 0.929, t* = 6.58364 (speedup +6.57%)
+  eps = 0.002: t(1.0) = 9.01718 | best eta_d = 0.949, t* = 8.41257 (speedup +6.71%)
+
+[D3] AJ0a p-eraser error vs ODE tolerance (omega=2, nbar=0.5, t in [0, 10]):
+  rtol=1e-12, atol=1e-14: max |I_c - 2f(c)| = 1.836e-10 bits, max purity_err = 9.156e-12
+  rtol=1e-13, atol=1e-15: max |I_c - 2f(c)| = 1.984e-11 bits, max purity_err = 9.133e-13
+  rtol=1e-14, atol=1e-15: max |I_c - 2f(c)| = 2.299e-12 bits, max purity_err = 9.925e-14
+
+  Diagnostics done in 14.02s
