@@ -1,0 +1,228 @@
+### akscore.py — Run 1 (crashed in AK0a before printing any check or forecast; scalar ent_f fixed via np.atleast_1d)
+Batch AK scoring run | Python 3.14.0, numpy 2.5.3, mpmath 1.4.1
+========================================================================
+CHECKS AK0a-AK0d (derivable, not counted)
+========================================================================
+Traceback (most recent call last):
+  File "/Users/andrewmureddu/Documents/Gemini/Prediction Field/knowledge/claude/akscore.py", line 405, in <module>
+    run_checks()
+    ~~~~~~~~~~^^
+  File "/Users/andrewmureddu/Documents/Gemini/Prediction Field/knowledge/claude/akscore.py", line 24, in run_checks
+    cf_qnd = ak.delta_static_qnd_cf(4.0, 0.5)
+  File "/Users/andrewmureddu/Documents/Gemini/Prediction Field/knowledge/claude/akcore.py", line 178, in delta_static_qnd_cf
+    ent_f(np.sqrt(c * (c + g1)))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andrewmureddu/Documents/Gemini/Prediction Field/knowledge/claude/akcore.py", line 31, in ent_f
+    out[mask] -= t[mask] * np.log2(t[mask])
+    ~~~^^^^^^
+TypeError: 'numpy.float64' object does not support item assignment
+
+### akscore.py — Run 2 (complete scoring run)
+Batch AK scoring run | Python 3.14.0, numpy 2.5.3, mpmath 1.4.1
+========================================================================
+CHECKS AK0a-AK0d (derivable, not counted)
+========================================================================
+AK0a: static QND cf=0.454322693896, max_err=2.645e-13; loss(w=2 vs w=0) ref=0.230167692838, max_err=9.320e-03 -> FAIL
+AK0b: max|d(F)-d(Fb)|=2.010e-13, max|d-(2SQ-IF-IFb)|=1.554e-13, max|causal|=1.650e-13 -> PASS
+AK0c: Stinespring=0.2363228116, N=64 err=9.877e-05, N=128 err=2.467e-05, e64/e128=4.003 -> PASS
+AK0d: thermal w=0 nbar=1 delta=0.7217078399, spread=0.000e+00 -> PASS
+
+========================================================================
+AK1: Orthogonal-quadrature blinding peak & contiguous vs interleaved (T=4, nbar=0)
+========================================================================
+   omega   wT/pi       I_un      early        mid        odd  odd/early   Stine(e)
+       0   0.000   1.084292   0.454323   0.454323   0.454323   1.000000   0.454323
+   pi/16   0.250   0.855467   0.545676   0.370281   0.334281   0.612600   0.545659
+    pi/8   0.500   0.628135   0.540584   0.332470   0.222484   0.411562   0.540544
+    pi/4   1.000   0.502904   0.337441   0.372177   0.148928   0.441345   0.337397
+    pi/2   2.000   0.502904   0.170948   0.147441   0.127976   0.748621   0.170948
+      pi   4.000   0.502904   0.170948   0.136307   0.121917   0.713182   0.170948
+  Convergence check at omega=pi, N=256: early=0.170948, odd=0.121903, odd/early=0.713098
+AK1 summary: d0=0.454323, early(pi/8)=0.540584, odd(pi/8)=0.222484, odd/early=0.4116, early(pi/2)=0.170948, early(pi)=0.170948 -> HOLD
+
+========================================================================
+AK2: Exact O(1/T^3) contiguous law vs interleaved scaling (nbar=0)
+========================================================================
+Paper exact C3 = 60.822074
+
+(a) High-precision RWA contiguous delta_RWA(T):
+       T      delta_RWA    T^3 * delta    rel vs C3
+       4 1.70948370e-01      10.940696  -82.011966%
+       8 4.53970403e-02      23.243285  -61.784788%
+      12 1.79953373e-02      31.095943  -48.873919%
+      20 4.99796378e-03      39.983710  -34.261186%
+      40 7.64636944e-04      48.936764  -19.541112%
+     400 9.29116489e-07      59.463455   -2.233760%
+    2000 7.56835703e-09      60.546856   -0.452497%
+
+T_screen_early(omega=pi/2) = 7.655770 (N=128 check: delta=0.050000); static QND T_screen(0) = 49.898980 (speedup 6.52x)
+
+(b) Full multi-slice chain at omega = pi/2, nbar = 0:
+     T     N       I_un        early          odd  odd/early
+   4.0   128   0.502904 1.709484e-01 1.279755e-01   0.748621
+   4.0   256   0.502904 1.709484e-01 1.279601e-01   0.748530
+   8.0   128   0.302095 4.539704e-02 1.372355e-02   0.302300
+   8.0   256   0.302095 4.539704e-02 1.371543e-02   0.302122
+  12.0   128   0.216457 1.799534e-02 1.610411e-03   0.089490
+  12.0   256   0.216457 1.799534e-02 1.607828e-03   0.089347
+AK2 summary: rel_2000=0.00452, T_scr=7.65577, odd/early(4,8,12)=(0.7485, 0.3021, 0.0893) -> SNAP
+
+========================================================================
+AK3: Vacuum reversal — holding F_[0,T/2] vs reading R_[0,T/2] (omega=1, nbar=0)
+========================================================================
+     T   hold_Stine    hold_N128   read_early  read/hold    diff(R-H)
+   0.5 1.270933e+00          --- 1.345093e+00    1.05835 +7.41597e-02
+   1.0 1.008901e+00          --- 1.037854e+00    1.02870 +2.89524e-02
+   2.0 7.221437e-01          --- 6.125407e-01    0.84823 -1.09603e-01
+   4.0 2.363228e-01 2.363475e-01 2.084591e-01    0.88209 -2.78637e-02
+   6.0 8.235090e-02          --- 7.143179e-02    0.86741 -1.09191e-02
+   8.0 4.916752e-02 4.917266e-02 2.969654e-02    0.60399 -1.94710e-02
+  10.0 3.121199e-02          --- 1.226532e-02    0.39297 -1.89467e-02
+  12.0 1.804944e-02 1.804960e-02 4.746019e-03    0.26295 -1.33034e-02
+  16.0 9.458251e-03          --- 8.121665e-04    0.08587 -8.64608e-03
+
+At T=12: late-half readout R_[6,12] = 2.384798e-03 vs hold F_[0,6] = 1.804944e-02 (ratio 0.13213)
+Crossings on [0.5, 16]: [np.float64(1.1744623184204102)]
+AK3 summary: T_RH=1.174462, read/hold(16)=0.085869, late_read(12)<hold=True -> KILL
+
+========================================================================
+AK4: Thermal time-asymmetry — late beats early at nbar > 0, omega > 0
+========================================================================
+(a) omega = pi/2, T = 8 (a = 2), N = 128:
+  nbar         I_un        early         late  early/Iun   late/Iun  late/early
+   0.1 2.607676e-01 6.269535e-02 5.008235e-02    0.24043    0.19206     0.79882
+   0.5 1.687641e-01 8.339659e-02 4.582799e-02    0.49416    0.27155     0.54952
+   1.0 1.172087e-01 8.273322e-02 3.651680e-02    0.70586    0.31155     0.44138
+   2.0 7.279058e-02 7.153310e-02 2.511015e-02    0.98272    0.34496     0.35103
+   5.0 3.407594e-02 4.691880e-02 1.274474e-02    1.37689    0.37401     0.27163
+  20.0 9.313757e-03 1.664432e-02 3.658737e-03    1.78707    0.39283     0.21982
+  Convergence check (nbar=20, N=256): early/Iun=1.78707, late/Iun=0.39283, late/early=0.21982
+
+(b) omega = pi, nbar = 20, N = 128 (T = 2 vs T = 8):
+  T= 2.0: I_un=3.650238e-02, early=6.925130e-02 (1.89717x), late=5.626374e-02 (1.54137x), late/early=0.81246
+  T= 8.0: I_un=9.313757e-03, early=1.664432e-02 (1.78707x), late=3.658737e-03 (0.39283x), late/early=0.21982
+AK4 summary: all_late<early=True, e/Iu(20)=1.7871, l/Iu(20)=0.3928, l/e(20)=0.2198, l/Iu(T=2)=1.5414 -> HOLD
+
+========================================================================
+AK5: Thermal geometry hierarchy & interleaved quantum vs classical rates (nbar=1, w=pi/2)
+========================================================================
+    T    N        I_un       early         mid        late         odd  R_odd(0.5) R_odd_time*
+  4.0  128 2.16457e-01 2.23947e-01 1.65473e-01 1.56580e-01 1.55567e-01 4.10658e-02 6.37758e-02
+  8.0  128 1.17209e-01 8.27332e-02 2.57680e-02 3.65168e-02 2.07874e-02 1.45450e-03 4.08138e-03
+ 12.0  128 8.04061e-02 4.11301e-02 6.50000e-03 1.31723e-02 2.78492e-03 5.11757e-05 2.58993e-04
+ 12.0  256 8.04061e-02 4.11301e-02 6.49833e-03 1.31723e-02 2.76247e-03 5.11757e-05 2.57291e-04
+* Note: R_odd(0.5) is the registered eta_d=0.5 vacuum-BS homodyne readout; R_odd_time is the exact discrete odd-slice thermal-discard readout (diagnostic comparison).
+
+Effective decay rates on [8, 12]: hold_odd=0.50455, read_odd(eta_d=0.5)=0.83679, read_odd_time=0.69100
+AK5 summary: full_hier_T8=False, contig_order_T8=False, g_hold=0.5046, g_read=0.8368 -> KILL
+
+Total runtime: 6.26 s
+
+### indep_ak.py — Run 1 (ran once without error)
+========================================================================
+INDEPENDENT AUDIT FOR BATCH AK (global S_tot Euler + |eig(i Omega V)|)
+========================================================================
+
+1. AK1 (T=4, nbar=0):
+  w=   0, N= 64: early=0.454323, odd=0.454323, odd/early=1.00000
+  w=   0, N=128: early=0.454323, odd=0.454323, odd/early=1.00000
+  w=pi/8, N= 64: early=0.540704, odd=0.222598, odd/early=0.41168
+  w=pi/8, N=128: early=0.540584, odd=0.222484, odd/early=0.41156
+  w=pi/2, N= 64: early=0.170948, odd=0.128037, odd/early=0.74898
+  w=pi/2, N=128: early=0.170948, odd=0.127976, odd/early=0.74862
+
+2. AK2 (w=pi/2, nbar=0, N=128):
+  T= 4.0: early=1.709484e-01, odd=1.279755e-01, odd/early=0.74862
+  T= 8.0: early=4.539704e-02, odd=1.372355e-02, odd/early=0.30230
+  T=12.0: early=1.799534e-02, odd=1.610411e-03, odd/early=0.08949
+
+3. AK3 (w=1, nbar=0):
+  T= 1.0: hold=1.008909e+00, read_early=1.037854e+00, read/hold=1.02869
+  T= 8.0: hold=4.917266e-02, read_early=2.969653e-02, read/hold=0.60392
+  T=12.0: hold=1.804960e-02, read_early=4.746003e-03, read/hold=0.26294
+  T=16.0: hold=9.461441e-03, read_early=8.121589e-04, read/hold=0.08584
+  T=12.0 late-half readout R_[6,12] = 2.384792e-03
+
+4. AK4 (nbar=20, N=128):
+  w=pi/2, T=8.0: I_un=9.313757e-03, early/Iu=1.78707, late/Iu=0.39283, late/early=0.21982
+  w=  pi, T=2.0: I_un=3.650238e-02, early/Iu=1.89717, late/Iu=1.54137, late/early=0.81246
+
+5. AK5 (nbar=1, w=pi/2, N=128):
+  T= 8.0: Iu=1.17209e-01, early=8.27332e-02, mid=2.57680e-02, late=3.65168e-02, odd=2.07874e-02, R_odd(0.5)=1.45450e-03
+  T=12.0: Iu=8.04061e-02, early=4.11301e-02, mid=6.50000e-03, late=1.31723e-02, odd=2.78492e-03, R_odd(0.5)=5.11751e-05
+  Rates [8,12]: hold_odd=0.50253, read_odd(0.5)=0.83679
+
+Independent audit runtime: 0.80 s
+
+### akdiag.py (unregistered diagnostics D1-D4; Run 1 stopped on slow D4 w=5,10 grid at 60s, Run 2 trimmed D4 grid to [0.2, 6] + added exact RWA)
+========================================================================
+D1: Diagnose AK0a pure-loss (lam=1) omega=2 vs omega=0
+========================================================================
+  early: w=0 -> 0.2301676928, w=2 -> 0.2301676928, diff=-6.367129e-14
+   late: w=0 -> 0.2301676928, w=2 -> 0.2301676928, diff=-2.079448e-13
+    mid: w=0 -> 0.2213332666, w=2 -> 0.2213332666, diff=-7.016610e-14
+    odd: w=0 -> 0.2208478852, w=2 -> 0.2208478852, diff=-7.793766e-14
+  I_un: w=0 -> 0.3084045258, w=2 -> 0.3084045258
+  ||M4 Om M4^T - Om|| = 1.110e-16
+  ||(R+R) M4 - M4 (R+R)|| = 0.000e+00
+  M4(lam=1, g=0.25):
+[[ 0.96891242  0.         -0.24740396  0.        ]
+ [ 0.          0.96891242  0.         -0.24740396]
+ [ 0.24740396  0.          0.96891242  0.        ]
+ [ 0.          0.24740396  0.          0.96891242]]
+  V0_QS:
+ [[ 1.54308063  0.          0.42777656  0.        ]
+ [ 0.          1.54308063  0.         -0.42777656]
+ [ 0.42777656  0.          1.07195713  0.        ]
+ [ 0.         -0.42777656  0.          1.07195713]]
+  V2_QS:
+ [[ 1.54308063e+00  0.00000000e+00 -2.79613419e-01  3.23742367e-01]
+ [ 0.00000000e+00  1.54308063e+00  3.23742367e-01  2.79613419e-01]
+ [-2.79613419e-01  3.23742367e-01  1.07195713e+00  1.08917076e-16]
+ [ 3.23742367e-01  2.79613419e-01  1.08917076e-16  1.07195713e+00]]
+  ||V0 Om V0 - Om|| = 4.219e-15
+  ||V2 Om V2 - Om|| = 6.328e-15
+
+========================================================================
+D2: Sliding half-time window [t0, t0 + T/2] at T=8, w=pi/2, N=128
+========================================================================
+  nbar= 0.0 (Iu=3.02095e-01): early=4.53970e-02, mid=2.30482e-02, late=4.53970e-02 | best t0/T=0.2812 (delta=2.30246e-02, 0.5072x late)
+    profile: 0.000:4.5397e-02 0.062:3.5611e-02 0.125:2.9813e-02 0.188:2.5187e-02 0.250:2.3048e-02 0.312:2.3720e-02 0.375:2.7489e-02 0.438:3.3717e-02 0.500:4.5397e-02
+  nbar= 0.5 (Iu=1.68764e-01): early=8.33966e-02, mid=2.99036e-02, late=4.58280e-02 | best t0/T=0.2812 (delta=2.91797e-02, 0.6367x late)
+  nbar= 1.0 (Iu=1.17209e-01): early=8.27332e-02, mid=2.57680e-02, late=3.65168e-02 | best t0/T=0.3125 (delta=2.48765e-02, 0.6812x late)
+    profile: 0.000:8.2733e-02 0.062:5.8323e-02 0.125:4.3006e-02 0.188:3.1090e-02 0.250:2.5768e-02 0.312:2.4877e-02 0.375:2.6614e-02 0.438:2.9758e-02 0.500:3.6517e-02
+  nbar= 5.0 (Iu=3.40759e-02): early=4.69188e-02, mid=1.01003e-02, late=1.27447e-02 | best t0/T=0.3125 (delta=9.44328e-03, 0.7410x late)
+  nbar=20.0 (Iu=9.31376e-03): early=1.66443e-02, mid=3.00619e-03, late=3.65874e-03 | best t0/T=0.3125 (delta=2.77886e-03, 0.7595x late)
+    profile: 0.000:1.6644e-02 0.062:1.0266e-02 0.125:6.4925e-03 0.188:3.9663e-03 0.250:3.0062e-03 0.312:2.7789e-03 0.375:2.8506e-03 0.438:3.0654e-03 0.500:3.6587e-03
+
+========================================================================
+D3: Interleaved F_odd exponential decay across T (nbar=0) and nbar (T=8,12)
+========================================================================
+(a) Vacuum nbar=0, w=pi/2, N=256:
+  T= 4.0: early=1.70948e-01, odd=1.27960e-01 (rate=   ---  ), R_odd(0.5)=1.18588e-01, R_odd/odd=0.9268
+  T= 6.0: early=9.22013e-02, odd=4.11944e-02 (rate=0.56671), R_odd(0.5)=3.03268e-02, R_odd/odd=0.7362
+  T= 8.0: early=4.53970e-02, odd=1.37154e-02 (rate=0.54989), R_odd(0.5)=7.65852e-03, R_odd/odd=0.5584
+  T=10.0: early=2.92392e-02, odd=4.66254e-03 (rate=0.53948), R_odd(0.5)=1.92684e-03, R_odd/odd=0.4133
+  T=12.0: early=1.79953e-02, odd=1.60783e-03 (rate=0.53234), R_odd(0.5)=4.84313e-04, R_odd/odd=0.3012
+  T=16.0: early=8.86414e-03, odd=1.96790e-04 (rate=0.52513), R_odd(0.5)=3.05806e-05, R_odd/odd=0.1554
+
+(b) Thermal sweep at w=pi/2, N=128 (T=8 -> 12):
+  nbar= 0.00: odd(8)=1.37235e-02, odd(12)=1.61041e-03, g_hold=0.53566 | g_read(0.5)=0.69021
+  nbar= 0.25: odd(8)=2.06364e-02, odd(12)=2.47936e-03, g_hold=0.52976 | g_read(0.5)=0.75310
+  nbar= 0.50: odd(8)=2.23154e-02, odd(12)=2.84109e-03, g_hold=0.51527 | g_read(0.5)=0.79165
+  nbar= 1.00: odd(8)=2.07874e-02, odd(12)=2.78492e-03, g_hold=0.50253 | g_read(0.5)=0.83679
+  nbar= 2.00: odd(8)=1.62145e-02, odd(12)=2.23364e-03, g_hold=0.49557 | g_read(0.5)=0.87907
+  nbar= 5.00: odd(8)=9.22523e-03, odd(12)=1.28798e-03, g_hold=0.49222 | g_read(0.5)=0.91890
+  nbar=20.00: odd(8)=2.86867e-03, odd(12)=4.02170e-04, g_hold=0.49118 | g_read(0.5)=0.94604
+
+========================================================================
+D4: Vacuum reversal crossover T_RH(omega) across omega (nbar=0)
+========================================================================
+  omega= 0.20: T_RH = [2.98757 (wT=0.598)]
+  omega= 0.50: T_RH = [1.74703 (wT=0.874)]
+  omega= 1.00: T_RH = [1.17446 (wT=1.174)]
+  omega= 2.00: T_RH = [0.82013 (wT=1.640), 2.12797 (wT=4.256), 3.10171 (wT=6.203)]
+  omega= 5.00: T_RH = [2.50855 (wT=12.543)]
+  omega=  RWA: T_RH = [2.38805]
+
+Diagnostics runtime: 17.61 s
