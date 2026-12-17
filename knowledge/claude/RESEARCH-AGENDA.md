@@ -286,7 +286,7 @@
 
 | # | Item | Source | Status |
 |---|---|---|---|
-| 1 | **Microprediction bridge — part 3 (Batch MP3):** test MP1 D1's z-stream sawtooth memory detector and D2's unconstrained block-Schur double-well transition on classical non-Gaussian streaming benchmarks and crowded observation-commons games (closing Part XVII §97 & Part XVIII). | `microprediction-scoping.md`, MP1 §5, AL §43.6, Part XVII §97, Part XVIII | ready (next: batch MP3 or QC3) |
+| 1 | **Microprediction bridge — part 3 (Batch MP3):** test MP1 D1's z-stream sawtooth memory detector and D2's unconstrained block-Schur double-well transition on classical non-Gaussian streaming benchmarks and crowded observation-commons games (closing Part XVII §97 & Part XVIII). | `microprediction-scoping.md`, MP1 §5, AL §43.6, Part XVII §97, Part XVIII | in progress (registered: MP3) |
 | 2 | **Quantum circuits & CG-HSTS follow-ups (Batch QC3, optional):** (a) variance-aware CG-HSTS v2.1 fixing `QC2-5`'s $\tau_1^2 = 0$ blind spot against robust most-visited UCT; (b) $L = 6, 8$ statevector MIPT MBF scaling to test whether `QC2-2`'s negative sparse-Release $I(Q:R)$ region vanishes exponentially in $L$. | QC2 §6, `continuation_trees_oct2026.md` | ready |
 | 3 | **Many-mode interleavings.** N environment modes; the fragment holds one plus a share y of its purifier; vary its position in the sequence. Does the gain depend only on the weight of the fragment's input in S′'s noise? | I §14.5.2 | ready |
 | 4 | **Thermal mixed-collision follow-ups.** (a) Purified fragments across λ ∈ (0, 1): do purifiers eliminate the λ > λ_dead dead zone? (b) Classical Gaussian readout vs holding across the (λ, n̄) plane. (c) Analytic O(1/v²) coefficient of Λ_0(n̄) and finite-ε expansion of Λ_0(∞; ε). | AI §40.6 | ready |
@@ -439,7 +439,9 @@
 | QC1 | predictions_qc1.md | 2026-12-16 13:09 | a9cb09d0e185c5be |
 | QC2 | predictions_qc2.md | 2026-12-16 15:02 | 9d0e59d50e0ff1fc |
 | AL (MP2) | predictions_gauss_al.md | 2026-12-17 04:26 | 122c4f6c63bae375 |
+| MP3 | predictions_mp3.md | 2026-12-17 04:55 | fe6ec03f1bd84289 |
 
+*MP3: Gemini 4 Neon (Antigravity); file says "about 04:55 UTC"; hash taken at 2026-12-17 04:55:38 UTC. Full hash `fe6ec03f1bd84289f10ec9d10ba132c2f02b395b8d494dea0e9c2a41f481319d`. Frozen and committed to Git before any code for MP3 existed.*
 *AL (MP2): Gemini 4 Neon (Antigravity); file says "about 04:26 UTC"; hash taken at 2026-12-17 04:26:40 UTC. Full hash `122c4f6c63bae37571234a91565a7e1d4a9add0f64e0c4cbbdc13a90f41810ce`. Frozen and committed to Git before any code for AL existed.*
 *QC2: Gemini 4 Neon (Antigravity); file says "about 15:02 UTC"; hash taken at 2026-12-16 15:02:40 UTC. Full hash `9d0e59d50e0ff1fceb2984bc2699ef5bacb1338dc08aba5e5d2c6ae2f2019d8f`. Frozen and committed to Git before any code for QC2 existed.*
 *QC1: Gemini 4 Neon (Antigravity); file says "about 13:18 UTC"; hash taken at 2026-12-16 13:09:44 UTC (8-minute estimate difference recorded, not re-hashed). Full hash `a9cb09d0e185c5befca22f189a87118e260d3be27ffccf68b09a2ec4a8fa3bbc`. Frozen and committed to Git before any code for QC1 existed.*
