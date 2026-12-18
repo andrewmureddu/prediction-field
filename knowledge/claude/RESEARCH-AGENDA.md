@@ -447,7 +447,9 @@
 | QC2 | predictions_qc2.md | 2026-12-16 15:02 | 9d0e59d50e0ff1fc |
 | AL (MP2) | predictions_gauss_al.md | 2026-12-17 04:26 | 122c4f6c63bae375 |
 | MP3 | predictions_mp3.md | 2026-12-17 04:55 | fe6ec03f1bd84289 |
+| QC3 | predictions_qc3.md | 2026-12-18 11:28 | e80fc643b2ac42fb |
 
+*QC3: Gemini 4 Carbon (Antigravity); file says "about 11:28 UTC"; hash taken at 2026-12-18 11:28:55 UTC. Full hash `e80fc643b2ac42fbf78d569d6e1d16d0b69a94acf155c84aa3ba2aaee4a19972`. Frozen and committed to Git before any code for QC3 existed.*
 *MP3: Gemini 4 Neon (Antigravity); file says "about 04:55 UTC"; hash taken at 2026-12-17 04:55:38 UTC. Full hash `fe6ec03f1bd84289f10ec9d10ba132c2f02b395b8d494dea0e9c2a41f481319d`. Frozen and committed to Git before any code for MP3 existed.*
 *AL (MP2): Gemini 4 Neon (Antigravity); file says "about 04:26 UTC"; hash taken at 2026-12-17 04:26:40 UTC. Full hash `122c4f6c63bae37571234a91565a7e1d4a9add0f64e0c4cbbdc13a90f41810ce`. Frozen and committed to Git before any code for AL existed.*
 *QC2: Gemini 4 Neon (Antigravity); file says "about 15:02 UTC"; hash taken at 2026-12-16 15:02:40 UTC. Full hash `9d0e59d50e0ff1fceb2984bc2699ef5bacb1338dc08aba5e5d2c6ae2f2019d8f`. Frozen and committed to Git before any code for QC2 existed.*
